@@ -1,0 +1,92 @@
+{
+ "v": 0.0015,
+ "v_pct": 0.03,
+ "rng_seed": 403,
+ "q_e": 768,
+ "mode": "weights123",
+ "predictor_set": {
+  "L": 4.241242259228653,
+  "norm1_fy": 4.236036090256071,
+  "wb_over_v": 5.241242931136562,
+  "halfwidth": 0.0036716520387784376,
+  "f0_inside": true,
+  "f0_in_ellipsoid": 0.0011402007610768826,
+  "vertices": 2034
+ },
+ "vertices_S": 2005,
+ "regions": 38,
+ "facets": 25,
+ "V_min_gaps": Infinity,
+ "complete": true,
+ "DeePC": {
+  "W": null,
+  "t": null,
+  "c_V_design": null,
+  "vertices": 2005,
+  "cells": 253500,
+  "multipliers_reused": 247290,
+  "fail_without_level": 5,
+  "c_Y": 49.1566858635961,
+  "c_I": 49.1566858635961,
+  "alpha_origin": 0.04753821824776015,
+  "margin_LMI_min_without_level": 1.0093809716882758e-06,
+  "c": 49.1566858635961,
+  "c_cert": 48.91090243427812,
+  "limited_by": "Y",
+  "margin_LMI_min": 1.0093809716882758e-06,
+  "time_s": 130.9,
+  "window_fraction": 0.7719333333333334,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 251544,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.0609768677464343
+  }
+ },
+ "s1": {
+  "W": null,
+  "t": null,
+  "c_V_design": null,
+  "vertices": 2005,
+  "cells": 292707,
+  "multipliers_reused": 286006,
+  "fail_without_level": 9,
+  "c_Y": 49.156685876087245,
+  "c_I": 49.156685876087245,
+  "alpha_origin": 0.047448941108436324,
+  "margin_LMI_min_without_level": 1.0359108497907984e-06,
+  "c": 49.156685876087245,
+  "c_cert": 48.91090244670681,
+  "limited_by": "Y",
+  "margin_LMI_min": 1.0359108497907984e-06,
+  "time_s": 155.3,
+  "window_fraction": 0.7719333333333334,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 251544,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.0609768677464343
+  }
+ },
+ "time_s": 397.7
+}

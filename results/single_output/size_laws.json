@@ -1,0 +1,181 @@
+{
+ "2|5": {
+  "complete": true,
+  "regions": 3,
+  "without_region_sets_active": 0,
+  "numbers": 55,
+  "facets": 8,
+  "flops": 72,
+  "time_enumeration_s": 1.1,
+  "gaps": null,
+  "diag": {
+   "regions": 3,
+   "complete": true,
+   "volume": 33.44215485191287,
+   "volume_sum": 33.44215488401271,
+   "error_V_max": 5.647409206943621e-10,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 9,
+   "n_z": 1,
+   "lambda_g": 0.0
+  }
+ },
+ "2|10": {
+  "complete": true,
+  "regions": 11,
+  "without_region_sets_active": 0,
+  "numbers": 235,
+  "facets": 36,
+  "flops": 296,
+  "time_enumeration_s": 2.0,
+  "gaps": null,
+  "diag": {
+   "regions": 11,
+   "complete": true,
+   "volume": 83.00429189395864,
+   "volume_sum": 83.00429194402072,
+   "error_V_max": 8.705896448191197e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  }
+ },
+ "3|5": {
+  "error": "ValueError: Invalid input for linprog: c must be a 1-D array and must not have more than one non-singleton dimension"
+ },
+ "3|10": {
+  "complete": true,
+  "regions": 32,
+  "without_region_sets_active": 4,
+  "numbers": 1463,
+  "facets": 177,
+  "flops": 2136,
+  "time_enumeration_s": 6.1,
+  "gaps": 0,
+  "diag": {
+   "regions": 32,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 1.4257636848924449e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 16,
+   "n_z": 4,
+   "lambda_g": 0.0
+  }
+ },
+ "3|7": {
+  "complete": true,
+  "regions": 5,
+  "without_region_sets_active": 2,
+  "numbers": 217,
+  "facets": 26,
+  "flops": 324,
+  "time_enumeration_s": 1.4,
+  "gaps": 0,
+  "diag": {
+   "regions": 5,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 5.114948464779445e-10,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 13,
+   "n_z": 1,
+   "lambda_g": 0.0
+  }
+ },
+ "2|20": {
+  "complete": true,
+  "regions": 11,
+  "without_region_sets_active": 0,
+  "numbers": 235,
+  "facets": 36,
+  "flops": 296,
+  "time_enumeration_s": 12.3,
+  "gaps": null,
+  "diag": {
+   "regions": 11,
+   "complete": true,
+   "volume": 83.00429189401606,
+   "volume_sum": 83.00429195089498,
+   "error_V_max": 1.0324519905680063e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 24,
+   "n_z": 16,
+   "lambda_g": 0.0
+  }
+ },
+ "3|20": {
+  "complete": true,
+  "regions": 43,
+  "without_region_sets_active": 2,
+  "numbers": 1841,
+  "facets": 220,
+  "flops": 2652,
+  "time_enumeration_s": 17.9,
+  "gaps": 0,
+  "diag": {
+   "regions": 43,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 1.99837160153038e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 26,
+   "n_z": 14,
+   "lambda_g": 0.0
+  }
+ },
+ "2|30": {
+  "complete": true,
+  "regions": 11,
+  "without_region_sets_active": 0,
+  "numbers": 235,
+  "facets": 36,
+  "flops": 296,
+  "time_enumeration_s": 25.9,
+  "gaps": null,
+  "diag": {
+   "regions": 11,
+   "complete": true,
+   "volume": 83.00429189397671,
+   "volume_sum": 83.0042919510672,
+   "error_V_max": 1.1658826792881882e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 34,
+   "n_z": 26,
+   "lambda_g": 0.0
+  }
+ },
+ "3|30": {
+  "complete": true,
+  "regions": 43,
+  "without_region_sets_active": 0,
+  "numbers": 1841,
+  "facets": 220,
+  "flops": 2652,
+  "time_enumeration_s": 30.9,
+  "gaps": 0,
+  "diag": {
+   "regions": 43,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 2.5308764861620148e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 36,
+   "n_z": 24,
+   "lambda_g": 0.0
+  }
+ }
+}

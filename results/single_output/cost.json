@@ -1,0 +1,36 @@
+{
+ "DeePC_QP_tol1e-9": {
+  "mean_us": 120.34321000000001,
+  "median_us": 110.0,
+  "p99_us": 239.80100000000002,
+  "max_us": 904.9
+ },
+ "DeePC_QP_tol_default": {
+  "mean_us": 131.50446,
+  "median_us": 113.7,
+  "p99_us": 247.6040000000001,
+  "max_us": 1386.4
+ },
+ "sat_linear": {
+  "mean_us": 1.6576300000000002,
+  "median_us": 1.4,
+  "p99_us": 3.9,
+  "max_us": 140.6
+ },
+ "4x4": {
+  "mean_us": 7.57467,
+  "median_us": 6.7,
+  "p99_us": 15.301000000000021,
+  "max_us": 139.9
+ },
+ "environment": {
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "cores": 16,
+  "system": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.0",
+  "numpy": "1.26.4",
+  "clarabel": "0.11.1",
+  "threads": 1,
+  "realization": 401
+ }
+}

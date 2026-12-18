@@ -1,0 +1,5555 @@
+{
+ "1.2|1": {
+  "y_max": 4.0,
+  "area_X0": 38.19523068943097,
+  "domain_over_X0": 0.6980479837206175,
+  "diag": {
+   "regions": 11,
+   "complete": true,
+   "volume": 83.00429189395864,
+   "volume_sum": 83.00429194402072,
+   "error_V_max": 8.705896448191197e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 19,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.15000000000000074,
+     "radius_min": 0.0023578073287576764,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 19,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.008299634684002674,
+     "margin_LMI_min_over_tol": 829963.4684002674,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 0.8,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 19,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.5968438161762519,
+     "radius_min": 0.0023578073287576764,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 19,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.01950840751084335,
+     "margin_LMI_min_over_tol": 1950840.751084335,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.1,
+     "W": [
+      [
+       12.042548511683911,
+       8.052664231029096,
+       -9.766551122692475,
+       15.278434274333828
+      ],
+      [
+       8.052664231029096,
+       7.2069600536881495,
+       -6.895827928293303,
+       10.471577516774898
+      ],
+      [
+       -9.766551122692475,
+       -6.895827928293303,
+       8.9337448230695,
+       -13.0196263507206
+      ],
+      [
+       15.278434274333828,
+       10.471577516774898,
+       -13.0196263507206,
+       21.816746597386892
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 23,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.14769500432542915,
+     "radius_min": 0.0022602929741319614,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 23,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0043010075218976014,
+     "margin_LMI_min_over_tol": 430100.75218976015,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.2,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 23,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.6012152881305303,
+     "radius_min": 0.0022602929741319614,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 23,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.019013619663630285,
+     "margin_LMI_min_over_tol": 1901361.9663630284,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.0,
+     "W": [
+      [
+       11.994068779145474,
+       8.030872690241075,
+       -9.758879930494489,
+       15.251913708886784
+      ],
+      [
+       8.030872690241075,
+       7.201257422238085,
+       -6.909902287165765,
+       10.485988624507256
+      ],
+      [
+       -9.758879930494489,
+       -6.909902287165765,
+       8.965682510967438,
+       -13.043643937432044
+      ],
+      [
+       15.251913708886784,
+       10.485988624507256,
+       -13.043643937432044,
+       21.838991147385407
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.044571736373415716,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.0720095819415396e-102,
+     "y_outside": 0,
+     "y_max": 3.98196419232725,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 23,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.14717212964338483,
+     "radius_min": 0.0017984664182711283,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 23,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.004314536528061092,
+     "margin_LMI_min_over_tol": 431453.6528061092,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.0,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 23,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.6001429019242869,
+     "radius_min": 0.0017984664182711283,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 23,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.018978719195482725,
+     "margin_LMI_min_over_tol": 1897871.9195482724,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.2,
+     "W": [
+      [
+       11.989661804839914,
+       8.030358559856033,
+       -9.758971548080034,
+       15.253277415404163
+      ],
+      [
+       8.030358559856033,
+       7.19783139835252,
+       -6.912782159829175,
+       10.491591167400342
+      ],
+      [
+       -9.758971548080034,
+       -6.912782159829175,
+       8.96764670336356,
+       -13.04796608178429
+      ],
+      [
+       15.253277415404163,
+       10.491591167400342,
+       -13.04796608178429,
+       21.844859968154452
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.0448040365095419,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.35514087303942e-101,
+     "y_outside": 0,
+     "y_max": 3.98196419232725,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 23,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.14686909023658767,
+     "radius_min": 0.0019194191916182973,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 23,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.004317121146347514,
+     "margin_LMI_min_over_tol": 431712.1146347514,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.0,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 23,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -9.769962616701378e-15,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.6002931569787416,
+     "radius_min": 0.0019194191916182973,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 23,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.01891655394118205,
+     "margin_LMI_min_over_tol": 1891655.3941182052,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 0.9,
+     "W": [
+      [
+       11.985446192332462,
+       8.02849076273053,
+       -9.758627936479865,
+       15.251219522899618
+      ],
+      [
+       8.02849076273053,
+       7.197328123183007,
+       -6.914107623852283,
+       10.492670702059712
+      ],
+      [
+       -9.758627936479865,
+       -6.914107623852283,
+       8.970612106127426,
+       -13.050528249501328
+      ],
+      [
+       15.251219522899618,
+       10.492670702059712,
+       -13.050528249501328,
+       21.846613500073122
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.04753286017427416,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.9525208580470987e-103,
+     "y_outside": 0,
+     "y_max": 3.98196419232725,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 48,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.0658141036401503e-14,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.14989307741782953,
+     "radius_min": 5.525411766597547e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 48,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.003800963409064583,
+     "margin_LMI_min_over_tol": 380096.3409064583,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.6,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 48,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.0658141036401503e-14,
+     "slack_LP_I_min": -1.6210450759501782e-09,
+     "alpha_origin": 0.5975559444380792,
+     "radius_min": 5.525411766597547e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 48,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.01608505526287175,
+     "margin_LMI_min_over_tol": 1608505.526287175,
+     "area": 1.0,
+     "over_X0": 0.6980479837206175,
+     "time_s": 1.7,
+     "W": [
+      [
+       12.023305631115022,
+       8.04812547246581,
+       -9.743232100958092,
+       15.242367864997997
+      ],
+      [
+       8.04812547246581,
+       7.264469913675423,
+       -6.870670982526077,
+       10.459073828174901
+      ],
+      [
+       -9.743232100958092,
+       -6.870670982526077,
+       8.921123855342033,
+       -12.99166717176443
+      ],
+      [
+       15.242367864997997,
+       10.459073828174901,
+       -12.99166717176443,
+       21.791100599489575
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.016802052748520202,
+    "neurons": {
+     "dead": 0,
+     "always_active": 2,
+     "contribution_max": 1.2826609882456035
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 3.270194229525236e-16,
+     "y_outside": 0,
+     "y_max": 3.98196419232725,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 42.1
+ },
+ "1.2|0.6": {
+  "y_max": 4.0,
+  "area_X0": 28.069011575575537,
+  "domain_over_X0": 0.6305721945660916,
+  "diag": {
+   "regions": 35,
+   "complete": true,
+   "volume": 23.87662015512107,
+   "volume_sum": 23.87662021680258,
+   "error_V_max": 1.4777953083466855e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 85,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104202946e-09,
+     "alpha_origin": 0.15000000000000074,
+     "radius_min": 0.00032519927485249187,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 85,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002269808971157598,
+     "margin_LMI_min_over_tol": 226980.89711575978,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 3.0,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 85,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104202946e-09,
+     "alpha_origin": 0.5798421349623226,
+     "radius_min": 0.00032519927485249187,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 85,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.007094583468506288,
+     "margin_LMI_min_over_tol": 709458.3468506288,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 4.0,
+     "W": [
+      [
+       12.158616629843696,
+       8.26945160129694,
+       -9.724319057908737,
+       15.280589578297135
+      ],
+      [
+       8.26945160129694,
+       7.501116902036099,
+       -6.901644097594264,
+       10.64199014395782
+      ],
+      [
+       -9.724319057908737,
+       -6.901644097594264,
+       8.78928514877963,
+       -12.845366692950593
+      ],
+      [
+       15.280589578297135,
+       10.64199014395782,
+       -12.845366692950593,
+       21.55098129094648
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 91,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.146358247940415,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 91,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002269808971165198,
+     "margin_LMI_min_over_tol": 226980.8971165198,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 2.9,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 91,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.5763069694008183,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 91,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.009581949648194161,
+     "margin_LMI_min_over_tol": 958194.964819416,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 2.7,
+     "W": [
+      [
+       12.151345733343723,
+       8.36841589165381,
+       -9.623175154873621,
+       15.23698480240575
+      ],
+      [
+       8.36841589165381,
+       7.701999545026042,
+       -6.883357757633271,
+       10.765713776294428
+      ],
+      [
+       -9.623175154873621,
+       -6.883357757633271,
+       8.68996483306826,
+       -12.730111430073105
+      ],
+      [
+       15.23698480240575,
+       10.765713776294428,
+       -12.730111430073105,
+       21.456689856562857
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.051338529468913485,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 5.926170597641397e-99,
+     "y_outside": 0,
+     "y_max": 3.994834619812915,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 91,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.1451447047017421,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 91,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002269808971165198,
+     "margin_LMI_min_over_tol": 226980.8971165198,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 2.6,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 91,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.5760840542963742,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 91,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.009673280789025516,
+     "margin_LMI_min_over_tol": 967328.0789025516,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 2.6,
+     "W": [
+      [
+       12.159985948413851,
+       8.371080219261131,
+       -9.61853244850351,
+       15.240158317405003
+      ],
+      [
+       8.371080219261131,
+       7.699408855455862,
+       -6.882194033917175,
+       10.76915790762195
+      ],
+      [
+       -9.61853244850351,
+       -6.882194033917175,
+       8.685541381970038,
+       -12.725031647071592
+      ],
+      [
+       15.240158317405003,
+       10.76915790762195,
+       -12.725031647071592,
+       21.455063804452855
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.051131676219651645,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.1795618103647292e-100,
+     "y_outside": 0,
+     "y_max": 3.994834619812915,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 91,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.1450781542491711,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 91,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002269808971165198,
+     "margin_LMI_min_over_tol": 226980.8971165198,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 3.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 91,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.5764306674034452,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 91,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.008664203668698512,
+     "margin_LMI_min_over_tol": 866420.3668698511,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 3.1,
+     "W": [
+      [
+       12.16264281345477,
+       8.370929359850564,
+       -9.618146592606168,
+       15.239798301953261
+      ],
+      [
+       8.370929359850564,
+       7.697697761836401,
+       -6.881001577562439,
+       10.766544574178385
+      ],
+      [
+       -9.618146592606168,
+       -6.881001577562439,
+       8.685983495911522,
+       -12.724402752864632
+      ],
+      [
+       15.239798301953261,
+       10.766544574178385,
+       -12.724402752864632,
+       21.453675900350323
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.0496344671002964,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.2776974258256205e-101,
+     "y_outside": 0,
+     "y_max": 3.994834619812915,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 110,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.1499687529870331,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 110,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001496084212020998,
+     "margin_LMI_min_over_tol": 149608.4212020998,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 3.7,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 110,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -7.993605777301127e-15,
+     "slack_LP_I_min": -2.9338059104203012e-09,
+     "alpha_origin": 0.5752154095119835,
+     "radius_min": 0.0003251992748533125,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 110,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.007356237624376519,
+     "margin_LMI_min_over_tol": 735623.7624376519,
+     "area": 1.0,
+     "over_X0": 0.6305721945660916,
+     "time_s": 3.5,
+     "W": [
+      [
+       12.222997994930944,
+       8.298642711510567,
+       -9.61262685008557,
+       15.22325927069719
+      ],
+      [
+       8.298642711510567,
+       7.636656992930941,
+       -6.869907644424794,
+       10.684252958509173
+      ],
+      [
+       -9.61262685008557,
+       -6.869907644424794,
+       8.706757332373003,
+       -12.732961167510902
+      ],
+      [
+       15.22325927069719,
+       10.684252958509173,
+       -12.732961167510902,
+       21.43358767942041
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.05980179254247542,
+    "neurons": {
+     "dead": 0,
+     "always_active": 3,
+     "contribution_max": 0.6558047930234802
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 3.3948584678868164e-16,
+     "y_outside": 0,
+     "y_max": 3.994834619812915,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 73.8
+ },
+ "1.2|0.4": {
+  "y_max": 4.0,
+  "area_X0": 19.108307083921318,
+  "domain_over_X0": 0.523227713464831,
+  "diag": {
+   "regions": 53,
+   "complete": true,
+   "volume": 6.555161646736196,
+   "volume_sum": 6.555161671716047,
+   "error_V_max": 8.815973728815152e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 155,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999994026,
+     "alpha_origin": 0.15000000000000074,
+     "radius_min": 6.956468356834453e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 155,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001445466756748032,
+     "margin_LMI_min_over_tol": 144546.67567480318,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 6.1,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 155,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999994026,
+     "alpha_origin": 0.6534606853862576,
+     "radius_min": 6.956468356834453e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 155,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002299003426321076,
+     "margin_LMI_min_over_tol": 229900.3426321076,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 5.8,
+     "W": [
+      [
+       12.166524670788332,
+       7.837197744137728,
+       -9.648596686292986,
+       15.339968384764246
+      ],
+      [
+       7.837197744137728,
+       7.077057402114025,
+       -6.537557735085112,
+       10.15364909769838
+      ],
+      [
+       -9.648596686292986,
+       -6.537557735085112,
+       8.760576969745879,
+       -12.865338770179816
+      ],
+      [
+       15.339968384764246,
+       10.15364909769838,
+       -12.865338770179816,
+       21.995840956467674
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 183,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999999949,
+     "alpha_origin": 0.14734795005867046,
+     "radius_min": 8.402801527511524e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 183,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0010135171975419232,
+     "margin_LMI_min_over_tol": 101351.71975419231,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 4.7,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 183,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999999949,
+     "alpha_origin": 0.6618385497363427,
+     "radius_min": 8.402801527511524e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 183,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0022374180188096736,
+     "margin_LMI_min_over_tol": 223741.80188096737,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 5.0,
+     "W": [
+      [
+       12.221584982794454,
+       7.803686664218558,
+       -9.602974014675443,
+       15.286840146583634
+      ],
+      [
+       7.803686664218558,
+       7.090433949740104,
+       -6.516560679789129,
+       10.131022591538692
+      ],
+      [
+       -9.602974014675443,
+       -6.516560679789129,
+       8.746290611384689,
+       -12.823534673706684
+      ],
+      [
+       15.286840146583634,
+       10.131022591538692,
+       -12.823534673706684,
+       21.941690455432788
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.0963052366827638,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 3.7413825055916307e-82,
+     "y_outside": 0,
+     "y_max": 3.585336124725689,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 177,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.0499999999999986,
+     "alpha_origin": 0.14751091979797662,
+     "radius_min": 6.956468356835716e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 177,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0010086282236843444,
+     "margin_LMI_min_over_tol": 100862.82236843444,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 4.5,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 177,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.0499999999999986,
+     "alpha_origin": 0.662778935795434,
+     "radius_min": 6.956468356835716e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 177,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0022282090601279687,
+     "margin_LMI_min_over_tol": 222820.90601279686,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 4.3,
+     "W": [
+      [
+       12.222898319292234,
+       7.803950607631769,
+       -9.60166657347916,
+       15.284350213124032
+      ],
+      [
+       7.803950607631769,
+       7.093399947433047,
+       -6.515276325396272,
+       10.128345660736885
+      ],
+      [
+       -9.60166657347916,
+       -6.515276325396272,
+       8.746105691101834,
+       -12.82095653654573
+      ],
+      [
+       15.284350213124032,
+       10.128345660736885,
+       -12.82095653654573,
+       21.93759604212794
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.093591889297303,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.7328267350260171e-82,
+     "y_outside": 0,
+     "y_max": 3.585336124725689,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 177,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999999949,
+     "alpha_origin": 0.14710053530975106,
+     "radius_min": 6.956468356835716e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 177,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0010106018699935929,
+     "margin_LMI_min_over_tol": 101060.18699935928,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 4.5,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 177,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999999949,
+     "alpha_origin": 0.662406073159858,
+     "radius_min": 6.956468356835716e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 177,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002234133606350944,
+     "margin_LMI_min_over_tol": 223413.3606350944,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 4.7,
+     "W": [
+      [
+       12.221966699429059,
+       7.803569059803838,
+       -9.602281304012271,
+       15.285745893788384
+      ],
+      [
+       7.803569059803838,
+       7.091693422017777,
+       -6.516050693160356,
+       10.130258772892601
+      ],
+      [
+       -9.602281304012271,
+       -6.516050693160356,
+       8.746259853527548,
+       -12.82234666186008
+      ],
+      [
+       15.285745893788384,
+       10.130258772892601,
+       -12.82234666186008,
+       21.940080024516636
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.09441029874732182,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.0415728016138538e-82,
+     "y_outside": 0,
+     "y_max": 3.585336124725689,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 200,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999999949,
+     "alpha_origin": 0.1480509988444648,
+     "radius_min": 6.956468356835716e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 200,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0010073315363303202,
+     "margin_LMI_min_over_tol": 100733.15363303202,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 6.1,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 200,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.12995933017602956,
+     "slack_LP_I_min": 0.04999999999999949,
+     "alpha_origin": 0.659435911948634,
+     "radius_min": 6.956468356835716e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 200,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002127419293199316,
+     "margin_LMI_min_over_tol": 212741.9293199316,
+     "area": 1.0,
+     "over_X0": 0.523227713464831,
+     "time_s": 6.5,
+     "W": [
+      [
+       12.203886482241892,
+       7.81301292893277,
+       -9.652346334515583,
+       15.330932855621926
+      ],
+      [
+       7.81301292893277,
+       7.014109492971279,
+       -6.5323382373756775,
+       10.123047963786153
+      ],
+      [
+       -9.652346334515583,
+       -6.5323382373756775,
+       8.783432933768195,
+       -12.879636493862074
+      ],
+      [
+       15.330932855621926,
+       10.123047963786153,
+       -12.879636493862074,
+       21.99857109049862
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.09715023222753827,
+    "neurons": {
+     "dead": 1,
+     "always_active": 5,
+     "contribution_max": 0.6343594442885943
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.6354418303313762e-16,
+     "y_outside": 0,
+     "y_max": 3.585336124725689,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 105.3
+ },
+ "1.4|1": {
+  "y_max": 4.0,
+  "area_X0": 30.98514545155713,
+  "domain_over_X0": 0.739388242317214,
+  "diag": {
+   "regions": 35,
+   "complete": true,
+   "volume": 56.77479195301006,
+   "volume_sum": 56.77479202925623,
+   "error_V_max": 1.3867783366094955e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 59,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.14999999999999883,
+     "radius_min": 1.8045753099931522e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 59,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0047514496314719455,
+     "margin_LMI_min_over_tol": 475144.96314719453,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 3.2,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 59,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.5449710687747312,
+     "radius_min": 1.8045753099931522e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 59,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.013561967508271749,
+     "margin_LMI_min_over_tol": 1356196.7508271749,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 3.1,
+     "W": [
+      [
+       10.653236770445872,
+       6.305565975582743,
+       -9.911578535298942,
+       15.104853016484618
+      ],
+      [
+       6.305565975582743,
+       5.254361087319455,
+       -6.190005194865829,
+       9.312298251498053
+      ],
+      [
+       -9.911578535298942,
+       -6.190005194865829,
+       10.264297787713472,
+       -14.814157377961525
+      ],
+      [
+       15.104853016484618,
+       9.312298251498053,
+       -14.814157377961525,
+       23.828104339840493
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 65,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.1472528753012921,
+     "radius_min": 1.8045753097686843e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 65,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002553951616756572,
+     "margin_LMI_min_over_tol": 255395.1616756572,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 2.6,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 65,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.5444442971450988,
+     "radius_min": 1.8045753097686843e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 65,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.008947629889886313,
+     "margin_LMI_min_over_tol": 894762.9889886313,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 2.5,
+     "W": [
+      [
+       10.638830668494283,
+       6.296059525273815,
+       -9.902798140922807,
+       15.085514235095527
+      ],
+      [
+       6.296059525273815,
+       5.275594668229995,
+       -6.1993902016260884,
+       9.332127442237839
+      ],
+      [
+       -9.902798140922807,
+       -6.1993902016260884,
+       10.264580181093086,
+       -14.81534016480529
+      ],
+      [
+       15.085514235095527,
+       9.332127442237839,
+       -14.81534016480529,
+       23.820994473194755
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.03343633926965128,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 5.3348982071343985e-95,
+     "y_outside": 0,
+     "y_max": 3.981553397543363,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 67,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.14355185369901796,
+     "radius_min": 1.8045753097686843e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 67,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002574551126469021,
+     "margin_LMI_min_over_tol": 257455.1126469021,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 2.7,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 67,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.5425736802307761,
+     "radius_min": 1.8045753097686843e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 67,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.010391684933304973,
+     "margin_LMI_min_over_tol": 1039168.4933304973,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 2.6,
+     "W": [
+      [
+       10.674189999841266,
+       6.298847803667114,
+       -9.940291407098744,
+       15.133545840849468
+      ],
+      [
+       6.298847803667114,
+       5.18351516774572,
+       -6.186952306823689,
+       9.28970629166896
+      ],
+      [
+       -9.940291407098744,
+       -6.186952306823689,
+       10.296514812444457,
+       -14.852270147877476
+      ],
+      [
+       15.133545840849468,
+       9.28970629166896,
+       -14.852270147877476,
+       23.845780019629956
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.045054713646149436,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 2.8232227653663033e-99,
+     "y_outside": 0,
+     "y_max": 3.981553397543363,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 63,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.14566470531171255,
+     "radius_min": 1.8045753097686843e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 63,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.004751449631461918,
+     "margin_LMI_min_over_tol": 475144.9631461918,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 2.6,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 63,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632690366525367e-09,
+     "alpha_origin": 0.5429342013520343,
+     "radius_min": 1.8045753097686843e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 63,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.014759486212836794,
+     "margin_LMI_min_over_tol": 1475948.6212836793,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 2.4,
+     "W": [
+      [
+       10.647210399216203,
+       6.299789874280909,
+       -9.911077464998254,
+       15.10125584028615
+      ],
+      [
+       6.299789874280909,
+       5.253007618011879,
+       -6.196848964615122,
+       9.327470474729116
+      ],
+      [
+       -9.911077464998254,
+       -6.196848964615122,
+       10.267905010472314,
+       -14.823309462718898
+      ],
+      [
+       15.10125584028615,
+       9.327470474729116,
+       -14.823309462718898,
+       23.831876945691935
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.03543983432057557,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.543832129994202e-96,
+     "y_outside": 0,
+     "y_max": 3.981553397543363,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 101,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632688146079317e-09,
+     "alpha_origin": 0.1445028623666334,
+     "radius_min": 1.8045753098118524e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 101,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.003996552891442485,
+     "margin_LMI_min_over_tol": 399655.2891442485,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 3.9,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 101,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -1.3322676295501878e-14,
+     "slack_LP_I_min": -1.1632688146079317e-09,
+     "alpha_origin": 0.5442315941401777,
+     "radius_min": 1.8045753098118524e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 101,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.014181823200321611,
+     "margin_LMI_min_over_tol": 1418182.3200321612,
+     "area": 1.0,
+     "over_X0": 0.739388242317214,
+     "time_s": 3.7,
+     "W": [
+      [
+       10.684186862170543,
+       6.299286906275726,
+       -9.910763567097504,
+       15.12195014733416
+      ],
+      [
+       6.299286906275726,
+       5.217581933582751,
+       -6.184580365695239,
+       9.30435084880946
+      ],
+      [
+       -9.910763567097504,
+       -6.184580365695239,
+       10.268843815864473,
+       -14.816087010467019
+      ],
+      [
+       15.12195014733416,
+       9.30435084880946,
+       -14.816087010467019,
+       23.829387386641503
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.1121769264387733,
+    "neurons": {
+     "dead": 1,
+     "always_active": 5,
+     "contribution_max": 0.8300240758344546
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.1061990165914063e-16,
+     "y_outside": 0,
+     "y_max": 3.981553397543363,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 76.1
+ },
+ "1.4|0.6": {
+  "y_max": 4.0,
+  "area_X0": 19.742121904612,
+  "domain_over_X0": 0.6099629825296206,
+  "diag": {
+   "regions": 47,
+   "complete": true,
+   "volume": 12.208550754648286,
+   "volume_sum": 12.20855079911861,
+   "error_V_max": 6.577359101811453e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 109,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.04036306764805961,
+     "alpha_origin": 0.14999999999999883,
+     "radius_min": 3.621534365505824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 109,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0020441971645416986,
+     "margin_LMI_min_over_tol": 204419.71645416986,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.9,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 109,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.04036306764805961,
+     "alpha_origin": 0.6022510442913896,
+     "radius_min": 3.621534365505824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 109,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.004480393054771835,
+     "margin_LMI_min_over_tol": 448039.3054771835,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 4.0,
+     "W": [
+      [
+       10.506894840520276,
+       5.99865769216042,
+       -9.748502214742654,
+       15.040578285292225
+      ],
+      [
+       5.99865769216042,
+       5.073052784421844,
+       -5.916916643195855,
+       8.976291087024643
+      ],
+      [
+       -9.748502214742654,
+       -5.916916643195855,
+       10.198874481975604,
+       -14.802524172068946
+      ],
+      [
+       15.040578285292225,
+       8.976291087024643,
+       -14.802524172068946,
+       24.221177893068916
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 127,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.14786899604625653,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 127,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0013587044955436479,
+     "margin_LMI_min_over_tol": 135870.44955436478,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.0,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 127,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.6116558110483544,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 127,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.00179219094231982,
+     "margin_LMI_min_over_tol": 179219.094231982,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.0,
+     "W": [
+      [
+       10.5325105290738,
+       5.997303608651572,
+       -9.747737672510752,
+       15.042682276312078
+      ],
+      [
+       5.997303608651572,
+       5.064026139967748,
+       -5.9060150381969265,
+       8.957150179432569
+      ],
+      [
+       -9.747737672510752,
+       -5.9060150381969265,
+       10.191890356613426,
+       -14.781451741732512
+      ],
+      [
+       15.042682276312078,
+       8.957150179432569,
+       -14.781451741732512,
+       24.2115729737517
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.06869884849831487,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.2446569362347274e-83,
+     "y_outside": 0,
+     "y_max": 3.6592418933850834,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 127,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.14724258246424932,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 127,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001363277225287194,
+     "margin_LMI_min_over_tol": 136327.7225287194,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.3,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 127,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.6112941787830409,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 127,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.002088569346425997,
+     "margin_LMI_min_over_tol": 208856.9346425997,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.1,
+     "W": [
+      [
+       10.530330848869477,
+       5.9972104954181935,
+       -9.746588942663891,
+       15.042732072394514
+      ],
+      [
+       5.9972104954181935,
+       5.064230477310852,
+       -5.907003530041676,
+       8.960516256475097
+      ],
+      [
+       -9.746588942663891,
+       -5.907003530041676,
+       10.191283195046502,
+       -14.782105985962925
+      ],
+      [
+       15.042732072394514,
+       8.960516256475097,
+       -14.782105985962925,
+       24.21415547685355
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.07033784929541576,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.119062682408655e-82,
+     "y_outside": 0,
+     "y_max": 3.6592418933850834,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 127,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.1471584275194266,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 127,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0013594624260903493,
+     "margin_LMI_min_over_tol": 135946.24260903493,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.0,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 127,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.6113392615016925,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 127,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0019642860208175317,
+     "margin_LMI_min_over_tol": 196428.60208175317,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.0,
+     "W": [
+      [
+       10.528504603705167,
+       5.996852435173368,
+       -9.746436466886419,
+       15.04060058326756
+      ],
+      [
+       5.996852435173368,
+       5.065689432367618,
+       -5.907597728714995,
+       8.961123138239584
+      ],
+      [
+       -9.746436466886419,
+       -5.907597728714995,
+       10.192759500574095,
+       -14.783069772097715
+      ],
+      [
+       15.04060058326756,
+       8.961123138239584,
+       -14.783069772097715,
+       24.213046463164744
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.0689531254229766,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 8.808503571290321e-84,
+     "y_outside": 0,
+     "y_max": 3.6592418933850834,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 144,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.14886874022312446,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 144,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001340694050124422,
+     "margin_LMI_min_over_tol": 134069.4050124422,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.9,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 144,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.04241060326397328,
+     "slack_LP_I_min": 0.040363067647996714,
+     "alpha_origin": 0.608271880913189,
+     "radius_min": 3.621534365420103e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 144,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0024897454146413115,
+     "margin_LMI_min_over_tol": 248974.54146413115,
+     "area": 1.0,
+     "over_X0": 0.6099629825296206,
+     "time_s": 3.6,
+     "W": [
+      [
+       10.529629076846684,
+       6.005631746063661,
+       -9.74279109131238,
+       15.049778923611711
+      ],
+      [
+       6.005631746063661,
+       5.0770522238451115,
+       -5.907373133395697,
+       8.965832880179743
+      ],
+      [
+       -9.74279109131238,
+       -5.907373133395697,
+       10.186917993862632,
+       -14.775960904909065
+      ],
+      [
+       15.049778923611711,
+       8.965832880179743,
+       -14.775960904909065,
+       24.206400705434554
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.06926137858812997,
+    "neurons": {
+     "dead": 0,
+     "always_active": 6,
+     "contribution_max": 0.6360371027986216
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.4163531834836736e-16,
+     "y_outside": 0,
+     "y_max": 3.6592418933850834,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 75.9
+ },
+ "1.4|0.4": {
+  "y_max": 4.0,
+  "area_X0": 13.148626201032712,
+  "domain_over_X0": 0.4924902864262332,
+  "diag": {
+   "regions": 57,
+   "complete": true,
+   "volume": 3.2863689300399987,
+   "volume_sum": 3.286368952700696,
+   "error_V_max": 4.27436575023421e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 165,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870817776,
+     "alpha_origin": 0.14999999999999883,
+     "radius_min": 5.190880258344014e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 165,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0015273546533723767,
+     "margin_LMI_min_over_tol": 152735.46533723766,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 5.6,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 165,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870817776,
+     "alpha_origin": 0.6500451482011717,
+     "radius_min": 5.190880258344014e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 165,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001639123960201634,
+     "margin_LMI_min_over_tol": 163912.3960201634,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 5.7,
+     "W": [
+      [
+       10.480665856520519,
+       5.751539146929349,
+       -9.654001552671021,
+       15.054041101072949
+      ],
+      [
+       5.751539146929349,
+       4.860760498227605,
+       -5.65145412789684,
+       8.637020734892104
+      ],
+      [
+       -9.654001552671021,
+       -5.65145412789684,
+       10.131235286438377,
+       -14.780856206482769
+      ],
+      [
+       15.054041101072949,
+       8.637020734892104,
+       -14.780856206482769,
+       24.527338358774283
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 203,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870754507,
+     "alpha_origin": 0.1475374528478861,
+     "radius_min": 4.945306415060784e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 203,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0011504129966121751,
+     "margin_LMI_min_over_tol": 115041.2996612175,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 4.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 203,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870754507,
+     "alpha_origin": 0.6745199114787055,
+     "radius_min": 4.945306415060784e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 203,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0011211177070835625,
+     "margin_LMI_min_over_tol": 112111.77070835626,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 4.4,
+     "W": [
+      [
+       10.527128398672877,
+       5.7601973957626305,
+       -9.627411895709917,
+       15.0060360102787
+      ],
+      [
+       5.7601973957626305,
+       4.932792620363503,
+       -5.640124085635771,
+       8.608051180179276
+      ],
+      [
+       -9.627411895709917,
+       -5.640124085635771,
+       10.107855951989729,
+       -14.692619993509634
+      ],
+      [
+       15.0060360102787,
+       8.608051180179276,
+       -14.692619993509634,
+       24.432223027961925
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.09324597018722675,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 9.069880391335647e-71,
+     "y_outside": 0,
+     "y_max": 3.019367525160533,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 199,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870754507,
+     "alpha_origin": 0.14779528159369185,
+     "radius_min": 8.830807344966295e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 199,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0011344554723365415,
+     "margin_LMI_min_over_tol": 113445.54723365416,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 4.3,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 199,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870754507,
+     "alpha_origin": 0.6751932918249792,
+     "radius_min": 8.830807344966295e-06,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 199,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0011119327638047186,
+     "margin_LMI_min_over_tol": 111193.27638047186,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 4.6,
+     "W": [
+      [
+       10.514843304358008,
+       5.757622568920261,
+       -9.636711438225843,
+       15.009817784771915
+      ],
+      [
+       5.757622568920261,
+       4.920252848919732,
+       -5.642375726986335,
+       8.6052095954202
+      ],
+      [
+       -9.636711438225843,
+       -5.642375726986335,
+       10.118624090152018,
+       -14.706563343864671
+      ],
+      [
+       15.009817784771915,
+       8.6052095954202,
+       -14.706563343864671,
+       24.446279756538868
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.0876937812994848,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 9.891074518437302e-72,
+     "y_outside": 0,
+     "y_max": 3.019367525160533,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 199,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870754507,
+     "alpha_origin": 0.1473085797535867,
+     "radius_min": 4.847416333814923e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 199,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0011479789257926962,
+     "margin_LMI_min_over_tol": 114797.89257926962,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 4.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 199,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.028976009870754507,
+     "alpha_origin": 0.6751729326513215,
+     "radius_min": 4.847416333814923e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 199,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0011112445063256016,
+     "margin_LMI_min_over_tol": 111124.45063256015,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 4.5,
+     "W": [
+      [
+       10.515835915736478,
+       5.757782451006026,
+       -9.636354182261826,
+       15.009427494157546
+      ],
+      [
+       5.757782451006026,
+       4.9206673250934925,
+       -5.642436342237347,
+       8.604838789613803
+      ],
+      [
+       -9.636354182261826,
+       -5.642436342237347,
+       10.118684264376903,
+       -14.705856894298064
+      ],
+      [
+       15.009427494157546,
+       8.604838789613803,
+       -14.705856894298064,
+       24.444812494252027
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.0880366300987,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 2.7960232735983593e-71,
+     "y_outside": 0,
+     "y_max": 3.019367525160533,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 268,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.014726685353543156,
+     "alpha_origin": 0.14944296371113366,
+     "radius_min": 1.3295827251382514e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 268,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.000953594090765126,
+     "margin_LMI_min_over_tol": 95359.4090765126,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 7.0,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 268,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.7611551229366569,
+     "slack_LP_I_min": 0.014726685353543156,
+     "alpha_origin": 0.6635294484823109,
+     "radius_min": 1.3295827251382514e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 268,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0006384985486085284,
+     "margin_LMI_min_over_tol": 63849.85486085284,
+     "area": 1.0,
+     "over_X0": 0.4924902864262332,
+     "time_s": 6.9,
+     "W": [
+      [
+       10.556881451862099,
+       5.781117570390467,
+       -9.581757921717383,
+       15.033229536723399
+      ],
+      [
+       5.781117570390467,
+       4.949049890684007,
+       -5.629928801879423,
+       8.650406768002508
+      ],
+      [
+       -9.581757921717383,
+       -5.629928801879423,
+       10.045671656502277,
+       -14.648956264765811
+      ],
+      [
+       15.033229536723399,
+       8.650406768002508,
+       -14.648956264765811,
+       24.448397000949186
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.14316560980845633,
+    "neurons": {
+     "dead": 0,
+     "always_active": 3,
+     "contribution_max": 0.43163479864218973
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 8.334069229490966e-17,
+     "y_outside": 0,
+     "y_max": 3.019367525160533,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 96.2
+ },
+ "1.6|1": {
+  "y_max": 4.0,
+  "area_X0": 24.18940083056176,
+  "domain_over_X0": 0.7338399647150633,
+  "diag": {
+   "regions": 35,
+   "complete": true,
+   "volume": 34.37781504553591,
+   "volume_sum": 34.377815126748985,
+   "error_V_max": 1.3592625691671856e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 75,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.14999999999999422,
+     "radius_min": 8.262637286271613e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 75,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0032912099384312886,
+     "margin_LMI_min_over_tol": 329120.99384312885,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 3.2,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 75,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.5186424977934114,
+     "radius_min": 8.262637286271613e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 75,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0018343741125322799,
+     "margin_LMI_min_over_tol": 183437.411253228,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 3.0,
+     "W": [
+      [
+       9.09111149884971,
+       4.798902353801378,
+       -9.671518471550556,
+       14.506273150089058
+      ],
+      [
+       4.798902353801378,
+       3.7908699322576624,
+       -5.438520675326006,
+       8.075442006224398
+      ],
+      [
+       -9.671518471550556,
+       -5.438520675326006,
+       11.455278894295676,
+       -16.36886139652107
+      ],
+      [
+       14.506273150089058,
+       8.075442006224398,
+       -16.36886139652107,
+       25.662739671668398
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 83,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.14425217054176773,
+     "radius_min": 8.262637286296783e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 83,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.003291209938450443,
+     "margin_LMI_min_over_tol": 329120.9938450443,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 2.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 83,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.513467502971287,
+     "radius_min": 8.262637286296783e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 83,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0013939813593995013,
+     "margin_LMI_min_over_tol": 139398.13593995012,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 2.4,
+     "W": [
+      [
+       9.131142394167995,
+       4.827188207059195,
+       -9.681492623355556,
+       14.545905082877068
+      ],
+      [
+       4.827188207059195,
+       3.798216434686444,
+       -5.4533670423240155,
+       8.119004783119493
+      ],
+      [
+       -9.681492623355556,
+       -5.4533670423240155,
+       11.422090206875517,
+       -16.350702219153327
+      ],
+      [
+       14.545905082877068,
+       8.119004783119493,
+       -16.350702219153327,
+       25.64855096411403
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.039886531049209695,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.0511807862970398e-89,
+     "y_outside": 0,
+     "y_max": 3.9430921993790444,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 83,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.14395758814584625,
+     "radius_min": 8.262637286296783e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 83,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.003291209938450443,
+     "margin_LMI_min_over_tol": 329120.9938450443,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 2.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 83,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.5134586819576036,
+     "radius_min": 8.262637286296783e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 83,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0015252861755455645,
+     "margin_LMI_min_over_tol": 152528.61755455643,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 2.3,
+     "W": [
+      [
+       9.128717835815284,
+       4.827133113069046,
+       -9.681796180216041,
+       14.543533075949052
+      ],
+      [
+       4.827133113069046,
+       3.798191321376004,
+       -5.454496911219067,
+       8.119609314884277
+      ],
+      [
+       -9.681796180216041,
+       -5.454496911219067,
+       11.425551720230745,
+       -16.35309708905774
+      ],
+      [
+       14.543533075949052,
+       8.119609314884277,
+       -16.35309708905774,
+       25.647539122120282
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.03797702977899775,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 3.006778433332907e-92,
+     "y_outside": 0,
+     "y_max": 3.9430921993790444,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 83,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.14484519571786772,
+     "radius_min": 8.262637286296783e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 83,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.003291209938450443,
+     "margin_LMI_min_over_tol": 329120.9938450443,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 2.5,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 83,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.5140435668012477,
+     "radius_min": 8.262637286296783e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 83,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0014567664445869822,
+     "margin_LMI_min_over_tol": 145676.64445869823,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 2.3,
+     "W": [
+      [
+       9.124530538817035,
+       4.824806758875168,
+       -9.679729781677684,
+       14.538945001382142
+      ],
+      [
+       4.824806758875168,
+       3.799688441350679,
+       -5.454308446066138,
+       8.117547819830335
+      ],
+      [
+       -9.679729781677684,
+       -5.454308446066138,
+       11.427975682150695,
+       -16.353977622633444
+      ],
+      [
+       14.538945001382142,
+       8.117547819830335,
+       -16.353977622633444,
+       25.647805337151127
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.03524584034050238,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.3113692620305917e-94,
+     "y_outside": 0,
+     "y_max": 3.9430921993790444,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 124,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.14405235348548148,
+     "radius_min": 2.92423239834891e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 124,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.003177596924550176,
+     "margin_LMI_min_over_tol": 317759.6924550176,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 5.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 124,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": -6.572520305780927e-14,
+     "slack_LP_I_min": -3.275053561679897e-10,
+     "alpha_origin": 0.5137225247270105,
+     "radius_min": 2.92423239834891e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 124,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0009864459276969116,
+     "margin_LMI_min_over_tol": 98644.59276969115,
+     "area": 1.0,
+     "over_X0": 0.7338399647150633,
+     "time_s": 8.3,
+     "W": [
+      [
+       9.143900679531715,
+       4.831719133263153,
+       -9.68711488398135,
+       14.553633589870744
+      ],
+      [
+       4.831719133263153,
+       3.7996368326297985,
+       -5.453217051774467,
+       8.119112704250377
+      ],
+      [
+       -9.68711488398135,
+       -5.453217051774467,
+       11.418229993396253,
+       -16.34468430955905
+      ],
+      [
+       14.553633589870744,
+       8.119112704250377,
+       -16.34468430955905,
+       25.63823248905813
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.07033551987271092,
+    "neurons": {
+     "dead": 0,
+     "always_active": 6,
+     "contribution_max": 0.7869286655820467
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.067377824556388e-15,
+     "y_outside": 0,
+     "y_max": 3.9430921993790444,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 81.7
+ },
+ "1.6|0.6": {
+  "y_max": 4.0,
+  "area_X0": 14.642270260765683,
+  "domain_over_X0": 0.5779430660863981,
+  "diag": {
+   "regions": 51,
+   "complete": true,
+   "volume": 6.9108949296678155,
+   "volume_sum": 6.910894963018728,
+   "error_V_max": 2.8464697265917493e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 145,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301199605,
+     "alpha_origin": 0.14999999999999422,
+     "radius_min": 1.1000515960685551e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 145,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0018614921595876597,
+     "margin_LMI_min_over_tol": 186149.21595876597,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 7.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 145,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301199605,
+     "alpha_origin": 0.5308803557068271,
+     "radius_min": 1.1000515960685551e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 145,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0003771078415198399,
+     "margin_LMI_min_over_tol": 37710.784151983986,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 7.9,
+     "W": [
+      [
+       9.15140356034336,
+       4.755348918289634,
+       -9.668985828816156,
+       14.55476383577832
+      ],
+      [
+       4.755348918289634,
+       3.746711146045806,
+       -5.346527708727606,
+       7.9774415141521136
+      ],
+      [
+       -9.668985828816156,
+       -5.346527708727606,
+       11.39132376379398,
+       -16.32894443222498
+      ],
+      [
+       14.55476383577832,
+       7.9774415141521136,
+       -16.32894443222498,
+       25.710561529739174
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 175,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.1497412534688016,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 175,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001256689248857192,
+     "margin_LMI_min_over_tol": 125668.9248857192,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 6.2,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 175,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.5427532491344482,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 175,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0002218007627775429,
+     "margin_LMI_min_over_tol": 22180.076277754288,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 6.3,
+     "W": [
+      [
+       9.199309074512517,
+       4.811054649377518,
+       -9.672726142755865,
+       14.552760777219042
+      ],
+      [
+       4.811054649377518,
+       3.8161722382709775,
+       -5.378036814872157,
+       8.025503177757086
+      ],
+      [
+       -9.672726142755865,
+       -5.378036814872157,
+       11.357584825340142,
+       -16.260573918326234
+      ],
+      [
+       14.552760777219042,
+       8.025503177757086,
+       -16.260573918326234,
+       25.626933861860678
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.08399240603719849,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.637675938720744e-71,
+     "y_outside": 0,
+     "y_max": 3.2411533941628328,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 175,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.14962755342380898,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 175,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0012351521295510392,
+     "margin_LMI_min_over_tol": 123515.21295510391,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 5.7,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 175,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.5415471923064505,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 175,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.00021432911349032204,
+     "margin_LMI_min_over_tol": 21432.911349032205,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 6.7,
+     "W": [
+      [
+       9.203782651201847,
+       4.819491481489943,
+       -9.677804096924273,
+       14.555505040474642
+      ],
+      [
+       4.819491481489943,
+       3.820221326536875,
+       -5.386566110409735,
+       8.037149415373312
+      ],
+      [
+       -9.677804096924273,
+       -5.386566110409735,
+       11.360191749931296,
+       -16.261507625393914
+      ],
+      [
+       14.555505040474642,
+       8.037149415373312,
+       -16.261507625393914,
+       25.61580427232451
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.08329299604143625,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.2513404625036919e-71,
+     "y_outside": 0,
+     "y_max": 3.2411533941628328,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 175,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.1496088169750384,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 175,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001232616368731849,
+     "margin_LMI_min_over_tol": 123261.6368731849,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 5.7,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 175,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.5415947642128044,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 175,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0002140768659496084,
+     "margin_LMI_min_over_tol": 21407.68659496084,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 7.0,
+     "W": [
+      [
+       9.20074441994801,
+       4.820376304464286,
+       -9.676774263080413,
+       14.552825299400538
+      ],
+      [
+       4.820376304464286,
+       3.822173916528601,
+       -5.388801466045574,
+       8.040080654170705
+      ],
+      [
+       -9.676774263080413,
+       -5.388801466045574,
+       11.361564126643367,
+       -16.262570936144865
+      ],
+      [
+       14.552825299400538,
+       8.040080654170705,
+       -16.262570936144865,
+       25.615517536868484
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.08255183266549182,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 7.30746033591437e-72,
+     "y_outside": 0,
+     "y_max": 3.2411533941628328,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 190,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.14985845133709805,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 190,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0012979054248648916,
+     "margin_LMI_min_over_tol": 129790.54248648915,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 7.5,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 190,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 0.5586857169231063,
+     "slack_LP_I_min": 0.022087812301581966,
+     "alpha_origin": 0.5372985068927513,
+     "radius_min": 1.1000515961408824e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 190,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.00021616643188947652,
+     "margin_LMI_min_over_tol": 21616.64318894765,
+     "area": 1.0,
+     "over_X0": 0.5779430660863981,
+     "time_s": 8.2,
+     "W": [
+      [
+       9.175620348354025,
+       4.761203179469971,
+       -9.665341061288506,
+       14.561116621880219
+      ],
+      [
+       4.761203179469971,
+       3.7577642560016167,
+       -5.335195687546974,
+       7.9666696849106655
+      ],
+      [
+       -9.665341061288506,
+       -5.335195687546974,
+       11.366674111954914,
+       -16.29382823344971
+      ],
+      [
+       14.561116621880219,
+       7.9666696849106655,
+       -16.29382823344971,
+       25.699941265075122
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.12299303230481529,
+    "neurons": {
+     "dead": 0,
+     "always_active": 5,
+     "contribution_max": 0.4721615260738431
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 0,
+      "U_min_where_exits_of_X": null,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 6.833084461841709e-16,
+     "y_outside": 0,
+     "y_max": 3.2411533941628328,
+     "U_increases_o_exits_of_X": 0
+    }
+   }
+  },
+  "time_s": 137.6
+ },
+ "1.6|0.4": {
+  "y_max": 4.0,
+  "area_X0": 9.723261632280137,
+  "domain_over_X0": 0.47242105543268614,
+  "diag": {
+   "regions": 65,
+   "complete": true,
+   "volume": 1.851439991358557,
+   "volume_sum": 1.8514400105825575,
+   "error_V_max": 2.069780791202902e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.0
+  },
+  "laws": {
+   "DeePC": {
+    "kappa": {
+     "cells": 197,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.017674153287735722,
+     "alpha_origin": 0.14999999999999422,
+     "radius_min": 1.6016490116747877e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 197,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.001640124271728105,
+     "margin_LMI_min_over_tol": 164012.4271728105,
+     "area": 1.0,
+     "over_X0": 0.47242105543268614,
+     "time_s": 11.8,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 197,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": Infinity,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.017674153287735722,
+     "alpha_origin": 0.5349627026458906,
+     "radius_min": 1.6016490116747877e-05,
+     "c": 10000.0,
+     "c_cert": 9950.0,
+     "limited_by": "none",
+     "fail_saturated": 0,
+     "cells_inside": 197,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.00026383182909991233,
+     "margin_LMI_min_over_tol": 26383.182909991232,
+     "area": 1.0,
+     "over_X0": 0.47242105543268614,
+     "time_s": 11.8,
+     "W": [
+      [
+       9.180656347643573,
+       4.744748856797199,
+       -9.68262647059056,
+       14.574896706921974
+      ],
+      [
+       4.744748856797199,
+       3.7267446602768186,
+       -5.315104718462792,
+       7.939950742008689
+      ],
+      [
+       -9.68262647059056,
+       -5.315104718462792,
+       11.382769942514654,
+       -16.322870182514247
+      ],
+      [
+       14.574896706921974,
+       7.939950742008689,
+       -16.322870182514247,
+       25.709829049550834
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    }
+   },
+   "linear_s1": {
+    "kappa": {
+     "cells": 265,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 14.031651620502947,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.012838412498464874,
+     "alpha_origin": 0.12009635170567018,
+     "radius_min": 1.6016490116900048e-05,
+     "c": 14.031651620502947,
+     "c_cert": 13.961493362400432,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 223,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0012378353508229797,
+     "margin_LMI_min_over_tol": 123783.53508229797,
+     "area": 0.9090909090909091,
+     "over_X0": 0.4239105256364581,
+     "time_s": 10.2,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 265,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 30.58586749823276,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.012838412498464874,
+     "alpha_origin": 0.5615445574483781,
+     "radius_min": 1.6016490116900048e-05,
+     "c": 30.58586749823276,
+     "c_cert": 30.432938160741596,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 233,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0003652395821620667,
+     "margin_LMI_min_over_tol": 36523.95821620667,
+     "area": 0.9387755102040817,
+     "over_X0": 0.4398140980977612,
+     "time_s": 9.1,
+     "W": [
+      [
+       9.205948661321285,
+       4.764629437618621,
+       -9.621666837867204,
+       14.529947031136471
+      ],
+      [
+       4.764629437618621,
+       3.8303929352582826,
+       -5.305970670435507,
+       7.923925346401849
+      ],
+      [
+       -9.621666837867204,
+       -5.305970670435507,
+       11.298335674248479,
+       -16.179824116948026
+      ],
+      [
+       14.529947031136471,
+       7.923925346401849,
+       -16.179824116948026,
+       25.665322729122547
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.10975744725538772,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 1,
+      "U_min_where_exits_of_X": 14.362912462401937,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 1,
+      "U_min_where_exits_of_X": 14.362912462401937,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 4.791767290768812e-60,
+     "y_outside": 0,
+     "y_max": 2.7241159302913407,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s2": {
+    "kappa": {
+     "cells": 263,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 14.031924007686413,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.013221730231479295,
+     "alpha_origin": 0.12511191723678872,
+     "radius_min": 1.6016490116900048e-05,
+     "c": 14.031924007686413,
+     "c_cert": 13.961764387647982,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 221,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0012292499088874867,
+     "margin_LMI_min_over_tol": 122924.99088874867,
+     "area": 0.9090909090909091,
+     "over_X0": 0.4239131217881105,
+     "time_s": 8.5,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 263,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 30.516342511799706,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.013221730231479295,
+     "alpha_origin": 0.5604232064895187,
+     "radius_min": 1.6016490116900048e-05,
+     "c": 30.516342511799706,
+     "c_cert": 30.36376079924071,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 231,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0003784582403524136,
+     "margin_LMI_min_over_tol": 37845.82403524136,
+     "area": 0.9387755102040817,
+     "over_X0": 0.4397388752727352,
+     "time_s": 8.9,
+     "W": [
+      [
+       9.207590752823156,
+       4.772007747859199,
+       -9.62466619725139,
+       14.531024421506087
+      ],
+      [
+       4.772007747859199,
+       3.8347182272100193,
+       -5.313968773254884,
+       7.935011619568686
+      ],
+      [
+       -9.62466619725139,
+       -5.313968773254884,
+       11.300109858579557,
+       -16.180568659847797
+      ],
+      [
+       14.531024421506087,
+       7.935011619568686,
+       -16.180568659847797,
+       25.65758116137392
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.10980774416576788,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 1,
+      "U_min_where_exits_of_X": 14.362912462401937,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 1,
+      "U_min_where_exits_of_X": 14.362912462401937,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 1.834099186869118e-60,
+     "y_outside": 0,
+     "y_max": 2.7241159302913407,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "linear_s3": {
+    "kappa": {
+     "cells": 265,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 14.032835415933993,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.012945694987060746,
+     "alpha_origin": 0.12207619999652689,
+     "radius_min": 1.6016490116900048e-05,
+     "c": 14.032835415933993,
+     "c_cert": 13.962671238854323,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 223,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0012347548320542682,
+     "margin_LMI_min_over_tol": 123475.48320542682,
+     "area": 0.9090909090909091,
+     "over_X0": 0.4239218075870004,
+     "time_s": 8.3,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 265,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 30.549139971309586,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.012945694987060746,
+     "alpha_origin": 0.5611357151027432,
+     "radius_min": 1.6016490116900048e-05,
+     "c": 30.549139971309586,
+     "c_cert": 30.396394271453037,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 233,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0003715008646080265,
+     "margin_LMI_min_over_tol": 37150.086460802646,
+     "area": 0.9387755102040817,
+     "over_X0": 0.43971173727312185,
+     "time_s": 10.7,
+     "W": [
+      [
+       9.203740537796426,
+       4.767195632336961,
+       -9.621264972885516,
+       14.52861308658469
+      ],
+      [
+       4.767195632336961,
+       3.8327187264076086,
+       -5.309636777264491,
+       7.929349122469301
+      ],
+      [
+       -9.621264972885516,
+       -5.309636777264491,
+       11.29912795546178,
+       -16.180644213378358
+      ],
+      [
+       14.52861308658469,
+       7.929349122469301,
+       -16.180644213378358,
+       25.664412780284042
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.10988377087786838,
+    "neurons": {
+     "dead": 0,
+     "always_active": 0,
+     "contribution_max": 0.0
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 1,
+      "U_min_where_exits_of_X": 14.362912462401937,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 1,
+      "U_min_where_exits_of_X": 14.362912462401937,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 2.1685822936335338e-60,
+     "y_outside": 0,
+     "y_max": 2.7241159302913407,
+     "U_increases_o_exits_of_X": 0
+    }
+   },
+   "4x4_s1": {
+    "kappa": {
+     "cells": 392,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 10.274764934763015,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.0017323182325723468,
+     "alpha_origin": 0.14800940249662323,
+     "radius_min": 1.0782446657629656e-05,
+     "c": 10.274764934763015,
+     "c_cert": 10.2233911100892,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 266,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0010483950729390794,
+     "margin_LMI_min_over_tol": 104839.50729390794,
+     "area": 0.8107606679035251,
+     "over_X0": 0.3729727825012156,
+     "time_s": 15.4,
+     "W": null,
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "full": {
+     "cells": 392,
+     "cells_thin_1e-6": 0,
+     "fail_without_level": 0,
+     "c_Y": Infinity,
+     "c_I": 22.260870206693998,
+     "slack_LP_Y_min": 1.1011362569120475,
+     "slack_LP_I_min": 0.0017323182325723468,
+     "alpha_origin": 0.5346287353024973,
+     "radius_min": 1.0782446657629656e-05,
+     "c": 22.260870206693998,
+     "c_cert": 22.149565855660526,
+     "limited_by": "I",
+     "fail_saturated": 0,
+     "cells_inside": 272,
+     "thin_inside": 0,
+     "U_min_of_thin": Infinity,
+     "margin_LMI_min": 0.0002792936563452083,
+     "margin_LMI_min_over_tol": 27929.36563452083,
+     "area": 0.8256029684601113,
+     "over_X0": 0.3832617187840167,
+     "time_s": 14.9,
+     "W": [
+      [
+       9.193366547236398,
+       4.7448418686094005,
+       -9.601508339450492,
+       14.591380237641166
+      ],
+      [
+       4.7448418686094005,
+       3.7438833941845195,
+       -5.274406321752,
+       7.923485990888013
+      ],
+      [
+       -9.601508339450492,
+       -5.274406321752,
+       11.254411233167074,
+       -16.186983006541666
+      ],
+      [
+       14.591380237641166,
+       7.923485990888013,
+       -16.186983006541666,
+       25.808338571042086
+      ]
+     ],
+     "true_plant": {
+      "trajectories": 5000,
+      "U_no_decrease": 0,
+      "exit_of_S_c": 0,
+      "violate_bounds": 0,
+      "outputs_outside_of_pset": 0,
+      "law_undefined": 0,
+      "no_converge_1e-4": 0
+     }
+    },
+    "error_max": 0.1755049483953583,
+    "neurons": {
+     "dead": 0,
+     "always_active": 2,
+     "contribution_max": 0.3111842983935953
+    },
+    "counterexamples": {
+     "samples": 180000,
+     "true_plant": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 61,
+      "U_min_where_exits_of_X": 10.71453978988776,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     },
+     "predictor_set": {
+      "U_increases": 0,
+      "U_min_where_increases": null,
+      "exits_of_X": 61,
+      "U_min_where_exits_of_X": 10.71453978988776,
+      "y_outside": 0,
+      "U_min_where_y_outside": null
+     }
+    },
+    "simulation_domain": {
+     "n": 3000,
+     "no_converge_1e-4": 0,
+     "norm_final_max": 8.661502890073505e-17,
+     "y_outside": 0,
+     "y_max": 2.7241159302913407,
+     "U_increases_o_exits_of_X": 1
+    }
+   }
+  },
+  "time_s": 187.4
+ }
+}

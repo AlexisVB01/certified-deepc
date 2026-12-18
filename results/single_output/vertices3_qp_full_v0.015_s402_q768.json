@@ -1,0 +1,18 @@
+{
+ "DeePC": {
+  "pairs": 51147,
+  "without_QP": 0,
+  "U_increases": 0,
+  "exits_of_S_c": 0,
+  "y_outside": 0,
+  "max_dU_over_xi2": -0.19226582203458287
+ },
+ "s1": {
+  "pairs": 52032,
+  "without_QP": 0,
+  "U_increases": 0,
+  "exits_of_S_c": 0,
+  "y_outside": 0,
+  "max_dU_over_xi2": -0.1931760721057887
+ }
+}

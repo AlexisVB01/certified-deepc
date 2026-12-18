@@ -1,0 +1,162 @@
+{
+ "2|10": {
+  "complete": true,
+  "regions": 31,
+  "without_region_sets_active": 12,
+  "numbers": 715,
+  "facets": 112,
+  "flops": 904,
+  "time_enumeration_s": 4.9,
+  "gaps": null,
+  "diag": {
+   "regions": 31,
+   "complete": true,
+   "volume": 83.0089211940876,
+   "volume_sum": 83.008371071931,
+   "error_V_max": 1.2145271455210604e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 14,
+   "n_z": 6,
+   "lambda_g": 0.004603670761152856
+  }
+ },
+ "3|5": {
+  "error": "ValueError: Invalid input for linprog: c must be a 1-D array and must not have more than one non-singleton dimension"
+ },
+ "3|10": {
+  "complete": true,
+  "regions": 36,
+  "without_region_sets_active": 12,
+  "numbers": 1645,
+  "facets": 199,
+  "flops": 2400,
+  "time_enumeration_s": 8.7,
+  "gaps": 0,
+  "diag": {
+   "regions": 36,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 1.1106621400358563e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 16,
+   "n_z": 4,
+   "lambda_g": 0.004153318920716217
+  }
+ },
+ "2|5": {
+  "complete": true,
+  "regions": 3,
+  "without_region_sets_active": 0,
+  "numbers": 55,
+  "facets": 8,
+  "flops": 72,
+  "time_enumeration_s": 1.1,
+  "gaps": null,
+  "diag": {
+   "regions": 3,
+   "complete": true,
+   "volume": 33.4458675263757,
+   "volume_sum": 33.4458675589249,
+   "error_V_max": 5.747475828599136e-10,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 9,
+   "n_z": 1,
+   "lambda_g": 0.003972634382093096
+  }
+ },
+ "3|7": {
+  "complete": true,
+  "regions": 5,
+  "without_region_sets_active": 2,
+  "numbers": 217,
+  "facets": 26,
+  "flops": 324,
+  "time_enumeration_s": 1.3,
+  "gaps": 0,
+  "diag": {
+   "regions": 5,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 5.815428139044343e-10,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 13,
+   "n_z": 1,
+   "lambda_g": 0.003785386343243155
+  }
+ },
+ "2|20": {
+  "complete": true,
+  "regions": 163,
+  "without_region_sets_active": 4,
+  "numbers": 3985,
+  "facets": 634,
+  "flops": 5080,
+  "time_enumeration_s": 52.5,
+  "gaps": null,
+  "diag": {
+   "regions": 163,
+   "complete": true,
+   "volume": 83.05713657071294,
+   "volume_sum": 83.05411116344561,
+   "error_V_max": 7.71974839608447e-09,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 24,
+   "n_z": 16,
+   "lambda_g": 0.005076956714585498
+  }
+ },
+ "3|20": {
+  "complete": true,
+  "regions": 306,
+  "without_region_sets_active": 32,
+  "numbers": 11921,
+  "facets": 1397,
+  "flops": 16776,
+  "time_enumeration_s": 97.8,
+  "gaps": 0,
+  "diag": {
+   "regions": 306,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 4.911613871172449e-08,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 26,
+   "n_z": 14,
+   "lambda_g": 0.004766408236086523
+  }
+ },
+ "2|30": {
+  "error": "QhullError: QH6271 qhull topology error (qh_check_dupridge): wide merge (1104.5x wider) due to dupridge between f2587 and f2586 (vertex dist 7.9e-06), merge dist 1.2e-10, while processing p1803\n- Allow error with"
+ },
+ "3|30": {
+  "complete": true,
+  "regions": 544,
+  "without_region_sets_active": 24,
+  "numbers": 21350,
+  "facets": 2506,
+  "flops": 30084,
+  "time_enumeration_s": 237.2,
+  "gaps": 0,
+  "diag": {
+   "regions": 544,
+   "complete": true,
+   "volume": null,
+   "volume_sum": null,
+   "error_V_max": 3.202045348871252e-07,
+   "without_region": 0,
+   "qp_without_solve": 0,
+   "rank_hankel": 36,
+   "n_z": 24,
+   "lambda_g": 0.005038917833702546
+  }
+ }
+}

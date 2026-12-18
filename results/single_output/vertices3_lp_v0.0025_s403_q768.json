@@ -1,0 +1,122 @@
+{
+ "v": 0.0025,
+ "v_pct": 0.05,
+ "rng_seed": 403,
+ "q_e": 768,
+ "mode": "lp",
+ "predictor_set": {
+  "L": 4.244747655113832,
+  "norm1_fy": 4.235995622804902,
+  "wb_over_v": 5.24474806035858,
+  "halfwidth": 0.006142777666914293,
+  "f0_inside": true,
+  "f0_in_ellipsoid": 0.0012067405677683258,
+  "vertices": 2047
+ },
+ "vertices_S": 2004,
+ "regions": 36,
+ "facets": 24,
+ "V_min_gaps": Infinity,
+ "complete": true,
+ "DeePC": {
+  "W": [
+   0.05981285731057227,
+   0.11827365495655938,
+   0.21028246962642608,
+   0.18663042068034985,
+   0.4742242312975387,
+   0.9217591232833444
+  ],
+  "t": 0.06344297448966879,
+  "c_V_design": Infinity,
+  "vertices": 2004,
+  "cells": 257695,
+  "multipliers_reused": 250915,
+  "fail_without_level": 5,
+  "c_Y": 67.12263199484366,
+  "c_I": 67.12263199484366,
+  "alpha_origin": 0.06344297450018999,
+  "margin_LMI_min_without_level": 1.000976253145219e-06,
+  "c": 67.12263199484366,
+  "c_cert": 66.78701883486944,
+  "limited_by": "Y",
+  "margin_LMI_min": 1.000976253145219e-06,
+  "time_s": 79.7,
+  "window_fraction": 0.8422,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 265811,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.0806367332724641
+  },
+  "ellipsoid": {
+   "c": 16.398753921681063,
+   "limited_by": "D'",
+   "fail_without_level": 52,
+   "cells": 201,
+   "alpha_origin": 0.04967585908189015,
+   "window_fraction": 0.24756666666666666
+  }
+ },
+ "s1": {
+  "W": [
+   0.06068753170849588,
+   0.11964295065138804,
+   0.21399410951627257,
+   0.1985146849931139,
+   0.4767406182522484,
+   0.9265495345120033
+  ],
+  "t": 0.06291240298039857,
+  "c_V_design": Infinity,
+  "vertices": 2004,
+  "cells": 296751,
+  "multipliers_reused": 289834,
+  "fail_without_level": 8,
+  "c_Y": 67.36953142479183,
+  "c_I": 67.36953142479183,
+  "alpha_origin": 0.06291240304969584,
+  "margin_LMI_min_without_level": 1.003389720055065e-06,
+  "c": 67.36953142479183,
+  "c_cert": 67.03268376766788,
+  "limited_by": "Y",
+  "margin_LMI_min": 1.003389720055065e-06,
+  "time_s": 92.6,
+  "window_fraction": 0.8426666666666667,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 265901,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.07645780038382753
+  },
+  "ellipsoid": {
+   "c": 14.704232091364412,
+   "limited_by": "D'",
+   "fail_without_level": 52,
+   "cells": 229,
+   "alpha_origin": 0.048978737072484964,
+   "window_fraction": 0.21863333333333335
+  }
+ },
+ "time_s": 277.2
+}

@@ -1,0 +1,106 @@
+{
+ "v": 0.0025,
+ "v_pct": 0.05,
+ "rng_seed": 401,
+ "q_e": 768,
+ "mode": "lp",
+ "predictor_set": {
+  "L": 4.2451059176059935,
+  "norm1_fy": 4.23575560455031,
+  "wb_over_v": 5.2451063228511,
+  "halfwidth": 0.007293433832387177,
+  "f0_inside": true,
+  "f0_in_ellipsoid": 0.0008839375196919156,
+  "vertices": 2748
+ },
+ "vertices_S": 2699,
+ "regions": 37,
+ "facets": 24,
+ "V_min_gaps": Infinity,
+ "complete": true,
+ "DeePC": {
+  "W": [
+   0.0665560905231391,
+   0.11079689284662794,
+   0.1947363902455607,
+   0.17949478550950007,
+   0.5200379201736354,
+   0.9238938963901246
+  ],
+  "t": 0.05363800140528115,
+  "c_V_design": Infinity,
+  "vertices": 2699,
+  "cells": 342035,
+  "multipliers_reused": 331430,
+  "fail_without_level": 14,
+  "c_Y": 67.30640415053276,
+  "c_I": 67.30640415053276,
+  "alpha_origin": 0.05363800148777831,
+  "margin_LMI_min_without_level": 9.430497977193718e-10,
+  "c": 67.30640415053276,
+  "c_cert": 66.96987212978009,
+  "limited_by": "Y",
+  "margin_LMI_min": 9.430497977193718e-10,
+  "time_s": 277.2,
+  "window_fraction": 0.8405,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 265718,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.06947247814893084
+  }
+ },
+ "s1": {
+  "W": [
+   0.06632131475380552,
+   0.11051190874920536,
+   0.19731427896948883,
+   0.18125280838511096,
+   0.5223866904837868,
+   0.9276704646472941
+  ],
+  "t": 0.053080561484639875,
+  "c_V_design": Infinity,
+  "vertices": 2699,
+  "cells": 394979,
+  "multipliers_reused": 383973,
+  "fail_without_level": 13,
+  "c_Y": 67.42200392840822,
+  "c_I": 67.42200392840822,
+  "alpha_origin": 0.05308056147824334,
+  "margin_LMI_min_without_level": 9.409610574893546e-10,
+  "c": 67.42200392840822,
+  "c_cert": 67.08489390876618,
+  "limited_by": "Y",
+  "margin_LMI_min": 9.409610574893546e-10,
+  "time_s": 333.3,
+  "window_fraction": 0.8408333333333333,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 265527,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.06615977323142809
+  }
+ },
+ "time_s": 702.1
+}

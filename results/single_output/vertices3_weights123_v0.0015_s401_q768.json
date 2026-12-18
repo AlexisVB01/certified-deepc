@@ -1,0 +1,92 @@
+{
+ "v": 0.0015,
+ "v_pct": 0.03,
+ "rng_seed": 401,
+ "q_e": 768,
+ "mode": "weights123",
+ "predictor_set": {
+  "L": 4.241455246971339,
+  "norm1_fy": 4.235891193273971,
+  "wb_over_v": 5.24145591887946,
+  "halfwidth": 0.00437037314370051,
+  "f0_inside": true,
+  "f0_in_ellipsoid": 0.0006829819767378031,
+  "vertices": 2728
+ },
+ "vertices_S": 2700,
+ "regions": 39,
+ "facets": 27,
+ "V_min_gaps": Infinity,
+ "complete": true,
+ "DeePC": {
+  "W": null,
+  "t": null,
+  "c_V_design": null,
+  "vertices": 2700,
+  "cells": 338843,
+  "multipliers_reused": 329055,
+  "fail_without_level": 6,
+  "c_Y": 49.16235317554627,
+  "c_I": 49.16235317554627,
+  "alpha_origin": 0.04157736727219738,
+  "margin_LMI_min_without_level": 1.017217913940035e-06,
+  "c": 49.16235317554627,
+  "c_cert": 48.91654140966854,
+  "limited_by": "Y",
+  "margin_LMI_min": 1.017217913940035e-06,
+  "time_s": 168.6,
+  "window_fraction": 0.7719,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 251217,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.05627032856889695
+  }
+ },
+ "s1": {
+  "W": null,
+  "t": null,
+  "c_V_design": null,
+  "vertices": 2700,
+  "cells": 390679,
+  "multipliers_reused": 380419,
+  "fail_without_level": 8,
+  "c_Y": 49.162353188608826,
+  "c_I": 49.162353188608826,
+  "alpha_origin": 0.04088727652273391,
+  "margin_LMI_min_without_level": 1.0041231435282013e-06,
+  "c": 49.162353188608826,
+  "c_cert": 48.91654142266578,
+  "limited_by": "Y",
+  "margin_LMI_min": 1.0041231435282013e-06,
+  "time_s": 214.4,
+  "window_fraction": 0.7719,
+  "simulation": {
+   "trajectories": 4000,
+   "U_no_decrease": 0,
+   "exit_of_S_c": 0,
+   "violate_bounds": 0,
+   "outputs_outside_of_pset": 0,
+   "law_undefined": 0,
+   "no_converge_1e-4": 0
+  },
+  "control": {
+   "pairs": 251217,
+   "U_increases": 0,
+   "exits_of_S_c": 0,
+   "y_outside": 0,
+   "max_dU_over_xi2": -0.056270328568898624
+  }
+ },
+ "time_s": 500.2
+}

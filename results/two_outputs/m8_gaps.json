@@ -1,0 +1,1032 @@
+{
+ "rank|m1|401": {
+  "T_by_level_pct": {
+   "0.1": 2,
+   "0.2": 2,
+   "0.5": 2,
+   "1": 2,
+   "1.5": 2,
+   "2": 2,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "8": 1,
+   "10": 0
+  },
+  "max_pct_with_T2": 2.234375
+ },
+ "rank|m1|402": {
+  "T_by_level_pct": {
+   "0.1": 2,
+   "0.2": 2,
+   "0.5": 2,
+   "1": 2,
+   "1.5": 2,
+   "2": 2,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "8": 1,
+   "10": 0
+  },
+  "max_pct_with_T2": 2.2421875
+ },
+ "rank|m1|403": {
+  "T_by_level_pct": {
+   "0.1": 2,
+   "0.2": 2,
+   "0.5": 2,
+   "1": 2,
+   "1.5": 2,
+   "2": 2,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "8": 1,
+   "10": 0
+  },
+  "max_pct_with_T2": 2.2421875
+ },
+ "rank|m1|worst_pct": 2.234375,
+ "orthants|m1|0.1|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.1|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.1|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.2|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.2|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.2|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.3|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.3|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.3|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.4|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.4|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.4|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.5|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.5|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.5|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.6|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.6|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.6|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.8|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.8|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.8|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.9|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.9|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|0.9|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1.2|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1.2|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1.2|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1.35|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1.35|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m1|1.35|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "T3|m1|401": [
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  },
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  }
+ ],
+ "T3|m1|402": [
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  },
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  }
+ ],
+ "T3|m1|403": [
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  },
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  }
+ ],
+ "rank|m2|401": {
+  "T_by_level_pct": {
+   "0.1": 2,
+   "0.2": 2,
+   "0.5": 2,
+   "1": 2,
+   "1.5": 2,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 1,
+   "8": 1,
+   "10": 1
+  },
+  "max_pct_with_T2": 5.65625
+ },
+ "rank|m2|402": {
+  "T_by_level_pct": {
+   "0.1": 2,
+   "0.2": 2,
+   "0.5": 2,
+   "1": 2,
+   "1.5": 2,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 1,
+   "8": 1,
+   "10": 1
+  },
+  "max_pct_with_T2": 5.640625
+ },
+ "rank|m2|403": {
+  "T_by_level_pct": {
+   "0.1": 2,
+   "0.2": 2,
+   "0.5": 2,
+   "1": 2,
+   "1.5": 2,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 1,
+   "8": 1,
+   "10": 1
+  },
+  "max_pct_with_T2": 5.640625
+ },
+ "rank|m2|worst_pct": 5.640625,
+ "orthants|m2|0.1|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.1|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.1|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.3|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.3|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.3|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.6|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.6|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|0.6|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1.1|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1.1|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1.1|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1.2|401": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1.2|402": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "orthants|m2|1.2|403": [
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  },
+  {
+   "status": {
+    "optimal": 1,
+    "empty": 15
+   },
+   "bounded": true
+  }
+ ],
+ "T3|m2|401": [
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  },
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  }
+ ],
+ "T3|m2|402": [
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  },
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  }
+ ],
+ "T3|m2|403": [
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  },
+  {
+   "status": {
+    "optimal": 10,
+    "unbounded": 12,
+    "empty": 42
+   },
+   "bounded": false
+  }
+ ],
+ "a_only_orthant_in_all": true,
+ "T3_no_bounded_in_all": true
+}
