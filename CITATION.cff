@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Certified Replacement of Data-Enabled Predictive Control by Piecewise-Affine Laws from Noisy Input-Output Data"
+authors:
+  - family-names: Vaca
+    given-names: Alexis
+  - family-names: Giannini
+    given-names: Francesco
+  - family-names: Pupo
+    given-names: Francesco
+repository-code: "https://github.com/AlexisVB01/certified-deepc"
+license: MIT
+version: 1.0.0
+preferred-citation:
+  type: article
+  title: "Certified Replacement of Data-Enabled Predictive Control by Piecewise-Affine Laws from Noisy Input-Output Data"
+  authors:
+    - family-names: Vaca
+      given-names: Alexis
+    - family-names: Giannini
+      given-names: Francesco
+    - family-names: Pupo
+      given-names: Francesco
+  journal: "IEEE Control Systems Letters"
+  notes: "Submitted."
