@@ -75,6 +75,7 @@ if __name__ == "__main__":
           rf"quadratic (ZCX), exact data ({z['over_X0']:.2f})",
           "true plant from the noisy-data set", r"output bound $|y|\leq 4$"]
     fig.legend(h, et, loc="outside lower center", ncol=1, frameon=False, handlelength=2.2)
+    os.makedirs(OUT, exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(OUT, f"fig2_certified_sets.{ext}"), dpi=250)
     print("areas / X0: exact", a_ex / a0, "noise", a_r / a0, "(JSON", e["over_X0"], ") ZCX", z["over_X0"], "| |y|max traj", np.abs(xs[:, :, 0]).max())
