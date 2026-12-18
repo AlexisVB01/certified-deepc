@@ -82,7 +82,7 @@ Fig. 1 is a diagram of the method and has no data.
 pytest tests
 ```
 
-The smoke test builds the explicit DeePC law of order 2 from exact data, certifies it on the whole domain and compares the result with `results/single_output/nominal.json` (a few minutes).
+The smoke test builds the explicit DeePC law of order 2 from exact data, certifies it on the whole domain and compares the result with `results/single_output/nominal.json` (under a minute).
 
 ## How to cite
 
