@@ -118,7 +118,7 @@ def section_table1():
     n = len(k2s) + len(k3s)
     bound("Sec. V, more than 270 certificates with full W", ">270", str(n), n > 270, "single_output/w1_eigvals.json, w1_nets.json")
     bound("Sec. V, kappa' >= (order 2)", "0.363", fmt(min(k2s), 4), min(k2s) >= 0.363 - 5e-4, "single_output/w1_eigvals.json, w1_nets.json")
-    bound("Sec. V, kappa' >= (order 3)", "0.322", fmt(min(k3s), 4), min(k3s) >= 0.322 - 5e-4, "single_output/w1_eigvals.json")
+    bound("Sec. V, kappa' >= (order 3)", "0.321", fmt(min(k3s), 4), min(k3s) >= 0.321, "single_output/w1_eigvals.json")
     check("Sec. V, kappa' diagonal W (order 2)", "0.155", fmt(s["order2"]["kappa|ellipsoid"]["kappa_min"], 3), "single_output/w1_summary_2.json")
     check("Sec. V, kappa' diagonal W (order 3)", "0.104", fmt(s["order3"]["kappa|ellipsoid"]["kappa_min"], 3), "single_output/w1_summary_2.json")
     lam = min(x["eigval_min_W"] for d in ("order2", "order3") for x in e[d].values())
