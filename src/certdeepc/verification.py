@@ -7,7 +7,7 @@ import clarabel
 import numpy as np
 import scipy.sparse as sp
 
-from .config import EMPTY_RADIUS, TOL_LP, TOL_SDP
+from .config import EMPTY_RADIUS, MARGIN_MIN, TOL_LP, TOL_SDP
 from .deepc import state_area, area_fraction, weight
 from .optim import AJ, SOLVED, max_eigval, cheb, cell_scale, lin, lp_max, no_net, row_norm, normalize, prod, sdp
 
@@ -230,7 +230,7 @@ def evaluate(law, regs, dm, pool, M=None, cs=None, a0=None, margins=True, w=None
     t0 = time.time()
     cell_list, ex = cells(law, regs, dm, pool)
     mg = np.array(pool.map(t_margin, [(c, dm, None) for c in cell_list], chunksize=2)) if cell_list else np.zeros(0)
-    bad = [k for k in range(len(cell_list)) if mg[k] <= 0]
+    bad = [k for k in range(len(cell_list)) if mg[k] <= MARGIN_MIN]
     fin = [k for k in range(len(cell_list)) if cell_list[k]["rad"] < 1e-6]
     res = {"cells": len(cell_list), "cells_thin_1e-6": len(fin), "fail_without_level": len(bad), "c_Y": ex["c_Y"], "c_I": ex["c_I"], "slack_LP_Y_min": ex["sl_Y"], "slack_LP_I_min": ex["sl_I"],
            "alpha_origin": min((mg[k] for k in range(len(cell_list)) if cell_list[k]["orig"]), default=None), "radius_min": min((c["rad"] for c in cell_list), default=None)}
@@ -240,7 +240,7 @@ def evaluate(law, regs, dm, pool, M=None, cs=None, a0=None, margins=True, w=None
     c_s = c_hi
     if bad:
         lo_c = pool.map(t_bound, [(cell_list[k], dm) for k in bad], chunksize=1)
-        ok = lambda c: all(x > 0 for x in pool.map(t_margin, [(cell_list[k], dm, c) for k, l in zip(bad, lo_c) if l < c], chunksize=1))
+        ok = lambda c: all(x > MARGIN_MIN for x in pool.map(t_margin, [(cell_list[k], dm, c) for k, l in zip(bad, lo_c) if l < c], chunksize=1))
         hi_f = min(c_hi, 1e4)
         if not ok(hi_f):
             lo, hi, lim = max(min(lo_c), 0.0), hi_f, "D'"

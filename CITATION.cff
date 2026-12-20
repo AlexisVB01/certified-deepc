@@ -6,6 +6,10 @@ authors:
     given-names: Alexis
   - family-names: Giannini
     given-names: Francesco
+  - family-names: Vaca
+    given-names: Kerly
+    affiliation: "Universitat Politècnica de Catalunya (UPC)"
+    orcid: "https://orcid.org/0000-0002-2650-6400"
   - family-names: Pupo
     given-names: Francesco
 repository-code: "https://github.com/AlexisVB01/certified-deepc"
@@ -19,6 +23,10 @@ preferred-citation:
       given-names: Alexis
     - family-names: Giannini
       given-names: Francesco
+    - family-names: Vaca
+      given-names: Kerly
+      affiliation: "Universitat Politècnica de Catalunya (UPC)"
+      orcid: "https://orcid.org/0000-0002-2650-6400"
     - family-names: Pupo
       given-names: Francesco
   journal: "IEEE Control Systems Letters"

@@ -5,7 +5,7 @@ import time
 
 import numpy as np
 
-from .config import EMPTY_RADIUS, TOL_SDP
+from .config import EMPTY_RADIUS, MARGIN_MIN, TOL_SDP
 from .deepc import U_fun, samples
 from .optim import cheb, cell_scale, lin, row_norm, normalize, prod, sdp
 from .plant import step_windows
@@ -136,7 +136,7 @@ def certify(pool, cs, law, R, tb, v_on, alphas=(0.1, 0.25, 0.4, 0.55, 0.7, 0.85)
         return {**result, "certified": False, "reason": "c_inv >= 0.9 c", "c": c, "best_q": best_q, "time_s": round(time.time() - t0, 1)}
     mg = np.array(pool.map(t_mar, [(x, dm, c, best_q["alpha"], best_q["mu_dbar2"]) for x in den], chunksize=1))
     cmin = 1.001 * best_q["c_inv"]
-    result.update({"certified": bool(mg.min() > 0 and cmin < c), "c": c, "c_min": cmin, "c_min_over_c": cmin / c, **best_q, "cells_inside": len(den),
+    result.update({"certified": bool(mg.min() > MARGIN_MIN and cmin < c), "c": c, "c_min": cmin, "c_min_over_c": cmin / c, **best_q, "cells_inside": len(den),
                 "margin_LMI_min": float(mg.min()), "margin_LMI_min_over_tol": float(mg.min() / TOL_SDP), "time_s": round(time.time() - t0, 1)})
     return result
 

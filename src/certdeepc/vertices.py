@@ -8,13 +8,12 @@ from fractions import Fraction
 import numpy as np
 from scipy.spatial import HalfspaceIntersection, QhullError
 
-from .config import EMPTY_RADIUS
+from .config import EMPTY_RADIUS, MARGIN_MIN
 from .deepc import U_fun, state_area, area_fraction, samples
 from .optim import cheb, cell_scale, lp_max, no_net, row_norm, sdp
 from .verification import Domain, bound_QP, bound_sdp, form, light
 
 
-MARGIN_MIN = 1e-7
 
 
 

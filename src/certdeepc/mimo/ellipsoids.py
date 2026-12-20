@@ -11,14 +11,13 @@ from scipy.spatial import HalfspaceIntersection, QhullError
 
 import certdeepc.optim as _optim
 import certdeepc.verification as _verify
-from certdeepc.config import EMPTY_RADIUS
+from certdeepc.config import EMPTY_RADIUS, MARGIN_MIN
 from certdeepc.deepc import U_fun, V_law, samples, weight
 from certdeepc.memory_design import origin_region
 from certdeepc.optim import LPO, max_eigval, cell_scale, lin, no_net, row_norm, normalize, prod, sdp
 from certdeepc.laws import law_of
 from certdeepc.verification import bound_U, form, light, origin_margin
 
-MARGIN_MIN = 1e-7
 SLACK = 1e-4
 
 

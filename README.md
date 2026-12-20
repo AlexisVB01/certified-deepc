@@ -1,6 +1,6 @@
 # Certified Replacement of Data-Enabled Predictive Control by Piecewise-Affine Laws from Noisy Input-Output Data
 
-Code and data for the paper by A. Vaca, F. Giannini and F. Pupo. The package `certdeepc` builds the explicit DeePC law from noisy input-output data, encloses the predictors compatible with the data (one polytope or ellipsoid per output), and certifies continuous piecewise-affine laws (DeePC, saturated linear laws, ReLU networks) with the Lyapunov function `U = V + xi' W xi`. The scripts in `experiments/` produce every table and figure of the paper; `results/` holds their outputs and the laws they certify.
+Code and data for the paper by A. Vaca, F. Giannini, K. Vaca and F. Pupo. The package `certdeepc` builds the explicit DeePC law from noisy input-output data, encloses the predictors compatible with the data (one polytope or ellipsoid per output), and certifies continuous piecewise-affine laws (DeePC, saturated linear laws, ReLU networks) with the Lyapunov function `U = V + xi' W xi`. The scripts in `experiments/` produce every table and figure of the paper; `results/` holds their outputs and the laws they certify.
 
 ## Install
 
@@ -88,7 +88,7 @@ The smoke test builds the explicit DeePC law of order 2 from exact data, certifi
 
 ```
 @article{vaca2026certified,
-  author  = {Vaca, Alexis and Giannini, Francesco and Pupo, Francesco},
+  author  = {Vaca, Alexis and Giannini, Francesco and Vaca, Kerly and Pupo, Francesco},
   title   = {Certified Replacement of Data-Enabled Predictive Control by Piecewise-Affine Laws from Noisy Input--Output Data},
   journal = {IEEE Control Systems Letters},
   note    = {Submitted},

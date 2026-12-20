@@ -15,6 +15,7 @@ FACTOR_TOL = float(os.environ.get("CERTDEEPC_TOL", "1"))
 NORM_FROB = os.environ.get("CERTDEEPC_NORM", "0") == "1"
 TOL_SDP, TOL_LP = 1e-8 * FACTOR_TOL, 1e-9 * FACTOR_TOL
 EMPTY_RADIUS = 1e-9
+MARGIN_MIN = 1e-7                                                 # minimum normalized margin to accept a cell, the same in every verifier
 REALIZATIONS = (401, 402, 403, 404, 405)
 NET_SEEDS = (1, 2, 3)
 
