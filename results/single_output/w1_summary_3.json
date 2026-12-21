@@ -176,11 +176,11 @@
   "diag|vertices": {
    "ceiling_worst_pct": 0.05,
    "ceiling_median_pct": 0.05,
-   "area_worst": null,
-   "area_median": null,
-   "cases_area": 0,
+   "area_worst": 0.031166666666666665,
+   "area_median": 0.0382,
+   "cases_area": 6,
    "kappa_min": 0.09243687255601085,
-   "eigval_min_W": 0.04081452841035741,
+   "eigval_min_W": 0.033733081954005165,
    "ceiling_by_case": {
     "401|DeePC": 0.05,
     "401|s1": 0.05,

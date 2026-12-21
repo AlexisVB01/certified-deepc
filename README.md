@@ -62,7 +62,7 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | Predictor set with noise (Sec. V) | `noise_chain.py`, `audit_checks.py volume` | `single_output/chain_noise.json`, `gaps_volume.json` |
 | Table I, area and fraction at 0.1 % | `memory_matrix.py table2`, `memory_matrix.py table3 0.005 ...` | `single_output/w1_table2.json`, `w1_table3_*.json` |
 | Table I, noise ceilings | `memory_matrix.py ceiling2 <kappa\|diag\|full> <ellipsoid\|vertices>`, `vertex_checks.py ceiling2 <seed> full`, `memory_matrix.py table3 <v> ...` | `single_output/w1_ceiling2_*.json`, `vertices_ceiling2_*.json`, `w1_table3_*.json` |
-| Table I, summary | `memory_matrix.py summary` | `single_output/w1_summary_2.json` |
+| Table I, summary | `memory_matrix.py summary` | `single_output/w1_summary_3.json` |
 | kappa' and lambda_min(W) | `memory_matrix.py eigval`, `memory_matrix.py nets` | `single_output/w1_eigvals.json`, `w1_nets.json` |
 | Table II | `audit_checks.py regions`, `law_size.py nets`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
 | Two outputs, m = 1 | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |

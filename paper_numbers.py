@@ -98,20 +98,20 @@ def section_nominal():
 
 
 def section_table1():
-    s = load("single_output/w1_summary_2.json")
+    s = load("single_output/w1_summary_3.json")
     rows = (("diag.", "e", "kappa|ellipsoid"), ("diag.", "v", "kappa|vertices"), ("opt.", "e", "diag|ellipsoid"), ("opt.", "v", "diag|vertices"), ("full", "e", "full|ellipsoid"), ("full", "v", "full|vertices"))
     paper = {"kappa|ellipsoid": ("0.614", "0.40/0.49", "0", "0.02/0.02"), "kappa|vertices": ("0.614", "0.45/0.59", "0", "0.03/0.03"),
-             "diag|ellipsoid": ("0.653", "0.42/0.53", "0.016", "0.04/0.05"), "diag|vertices": ("0.654", "0.46/0.80", "--", "0.05/0.05"),
+             "diag|ellipsoid": ("0.653", "0.42/0.53", "0.016", "0.04/0.05"), "diag|vertices": ("0.654", "0.46/0.80", "0.031", "0.05/0.05"),
              "full|ellipsoid": ("0.635", "3.15/3.52", "0.763", "0.20/0.23"), "full|vertices": ("0.636", ">=3.52/>=3.52", "0.777", "0.30/0.30")}
     for w, st, k in rows:
         a2, c2, a3, c3 = paper[k]
         e2, e3 = s["order2"][k], s["order3"][k]
-        check(f"Table I, {w} {st}, order 2, area/X_0", a2, fmt(e2["area_worst"], 3), "single_output/w1_summary_2.json")
+        check(f"Table I, {w} {st}, order 2, area/X_0", a2, fmt(e2["area_worst"], 3), "single_output/w1_summary_3.json")
         ge = ">=" if k == "full|vertices" else ""
-        check(f"Table I, {w} {st}, order 2, ceiling", c2, f"{ge}{fmt(e2['ceiling_worst_pct'], 2)}/{ge}{fmt(e2['ceiling_median_pct'], 2)}", "single_output/w1_summary_2.json")
-        f3 = "--" if e3.get("area_worst") is None else ("0" if e3["area_worst"] == 0 else fmt(e3["area_worst"], 3))
-        check(f"Table I, {w} {st}, order 3, fraction", a3, f3, "single_output/w1_summary_2.json")
-        check(f"Table I, {w} {st}, order 3, ceiling", c3, f"{fmt(e3['ceiling_worst_pct'], 2)}/{fmt(e3['ceiling_median_pct'], 2)}", "single_output/w1_summary_2.json")
+        check(f"Table I, {w} {st}, order 2, ceiling", c2, f"{ge}{fmt(e2['ceiling_worst_pct'], 2)}/{ge}{fmt(e2['ceiling_median_pct'], 2)}", "single_output/w1_summary_3.json")
+        f3 = "0" if e3["area_worst"] == 0 else fmt(e3["area_worst"], 3)
+        check(f"Table I, {w} {st}, order 3, fraction", a3, f3, "single_output/w1_summary_3.json")
+        check(f"Table I, {w} {st}, order 3, ceiling", c3, f"{fmt(e3['ceiling_worst_pct'], 2)}/{fmt(e3['ceiling_median_pct'], 2)}", "single_output/w1_summary_3.json")
     e, nets = load("single_output/w1_eigvals.json"), load("single_output/w1_nets.json")
     k2s = [x["kappa_prime"] for x in e["order2"].values()] + [x["kappa_prime"] for x in nets.values()]
     k3s = [x["kappa_prime"] for x in e["order3"].values()]
@@ -119,8 +119,8 @@ def section_table1():
     bound("Sec. V, more than 270 certificates with full W", ">270", str(n), n > 270, "single_output/w1_eigvals.json, w1_nets.json")
     bound("Sec. V, kappa' >= (order 2)", "0.363", fmt(min(k2s), 4), min(k2s) >= 0.363 - 5e-4, "single_output/w1_eigvals.json, w1_nets.json")
     bound("Sec. V, kappa' >= (order 3)", "0.321", fmt(min(k3s), 4), min(k3s) >= 0.321, "single_output/w1_eigvals.json")
-    check("Sec. V, kappa' diagonal W (order 2)", "0.155", fmt(s["order2"]["kappa|ellipsoid"]["kappa_min"], 3), "single_output/w1_summary_2.json")
-    check("Sec. V, kappa' diagonal W (order 3)", "0.104", fmt(s["order3"]["kappa|ellipsoid"]["kappa_min"], 3), "single_output/w1_summary_2.json")
+    check("Sec. V, kappa' diagonal W (order 2)", "0.155", fmt(s["order2"]["kappa|ellipsoid"]["kappa_min"], 3), "single_output/w1_summary_3.json")
+    check("Sec. V, kappa' diagonal W (order 3)", "0.104", fmt(s["order3"]["kappa|ellipsoid"]["kappa_min"], 3), "single_output/w1_summary_3.json")
     lam = min(x["eigval_min_W"] for d in ("order2", "order3") for x in e[d].values())
     check("Sec. V, lambda_min(W) often at", "1e-3", f"{lam:.0e}".replace("e-03", "e-3"), "single_output/w1_eigvals.json")
     hist = [h for f in ("w1_ceiling2_full_ellipsoid.json", "w1_ceiling2_diag_ellipsoid.json", "w1_ceiling2_kappa_ellipsoid.json") for e in load("single_output/" + f).values() for h in e.get("history", [])]
