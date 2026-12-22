@@ -8,7 +8,6 @@ import numpy as np
 from certdeepc.mimo import ellipsoids
 from certdeepc.storage import load_case, save_case
 from certdeepc.mimo import core as mimo
-from certdeepc.config import EMPTY_RADIUS
 from certdeepc.deepc import explicit_law, samples
 from certdeepc.laws import regions as regions_1
 from certdeepc.mimo.ellipsoids import cheb_s
@@ -187,15 +186,15 @@ def net2(a):
     return {**R, "k0": R["a"] + (R["w"] @ A if R["layers"] else 0.0)}
 
 
-def regs_of(R, law, tol=EMPTY_RADIUS):
+def regs_of(R, law):
     """Regions {F, b, k (m, D), c (m,)} of the law: those of DeePC, or activation x saturation of every input."""
     cfg = law["cfg"]
     if R is None:
         return [{"F": g["Fall"], "b": g["ball"], "k": np.atleast_2d(g["Ku"]), "c": np.atleast_1d(g["ku"])} for g in law["regions"]]
     if cfg.m == 1 and np.ndim(R["a"]) == 1:
-        return regions_1(R, cfg, tol)
+        return regions_1(R, cfg)
     D, m, cap, result = cfg.D, cfg.m, cfg.cap, []
-    has = lambda F, b: cheb_s(np.vstack([F, cfg.F_box]), np.r_[b, cfg.b_box])[1] > tol
+    has = lambda F, b: cheb_s(np.vstack([F, cfg.F_box]), np.r_[b, cfg.b_box])[1] > 0
 
     def saturate(j, K, c, F, b, kk, cc):
         if j == m:
