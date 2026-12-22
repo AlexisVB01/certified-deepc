@@ -9,7 +9,7 @@ import clarabel
 import numpy as np
 import scipy.sparse as sp
 
-from .config import EMPTY_RADIUS, MARGIN_MIN
+from .config import MARGIN_MIN
 from .optim import SOLVED, cell_scale, cheb, lin, lp_max, no_net, normalize, prod, row_norm, svec
 from .verification import margin, next_regions, origin_margin
 
@@ -78,7 +78,7 @@ class Synthesis:
             act = [r for r in range(len(s)) if lp_max(S[r], F1, b1) > s[r] + 1e-9]
             for r in act:
                 F, b = row_norm(np.vstack([F1, -S[r]]), np.r_[b1, -s[r]])
-                if cheb(F, b)[1] > EMPTY_RADIUS:
+                if cheb(F, b)[1] > 0:
                     self.fails.append((i, *solid(F, b)))
             F2, b2 = row_norm(np.vstack([F1, S[act]]), np.r_[b1, s[act]])
             for j, q in enumerate(parts):

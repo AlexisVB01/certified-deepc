@@ -3,9 +3,8 @@ widths = () is the saturated linear law u = sat(k xi); (4, 4) is the 4x4 ReLU ne
 """
 import numpy as np
 
-from .config import EMPTY_RADIUS
 from .deepc import samples, targets, u_law
-from .optim import cheb, lp_max
+from .optim import cheb, cheb_solid, lp_max
 
 
 def train(cs, law, widths=(), rng_seed=1, threads=2):
@@ -146,7 +145,8 @@ def t_error(a):
     """Largest |u_net - u_law| on one network region times one law region (LP)."""
     g, r, cfg = a
     F, b = np.vstack([g["F"], r["F"], cfg.F_box]), np.r_[g["b"], r["b"], cfg.b_box]
-    if cheb(F, b)[1] <= EMPTY_RADIUS:
+    _, rad, b = cheb_solid(F, b)
+    if rad <= 0:
         return 0.0
     best = 0.0
     for s in (1, -1):

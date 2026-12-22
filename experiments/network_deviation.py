@@ -6,9 +6,8 @@ Usage: python network_deviation.py
 import clarabel
 import scipy.sparse as sp
 from common import ORDER2, case, save, read, np, pool, net
-from certdeepc.config import EMPTY_RADIUS
 from certdeepc.deepc import V_law, samples, u_law
-from certdeepc.optim import AJ, SOLVED, cheb
+from certdeepc.optim import AJ, SOLVED, cheb_solid
 from certdeepc.laws import regions, u_net
 
 ARCH = {"2x2": (2, 2), "4x4": (4, 4), "8x8": (8, 8)}
@@ -36,7 +35,8 @@ def one(a):
     for g in regions(R, cfg):
         for h in law["regions"]:
             F, b = np.vstack([g["F"], h["Fall"]]), np.r_[g["b"], h["ball"]]
-            if cheb(F, b)[1] <= EMPTY_RADIUS:
+            _, rad, b = cheb_solid(F, b)
+            if rad <= 0:
                 continue
             for sg in (1, -1):
                 d, d0 = sg * (g["k"] - h["Ku"]), sg * (g["c"] - h["ku"])

@@ -9,11 +9,10 @@ from certdeepc.mimo.two_inputs import case2, saved, np, pi_of, net2, regs_of
 import mimo_laws as m3
 import multiprocessing as mp
 from certdeepc.deepc import U_fun, samples
-from certdeepc.optim import row_norm
+from certdeepc.optim import cheb_solid, row_norm
 from certdeepc.online_noise import _DomXi, t_mar, t_mu, t_last
-from certdeepc.config import EMPTY_RADIUS
 from certdeepc.verification import form, origin_margin
-from certdeepc.mimo.ellipsoids import MARGIN_MIN, DomainE, cheb_s, bound, design_W, fraction, pieces, t_bound
+from certdeepc.mimo.ellipsoids import MARGIN_MIN, DomainE, bound, design_W, fraction, pieces, t_bound
 from mimo_minimal import case
 from mimo_laws import save
 from certdeepc.mimo.core import ConfigM
@@ -27,7 +26,8 @@ def t_dom(a):
     D, dx = cfg.D, _DomXi(cfg)
     dx.cfg, dx.DW = cfg, DW
     F, b = row_norm(np.vstack([g["F"], cfg.F_box, -h]), np.r_[g["b"], cfg.b_box, slack - d])
-    if cheb_s(F, b)[1] <= EMPTY_RADIUS:
+    _, rad, b = cheb_solid(F, b)
+    if rad <= 0:
         return np.inf
     U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
     U[:D, :D] += DW
