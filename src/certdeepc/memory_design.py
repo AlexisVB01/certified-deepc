@@ -4,7 +4,6 @@ Uses only the explicit law from noisy data (V, u, domain), the replacement law a
 import cvxpy as cp
 import numpy as np
 
-from .config import EMPTY_RADIUS
 from .deepc import V_law, samples, weight
 from .optim import max_eigval, cheb, cell_scale, lin, normalize, row_norm, prod, sdp
 from .laws import law_of
@@ -101,17 +100,10 @@ def design_W(law, f, R, Fv=None, P=None, full=False, n=100000, c_min=3.0, trace_
     return None, -1.0, 0.0
 
 
-def _kappa_region(a):
-    g, cfg, DW, floor = a
-    D = cfg.D
-    F, b = row_norm(np.vstack([g["F"], cfg.F_box]), np.r_[g["b"], cfg.b_box])
-    if cheb(F, b)[1] <= EMPTY_RADIUS:
-        return np.inf
-    I0, U = np.zeros((D + 1, D + 1)), form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
+def _kappa_set(g, F, b, U, D, floor):
+    """Lower bound of U / |xi|^2 on {F xi <= b} by the S-procedure (at least floor)."""
+    I0 = np.zeros((D + 1, D + 1))
     I0[:D, :D] = np.eye(D)
-    U[:D, :D] += DW
-    if np.all(b >= -1e-10) and np.abs(U[-1]).max() < 1e-9:
-        return float(np.linalg.eigvalsh(U[:D, :D]).min())
     Tm = cell_scale(F, b)
     if Tm is None:
         return floor
@@ -131,6 +123,19 @@ def _kappa_region(a):
             return float(t)
         t = t - max(1e-9, 1e-3 * abs(t))
     return floor
+
+
+def _kappa_region(a):
+    """Lower bound of U / |xi|^2 on one region of V; thin regions are widened, which keeps the bound valid."""
+    g, cfg, DW, floor = a
+    D = cfg.D
+    F, b = row_norm(np.vstack([g["F"], cfg.F_box]), np.r_[g["b"], cfg.b_box])
+    rad = cheb(F, b)[1]
+    U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
+    U[:D, :D] += DW
+    if np.all(b >= -1e-10) and np.abs(U[-1]).max() < 1e-9:
+        return float(np.linalg.eigvalsh(U[:D, :D]).min())
+    return max(_kappa_set(g, F, b + q, U, D, floor) for q in ((0.0,) if rad > 1e-5 else (1e-6, 1e-5, 1e-4, 1e-3)))
 
 
 def kappa_prime(law, w, pool=None):
