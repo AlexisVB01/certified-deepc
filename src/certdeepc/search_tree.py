@@ -4,16 +4,21 @@ import numpy as np
 from .closure import scaled_vertices
 
 
-def build(law, tol=1e-9):
-    """Tree {h, d, child (n, 2), K, k, depth}: go to child[i][h_i x > d_i]; a negative child -1 - q is the leaf with the law K[q] x + k[q]."""
-    regs, gains, which = law["regions"], [], []
-    for g in regs:
+def affine_pieces(law, tol=1e-9):
+    """Different affine maps [K, k] of the first input and the index of the map of every region."""
+    gains, which = [], []
+    for g in law["regions"]:
         z = np.column_stack([np.atleast_2d(g["Ku"]), np.atleast_1d(g["ku"])])
         q = next((i for i, a in enumerate(gains) if np.abs(a - z).max() < tol * (1 + np.abs(z).max())), len(gains))
         if q == len(gains):
             gains.append(z)
         which.append(q)
-    which = np.array(which)
+    return gains, np.array(which)
+
+
+def build(law, tol=1e-9):
+    """Tree {h, d, child (n, 2), K, k, depth}: go to child[i][h_i x > d_i]; a negative child -1 - q is the leaf with the law K[q] x + k[q]."""
+    regs, (gains, which) = law["regions"], affine_pieces(law, tol)
     H = np.vstack([np.column_stack([g["F"], g["b"]]) for g in regs if len(g["F"])] or [np.zeros((0, law["cfg"].D + 1))])
     H = H * np.where(H[np.arange(len(H)), np.argmax(np.abs(H[:, :-1]) > 1e-7, axis=1)] < 0, -1.0, 1.0)[:, None]
     H = H[np.unique(np.round(H, 7), axis=0, return_index=True)[1]]

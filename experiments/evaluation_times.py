@@ -9,11 +9,34 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import gc
 import time
 
-from common import ORDER2, ORDER3, case, save, np, net
+from common import C, ORDER2, ORDER3, case, save, np, net
 from certdeepc import search_tree
 from certdeepc.deepc import samples
 
 ROUNDS, N_X = 5, 4000
+
+
+def pieces(n=20000):
+    """Regions, affine pieces and distance to the saturated gain of the region of the origin, for every realization at 0.1 % (order 2 also with exact data)."""
+    from certdeepc.mimo import two_inputs as t2
+    o3, r = {"use_hull": False}, {}
+    laws = {"order2|exact": lambda: case(ORDER2(), 0.0, None)[1]}
+    laws.update({f"order2|{s}": lambda s=s: case(ORDER2(), 0.004, s)[1] for s in C.REALIZATIONS})
+    laws.update({f"order3|{s}": lambda s=s: case(ORDER3(), 0.005, s, **o3)[1] for s in (401, 402, 403)})
+    laws.update({f"two_outputs|{s}": lambda s=s: t2.case2(0.1, s)[1] for s in (401, 402, 403)})
+    for k, f in laws.items():
+        law = f()
+        cap, X = law["cfg"].cap, samples(law, n, np.random.default_rng(31))
+        gains, which = search_tree.affine_pieces(law)
+        i0 = next(i for i, g in enumerate(law["regions"]) if len(g["F"]) == 0 or (g["b"] >= -1e-9).all())
+        K0 = gains[which[i0]][:, :-1]
+        u = np.full((len(X), len(K0)), np.nan)
+        for g, q in zip(law["regions"], which):
+            I = (X @ g["F"].T <= g["b"] + 1e-8).all(1) & np.isnan(u[:, 0])
+            u[I] = X[I] @ gains[q][:, :-1].T + gains[q][:, -1]
+        r[k] = {"regions": len(law["regions"]), "affine_pieces": len(gains), "against_saturated_gain_at_origin": float(np.abs(np.clip(X @ K0.T, -cap, cap) - u).max())}
+        print(k, r[k], flush=True)
+    return r
 
 
 def problem(which):
@@ -112,4 +135,6 @@ def measure(which):
 
 if __name__ == "__main__":
     result = {q: measure(q) for q in (sys.argv[1:] or ["order2", "order3", "two_outputs"])}
+    if not sys.argv[1:]:
+        result["pieces"] = pieces()
     save("evaluation_times", result)

@@ -2,6 +2,11 @@
 
 Code and data for the paper by A. Vaca, F. Giannini, K. Vaca and F. Pupo. The package `certdeepc` builds the explicit DeePC law from noisy input-output data, encloses the predictors compatible with the data (one polytope or ellipsoid per output), and certifies continuous piecewise-affine laws (DeePC, saturated linear laws, ReLU networks) with the Lyapunov function `U = V + xi' W xi`. The scripts in `experiments/` produce every table and figure of the paper; `results/` holds their outputs and the laws they certify.
 
+There are two versions of the paper, with the same results and proofs:
+
+- letter: submitted to the IEEE Control Systems Letters (link: to be added);
+- extended version, with additional experiments and implementation details in the appendices: arXiv (link: to be added).
+
 ## Install
 
 ```
@@ -20,10 +25,10 @@ There are three levels, from seconds to days.
 **Level 1: numbers of the paper from the stored results (seconds).**
 
 ```
-python paper_numbers.py
+python paper_numbers.py            # all the numbers; "python paper_numbers.py L-CSS" or "arXiv" for one version
 ```
 
-Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file. A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.363"); they are checked as bounds.
+Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.363"); they are checked as bounds.
 
 **Level 2: certificates re-run from the stored laws (minutes).**
 
@@ -74,9 +79,14 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | Least-squares MPC, timings | `comparison_zcx_mpc.py mpc`, `timing.py` | `single_output/comparison_mpc.json`, `cost.json` |
 | Complete explicit laws: closure by adjacency, facets paired and sum of volumes (Sec. IV-D) | `complete_laws.py`, `complete_laws.py fresh`, `coverage_checks.py laws`, `coverage_checks.py networks` | `single_output/laws_coverage.json`, `laws_fresh.json`, `coverage_laws.json`, `coverage_networks.json` |
 | Window shorter than the lag (Assumption 1) | `lag_too_short.py` | `single_output/lag_too_short.json` |
+| Process disturbance (Prop. 1, Sec. V; App. VI) | `process_disturbance.py` | `single_output/process_disturbance.json` |
+| Synthesized quadratic and piecewise-quadratic Lyapunov functions (Sec. V; App. VII) | `pwq_baseline.py order2`, `order3`, `ceiling3` | `single_output/pwq_order2.json`, `pwq_order3.json`, `pwq_ceiling3.json` |
+| Evaluation of the laws, affine pieces of the DeePC law (Table II; App. II) | `evaluation_times.py` | `single_output/evaluation_times.json` |
+| Amount of data and more realizations (App. III) | `data_and_realizations.py amount`, `realizations` | `single_output/data_amount.json`, `realizations_area.json`, `vertices_ceiling2_full_s40{6..10}.json` |
+| Certified fraction against noise (App. III) | `data_and_realizations.py curve2`, `curve3`, `fig_curves.py` | `single_output/curve_order2.json`, `curve_order3.json`, `figures/curves.pdf` |
 | Figure of the certified sets | `fig_sets.py` | `figures/certified_sets.pdf` |
 
-Fig. 1 is a diagram of the method and has no data.
+The overview figure of the extended version is a diagram and has no data. Appendices are those of the extended version.
 
 ## Tests
 
