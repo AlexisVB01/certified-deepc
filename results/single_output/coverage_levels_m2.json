@@ -1,0 +1,308 @@
+{
+ "m2p2_N10_v0.1_s401": [
+  {
+   "certificate": "m6_base|0.1|401|DeePC|0",
+   "c_cert": 53.60105036240711,
+   "U_min_gaps": 84.65
+  },
+  {
+   "certificate": "m6_base|0.1|401|linear|1",
+   "c_cert": 52.34863075732395,
+   "U_min_gaps": 85.95
+  },
+  {
+   "certificate": "m6_base|0.1|401|4x4|1",
+   "c_cert": 53.90980816045018,
+   "U_min_gaps": 84.43
+  }
+ ],
+ "m2p2_N10_v0.1_s402": [
+  {
+   "certificate": "m6_base|0.1|402|DeePC|0",
+   "c_cert": 51.94116524038612,
+   "U_min_gaps": 87.64
+  },
+  {
+   "certificate": "m6_base|0.1|402|linear|1",
+   "c_cert": 56.07849237794532,
+   "U_min_gaps": 87.01
+  },
+  {
+   "certificate": "m6_base|0.1|402|4x4|1",
+   "c_cert": 55.858457068810495,
+   "U_min_gaps": 86.98
+  }
+ ],
+ "m2p2_N10_v0.1_s403": [
+  {
+   "certificate": "m6_base|0.1|403|DeePC|0",
+   "c_cert": 50.65313025968635,
+   "U_min_gaps": 89.25
+  },
+  {
+   "certificate": "m6_base|0.1|403|linear|1",
+   "c_cert": 53.07446517492693,
+   "U_min_gaps": 90.03
+  },
+  {
+   "certificate": "m6_base|0.1|403|4x4|1",
+   "c_cert": 50.373879181387636,
+   "U_min_gaps": 89.19
+  }
+ ],
+ "m2p2_N10_v0.3_s401": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|401|DeePC|0",
+   "c_cert": 50.58521255840989,
+   "U_min_gaps": 85.13
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|401|linear|1",
+   "c_cert": 53.79058087788482,
+   "U_min_gaps": 85.51
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|401|4x4|1",
+   "c_cert": 52.673473289628724,
+   "U_min_gaps": 84.68
+  }
+ ],
+ "m2p2_N10_v0.3_s402": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|402|DeePC|0",
+   "c_cert": 54.1248907204246,
+   "U_min_gaps": 86.81
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|402|linear|1",
+   "c_cert": 56.034391833325714,
+   "U_min_gaps": 87.3
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|402|4x4|1",
+   "c_cert": 56.907971547526614,
+   "U_min_gaps": 87.12
+  }
+ ],
+ "m2p2_N10_v0.3_s403": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|403|DeePC|0",
+   "c_cert": 51.5553737650205,
+   "U_min_gaps": 89.74
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|403|linear|1",
+   "c_cert": 52.3288627718151,
+   "U_min_gaps": 90.55
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.3|403|4x4|1",
+   "c_cert": 51.574607713606014,
+   "U_min_gaps": 89.74
+  }
+ ],
+ "m2p2_N10_v0.6_s401": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|401|DeePC|0",
+   "c_cert": 50.005048420008045,
+   "U_min_gaps": 87.69
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|401|linear|1",
+   "c_cert": 53.69266305230327,
+   "U_min_gaps": 88.65
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|401|4x4|1",
+   "c_cert": 51.05102763149815,
+   "U_min_gaps": 87.21
+  }
+ ],
+ "m2p2_N10_v0.6_s402": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|402|DeePC|0",
+   "c_cert": 53.66641279637177,
+   "U_min_gaps": 94.47
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|402|linear|1",
+   "c_cert": 59.3834987603025,
+   "U_min_gaps": 91.58
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|402|4x4|1",
+   "c_cert": 59.32381734877855,
+   "U_min_gaps": 91.76
+  }
+ ],
+ "m2p2_N10_v0.6_s403": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|403|DeePC|0",
+   "c_cert": 50.79803595354551,
+   "U_min_gaps": 93.14
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|403|linear|1",
+   "c_cert": 56.55963736706754,
+   "U_min_gaps": 92.69
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|0.6|403|4x4|1",
+   "c_cert": 51.6318766134616,
+   "U_min_gaps": 92.37
+  }
+ ],
+ "m2p2_N10_v1_s401": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|401|DeePC|0",
+   "c_cert": 48.174775620209836,
+   "U_min_gaps": 79.07
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|401|linear|1",
+   "c_cert": 46.50141718898193,
+   "U_min_gaps": 77.46
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|401|4x4|1",
+   "c_cert": 47.82911050126751,
+   "U_min_gaps": 78.55
+  }
+ ],
+ "m2p2_N10_v1_s402": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|402|DeePC|0",
+   "c_cert": 49.40588109292728,
+   "U_min_gaps": 85.92
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|402|linear|1",
+   "c_cert": 47.973711144429444,
+   "U_min_gaps": 84.27
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|402|4x4|1",
+   "c_cert": 47.9257563786268,
+   "U_min_gaps": 84.23
+  }
+ ],
+ "m2p2_N10_v1_s403": [
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|403|DeePC|0",
+   "c_cert": 49.11345736468764,
+   "U_min_gaps": 91.68
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|403|linear|1",
+   "c_cert": 47.79523116130116,
+   "U_min_gaps": 92.74
+  },
+  {
+   "certificate": "m6_ceiling_0.3_0.6_1.0|1|403|4x4|1",
+   "c_cert": 48.56816869367645,
+   "U_min_gaps": 91.18
+  }
+ ],
+ "m2p2_N10_v1.1_s401": [
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|401|DeePC|0",
+   "c_cert": 45.21964578470321,
+   "U_min_gaps": 50.45
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|401|linear|1",
+   "c_cert": 44.78184950759461,
+   "U_min_gaps": 50.45
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|401|4x4|1",
+   "c_cert": 44.60264434546469,
+   "U_min_gaps": 50.45
+  }
+ ],
+ "m2p2_N10_v1.1_s402": [
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|402|DeePC|0",
+   "c_cert": 46.18144881346811,
+   "U_min_gaps": 51.49
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|402|linear|1",
+   "c_cert": 44.112976569548145,
+   "U_min_gaps": 51.49
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|402|4x4|1",
+   "c_cert": 44.154172397727805,
+   "U_min_gaps": 51.49
+  }
+ ],
+ "m2p2_N10_v1.1_s403": [
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|403|DeePC|0",
+   "c_cert": 45.9402240001757,
+   "U_min_gaps": 50.99
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|403|linear|1",
+   "c_cert": 44.1424518122289,
+   "U_min_gaps": 50.99
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.1|403|4x4|1",
+   "c_cert": 44.93390228532431,
+   "U_min_gaps": 50.99
+  }
+ ],
+ "m2p2_N10_v1.2_s401": [
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|401|DeePC|0",
+   "c_cert": 42.26326093140953,
+   "U_min_gaps": 50.44
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|401|linear|1",
+   "c_cert": 40.49164405973496,
+   "U_min_gaps": 50.44
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|401|4x4|1",
+   "c_cert": 42.43832055173782,
+   "U_min_gaps": 50.44
+  }
+ ],
+ "m2p2_N10_v1.2_s402": [
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|402|DeePC|0",
+   "c_cert": 42.74011299350123,
+   "U_min_gaps": 51.46
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|402|linear|1",
+   "c_cert": 41.21047838024833,
+   "U_min_gaps": 51.46
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|402|4x4|1",
+   "c_cert": 41.32996889296676,
+   "U_min_gaps": 51.46
+  }
+ ],
+ "m2p2_N10_v1.2_s403": [
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|403|DeePC|0",
+   "c_cert": 45.088991482779576,
+   "U_min_gaps": 50.84
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|403|linear|1",
+   "c_cert": 43.37742371539278,
+   "U_min_gaps": 50.84
+  },
+  {
+   "certificate": "m6_ceiling_1.1_1.2|1.2|403|4x4|1",
+   "c_cert": 44.983897649130505,
+   "U_min_gaps": 50.84
+  }
+ ]
+}

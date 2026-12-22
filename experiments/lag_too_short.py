@@ -1,0 +1,50 @@
+"""Lemma 1 with a window shorter than the lag (Assumption 1 violated): LPs of eq. (4) with T = 1 (order 2) and T = 2 (order 3), next to the lag given by the rank test.
+S empty: the data contradict the model order. S nonempty: the wrong order goes undetected by the LPs.
+Usage: python lag_too_short.py
+"""
+import multiprocessing as mp
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+from common import C, ORDER2, ORDER3, experiments, noise, np, save
+from certdeepc.data import lag, windows
+from certdeepc.optim import LPO
+from certdeepc.predictor_set import linprog
+
+PCT = {2: (0.1, 0.5, 1.0, 3.52, 6.0, 9.0, 9.4, 9.8, 11.0, 13.0, 16.0, 20.0), 3: (0.1, 0.5, 1.0, 2.0, 2.6, 2.8, 3.52, 5.0, 7.5, 10.0, 15.0)}
+
+
+def orthants(X, y, v, T):
+    """State of the LP of eq. (4) in every orthant of f_y and the largest ||f_y||_1 found."""
+    import itertools
+    D, st, L = 2 * T, [], None
+    for s in itertools.product((1, -1), repeat=T):
+        sv = np.r_[np.zeros(T), s]
+        A = np.vstack([-X.T - v * sv, X.T - v * sv, np.diag(np.r_[np.zeros(T), -np.array(s)])[T:]])
+        r = linprog(-sv, A_ub=A, b_ub=np.r_[v - y, v + y, np.zeros(T)], bounds=[(None, None)] * D, method="highs", options=LPO)
+        st.append({0: "optimal", 2: "empty", 3: "unbounded"}.get(r.status, f"other {r.status}"))
+        L = max(L or 0.0, float(-r.fun)) if r.status == 0 else L
+    return st, L
+
+
+def one(a):
+    """One order, window length, noise level (percent of y_max) and realization."""
+    o, T, pct, s = a
+    cfg = ORDER2() if o == 2 else ORDER3()
+    v = pct / 100 * cfg.y_max
+    U, Y = experiments(cfg)
+    Yn = noise(Y, v, s)
+    st, L = orthants(*windows(cfg, U, Yn, T), v, T)
+    S = "empty" if set(st) == {"empty"} else "unbounded" if "unbounded" in st else "bounded" if set(st) <= {"optimal", "empty"} else "unsolved"
+    return {"order": o, "T": T, "v_pct": pct, "seed": s, "S": S, "states": st, "L": L, "lag_by_rank_test": lag(U, Yn, v)}
+
+
+if __name__ == "__main__":
+    cases = [(o, T) for o in (2, 3) for T in (o - 1, o)]
+    J = [(o, T, q, s) for o, T in cases for q in PCT[o] for s in (C.REALIZATIONS if o == 2 else C.REALIZATIONS[:3])]
+    with mp.Pool(6) as p:
+        R = p.map(one, J, chunksize=1)
+    for o, T in cases:
+        for q in PCT[o]:
+            r = [x for x in R if (x["order"], x["T"], x["v_pct"]) == (o, T, q)]
+            print(f"order {o} T {T} noise {q:5.2f} %", "S:", *(x["S"] for x in r), "| lag by rank test", *(x["lag_by_rank_test"] for x in r), "| L*", *(None if x["L"] is None else round(x["L"], 3) for x in r), flush=True)
+    save("lag_too_short", R)

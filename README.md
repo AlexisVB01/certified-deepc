@@ -72,6 +72,8 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | True plant and online noise | `memory_matrix.py plant`, `memory_matrix.py online`, `online_noise_dpc.py`, `mimo_online.py <m>` | `single_output/w1_plant.json`, `w1_online.json`, `online_noise.json`, `two_outputs/m7_online_m*.json` |
 | Comparison with quadratic Lyapunov functions | `comparison_zcx_mpc.py zcx` (margin set by `CERTDEEPC_MARGIN_ZCX`, default 1e-7) | `single_output/comparison_zcx_m1e-0{6,7,8}.json` |
 | Least-squares MPC, timings | `comparison_zcx_mpc.py mpc`, `timing.py` | `single_output/comparison_mpc.json`, `cost.json` |
+| Coverage of X by the regions of the laws (Sec. IV-D) | `coverage_checks.py laws`, `coverage_checks.py networks`, `coverage_certificates.py levels`, `coverage_certificates.py redo` | `single_output/coverage_*.json` |
+| Window shorter than the lag (Assumption 1) | `lag_too_short.py` | `single_output/lag_too_short.json` |
 | Fig. 2 | `fig_sets.py` | `figures/fig2_certified_sets.pdf` |
 
 Fig. 1 is a diagram of the method and has no data.
@@ -82,7 +84,7 @@ Fig. 1 is a diagram of the method and has no data.
 pytest tests
 ```
 
-The smoke test builds the explicit DeePC law of order 2 from exact data, certifies it on the whole domain and compares the result with `results/single_output/nominal.json` (under a minute).
+The smoke test builds the explicit DeePC law of order 2 from exact data, certifies it on the whole domain and compares the result with `results/single_output/nominal.json` (under a minute). `test_coverage.py` checks that the coverage test accepts a partition of a box and finds a missing region and a gap of width 1e-5.
 
 ## How to cite
 
