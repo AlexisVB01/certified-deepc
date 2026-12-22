@@ -178,11 +178,11 @@ def online():
 
 
 
-def weights(kind, set_kind, law, tb, Fv, R, n=40000):
+def weights(kind, set_kind, law, tb, Fv, R, n=40000, c_max=np.inf):
     """W of a kind (kappa: kappa (1..T); diag: diagonal by LP; full) designed for the given predictor set."""
     if kind == "kappa":
         return None, None
-    w, t, _ = design_W(law, tb["f"], R, full=kind == "full", n=n, **({"Fv": Fv} if set_kind == "vertices" else {"P": tb["P"]}))
+    w, t, _ = design_W(law, tb["f"], R, full=kind == "full", n=n, c_max=c_max, **({"Fv": Fv} if set_kind == "vertices" else {"P": tb["P"]}))
     return w, t
 
 
@@ -194,9 +194,9 @@ def origin_failure(law, Fv, R, w):
     return bool(np.linalg.eigvalsh(np.einsum("vji,jk,vkl->vil", As, H, As) - H)[:, -1].max() >= 0)
 
 
-def measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, M=None, a0=None, n=40000):
+def measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, M=None, a0=None, n=40000, c_max=np.inf):
     """Certificate of one law with one kind of W and predictor set."""
-    w, t = weights(kind, set_kind, law, tb, Fv, R, n)
+    w, t = weights(kind, set_kind, law, tb, Fv, R, n, c_max)
     if kind != "kappa" and w is None:
         return {"c": 0.0, "area": 0.0, "limited_by": "without W", "t": t, "window_fraction": 0.0}
     if set_kind == "vertices" and origin_failure(law, Fv, R, w):
@@ -301,6 +301,8 @@ def nets():
                     for q in C.NET_SEEDS:
                         R = net2(cfg, s, nb, q)
                         e = measure(p, cfg, cs, law, tb, Fv, R, "full", "vertices", M, a0 if v == 0.004 else None)
+                        if v > 0.004:                               # W proposed also from the samples with V <= 40; the larger certified set is kept
+                            e = max(e, measure(p, cfg, cs, law, tb, Fv, R, "full", "vertices", M, c_max=40.0), key=lambda x: x["area"])
                         if e["c"] > 0:
                             w = e["W"]
                             e["true_plant"] = simulate_certified(cfg, samples_Sc(law, e["c_cert"], w, 10000), law_of(R, law), U_fun(law, w), e["c_cert"])

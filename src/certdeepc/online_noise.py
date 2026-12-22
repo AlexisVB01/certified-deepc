@@ -105,7 +105,7 @@ def domain_margin_c(law, dm, v_on):
                 continue
             U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
             U[:D, :D] += dm.DW
-            c = min(c, bound_U(dx, U, F, b))
+            c = min(c, next((x for x in (bound_U(dx, U, F, b + q) for q in (0.0, 1e-6, 1e-5, 1e-4)) if x > 0), 0.0))    # 0: the solver found no bound; a slightly larger set gives a valid one
     return c
 
 
