@@ -187,15 +187,15 @@ def net2(a):
     return {**R, "k0": R["a"] + (R["w"] @ A if R["layers"] else 0.0)}
 
 
-def regs_of(R, law):
+def regs_of(R, law, tol=EMPTY_RADIUS):
     """Regions {F, b, k (m, D), c (m,)} of the law: those of DeePC, or activation x saturation of every input."""
     cfg = law["cfg"]
     if R is None:
         return [{"F": g["Fall"], "b": g["ball"], "k": np.atleast_2d(g["Ku"]), "c": np.atleast_1d(g["ku"])} for g in law["regions"]]
     if cfg.m == 1 and np.ndim(R["a"]) == 1:
-        return regions_1(R, cfg)
+        return regions_1(R, cfg, tol)
     D, m, cap, result = cfg.D, cfg.m, cfg.cap, []
-    has = lambda F, b: cheb_s(np.vstack([F, cfg.F_box]), np.r_[b, cfg.b_box])[1] > EMPTY_RADIUS
+    has = lambda F, b: cheb_s(np.vstack([F, cfg.F_box]), np.r_[b, cfg.b_box])[1] > tol
 
     def saturate(j, K, c, F, b, kk, cc):
         if j == m:

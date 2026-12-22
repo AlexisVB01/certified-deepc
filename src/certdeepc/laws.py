@@ -82,15 +82,15 @@ def law_of(R, law):
     return (lambda X: u_law(X, law)) if R is None else (lambda X: u_net(R, X, law["cfg"].cap))
 
 
-def regions(R, cfg):
-    """Activation and saturation regions of a network in the box: list of {F, b, k, c} with u = k xi + c."""
+def regions(R, cfg, tol=EMPTY_RADIUS):
+    """Activation and saturation regions of a network in the box, with inradius above tol: list of {F, b, k, c} with u = k xi + c."""
     cap, D, result = cfg.cap, cfg.D, []
     if not R["layers"]:
         k = R["a"]
         n = np.linalg.norm(k)
         return [{"F": np.vstack([k, -k]) / n, "b": np.array([cap, cap]) / n, "k": k, "c": 0.0},
                 {"F": -k[None, :] / n, "b": np.array([-cap / n]), "k": np.zeros(D), "c": cap}, {"F": k[None, :] / n, "b": np.array([-cap / n]), "k": np.zeros(D), "c": -cap}]
-    has = lambda F, b: cheb(np.vstack([F, cfg.F_box]), np.r_[b, cfg.b_box])[1] > EMPTY_RADIUS
+    has = lambda F, b: cheb(np.vstack([F, cfg.F_box]), np.r_[b, cfg.b_box])[1] > tol
 
     def decrease(l, A, a, F, b):
         if l == len(R["layers"]):

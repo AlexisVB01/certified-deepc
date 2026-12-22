@@ -4,7 +4,7 @@ import scipy.sparse as sp
 import clarabel
 from scipy.optimize import linprog
 
-from .config import NORM_FROB, TOL_LP, TOL_SDP
+from .config import EMPTY_RADIUS, NORM_FROB, TOL_LP, TOL_SDP
 
 LPO = {"primal_feasibility_tolerance": max(TOL_LP, 1e-10), "dual_feasibility_tolerance": max(TOL_LP, 1e-10), "time_limit": 3.0}   # HiGHS can cycle: after the limit another method is tried
 AJ = clarabel.DefaultSettings()
@@ -37,8 +37,17 @@ def cheb(F, b, fine=True):
     raise RuntimeError(f"Chebyshev LP not solved: {s.message}")
 
 
+def cheb_solid(F, b):
+    """Center, radius and right-hand side of a piece or cell. A set without interior (radius <= 0) is left out; one with a positive radius below EMPTY_RADIUS is widened by 10 EMPTY_RADIUS, so that its conditions are verified on a larger set."""
+    x, r = cheb(F, b)
+    if 0 < r <= EMPTY_RADIUS:
+        b = b + 10 * EMPTY_RADIUS
+        x, r = cheb(F, b)
+    return x, r, b
+
+
 def thin(rs):
-    """Discarded pieces and cells: (sum, largest) of their positive inradii. By the plank theorem, every point of S_c is closer to a verified cell than a multiple of the sum."""
+    """Pieces and cells left out: (sum, largest) of their positive inradii (zero: the verified cells cover the certified set)."""
     p = [r for r in rs if r > 0]
     return float(sum(p)), max(p, default=0.0)
 

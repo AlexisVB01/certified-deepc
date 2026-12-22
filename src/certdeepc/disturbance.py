@@ -6,6 +6,7 @@ at the vertices F_v and the corners (+-dbar, +-ebar); there each cell is a nomin
   |F_v xi| <= ybar - ebar,  xi+ in X,  U(xi+) <= U(xi) - alpha |xi|^2 + gamma,
 and the ultimate bound c_min = max {U - alpha |xi|^2 + gamma : alpha |xi|^2 <= gamma}.
 """
+import itertools
 import time
 
 import numpy as np
@@ -15,7 +16,7 @@ from .data import noise
 from .deepc import U_fun, samples
 from .laws import law_of
 from .online_noise import t_last
-from .optim import cell_scale, cheb, join_thin, row_norm, sdp, thin
+from .optim import cell_scale, cheb_solid, join_thin, lp_max, row_norm, sdp, thin
 from .plant import simulate_open_loop
 from .verification import bound_QP, bound_sdp, form, light
 from .vertices import _L, _margin, _piece
@@ -77,7 +78,7 @@ def _start(a):
         return q
     F1, b1, P = q
     if P is None:
-        raise RuntimeError("extreme points of a piece not computed")
+        P = np.array(list(itertools.product(*[(-lp_max(-e, F1, b1), lp_max(e, F1, b1)) for e in np.eye(dm.cfg.D)])))       # corners of a box that contains the piece
     D, Ci = dm.cfg.D, law["regions"][i]
     U = form(Ci, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
     U[:D, :D] += dm.DW
@@ -133,7 +134,10 @@ def t_gamma(a):
             if np.linalg.eigvalsh(Tm.T @ _L(E0, Pr, mult, M, level) @ Tm).max() <= 0:
                 done = True
                 break
-        if done or cheb(F, b)[1] <= EMPTY_RADIUS:
+        if done:
+            continue
+        _, r, b = cheb_solid(F, b)
+        if r <= 0:
             continue
         Tm = cell_scale(F, b)
         if Tm is None:

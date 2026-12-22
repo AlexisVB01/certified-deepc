@@ -7,9 +7,9 @@ import clarabel
 import numpy as np
 import scipy.sparse as sp
 
-from .config import EMPTY_RADIUS, MARGIN_MIN, TOL_LP, TOL_SDP
+from .config import MARGIN_MIN, TOL_LP, TOL_SDP
 from .deepc import state_area, area_fraction, weight
-from .optim import AJ, SOLVED, max_eigval, cheb, cell_scale, join_thin, lin, lp_max, no_net, row_norm, normalize, prod, sdp, thin
+from .optim import AJ, SOLVED, max_eigval, cheb, cheb_solid, cell_scale, join_thin, lin, lp_max, no_net, row_norm, normalize, prod, sdp, thin
 
 
 class Domain:
@@ -154,8 +154,8 @@ def task(a):
     Fe, be = dm.extra()
     pad = lambda F: np.hstack([F, np.zeros((len(F), n - D))])
     F1, b1 = row_norm(np.vstack([pad(reg["F"]), pad(Ci["F"]), dm.Fb, Fe]), np.r_[reg["b"], Ci["b"], dm.bb, be])
-    rad = cheb(F1, b1)[1]
-    if rad <= EMPTY_RADIUS:
+    _, rad, b1 = cheb_solid(F1, b1)
+    if rad <= 0:
         return {"cell_list": [], "c_Y": np.inf, "c_I": np.inf, "sl_Y": np.inf, "sl_I": np.inf, "thin": thin([rad])}
     F1, b1 = no_net(F1, b1)
     U = form(Ci, np.hstack([np.eye(D), np.zeros((D, n - D + 1))]), NN)
@@ -180,8 +180,8 @@ def task(a):
     Wp, cell_list, out = np.hstack([A, m[:, None]]), [], []
     for j, Cj in enumerate(law["regions"]):
         F, b = row_norm(np.vstack([F1, Cj["F"] @ A]), np.r_[b1, Cj["b"] - Cj["F"] @ m])
-        rad = cheb(F, b)[1]
-        if rad <= EMPTY_RADIUS:
+        _, rad, b = cheb_solid(F, b)
+        if rad <= 0:
             out.append(rad)
             continue
         F, b = no_net(F, b)

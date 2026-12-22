@@ -10,7 +10,7 @@ from scipy.spatial import HalfspaceIntersection, QhullError
 
 from .config import EMPTY_RADIUS, MARGIN_MIN
 from .deepc import U_fun, state_area, area_fraction, samples
-from .optim import cheb, cell_scale, join_thin, lp_max, no_net, row_norm, sdp, thin
+from .optim import cheb, cheb_solid, cell_scale, join_thin, lp_max, no_net, row_norm, sdp, thin
 from .verification import Domain, bound_QP, bound_sdp, form, light
 
 
@@ -106,9 +106,9 @@ def widen(V, f, q=1e-9):
 
 def _piece(reg, Ci, cfg):
     F1, b1 = row_norm(np.vstack([reg["F"], Ci["F"], cfg.F_box]), np.r_[reg["b"], Ci["b"], cfg.b_box])
-    x, r = cheb(F1, b1)
-    if r <= EMPTY_RADIUS:
-        return r
+    x, r, b1 = cheb_solid(F1, b1)
+    if r <= 0:
+        return float(r)
     F1, b1 = no_net(F1, b1)
     try:
         P = HalfspaceIntersection(np.hstack([F1, -b1[:, None]]), x).intersections
@@ -144,9 +144,15 @@ def _margin(M0, F, b, dm, level, memo, cache_key, Pr, check_empty=False):
         m = -float(np.linalg.eigvalsh(Tm.T @ _L(E, Pr, mult, M0, level) @ Tm).max()) / max(np.abs(M0t).max(), 1e-300)
         if m > 10 * MARGIN_MIN:
             return m, True
-    if check_empty and (r := cheb(F, b)[1]) <= EMPTY_RADIUS:
-        return None, r
+    if check_empty:
+        _, r, b = cheb_solid(F, b)
+        if r <= 0:
+            return None, r
     Tm = cell_scale(F, b)
+    if Tm is None:
+        b = cheb_solid(F, b)[2]
+        Tm = cell_scale(F, b)
+    E = np.hstack([-F, b[:, None]])
     if Tm is None:
         return -np.inf, False
     M0t = Tm.T @ M0 @ Tm

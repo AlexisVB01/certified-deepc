@@ -11,10 +11,10 @@ from scipy.spatial import HalfspaceIntersection, QhullError
 
 import certdeepc.optim as _optim
 import certdeepc.verification as _verify
-from certdeepc.config import EMPTY_RADIUS, MARGIN_MIN
+from certdeepc.config import MARGIN_MIN
 from certdeepc.deepc import U_fun, V_law, samples, weight
 from certdeepc.memory_design import origin_region
-from certdeepc.optim import LPO, max_eigval, cell_scale, join_thin, lin, no_net, row_norm, normalize, prod, sdp, thin
+from certdeepc.optim import LPO, max_eigval, cell_scale, cheb_solid, join_thin, lin, no_net, row_norm, normalize, prod, sdp, thin
 from certdeepc.laws import law_of
 from certdeepc.verification import bound_U, form, light, origin_margin
 
@@ -110,8 +110,8 @@ def task(a):
     vac = {"cell_list": [], "c_Y": np.inf, "c_I": np.inf, "piece": 0, "without_extremes": 0, "failures_Y": 0, "failures_I": 0, "t": 0.0}
     t0 = time.time()
     F1, b1 = row_norm(np.vstack([reg["F"], Ci["F"], cfg.F_box]), np.r_[reg["b"], Ci["b"], cfg.b_box])
-    x, rad = cheb_s(F1, b1)
-    if rad <= EMPTY_RADIUS:
+    x, rad, b1 = cheb_solid(F1, b1)
+    if rad <= 0:
         return {**vac, "thin": thin([rad])}
     F1, b1 = no_net(F1, b1)
     k, c0 = np.atleast_2d(reg["k"]), np.atleast_1d(reg["c"])
@@ -157,8 +157,8 @@ def task(a):
         if np.any((E @ G[:, :D].T - r @ np.abs(Cj["F"] @ cfg.EY).T).min(0) - np.abs(Cj["F"] @ cfg.EU) @ db > q + 1e-12):
             continue
         F, b = row_norm(np.vstack([Fz, G]), np.r_[bz, q])
-        rad = cheb_s(F, b)[1]
-        if rad <= EMPTY_RADIUS:
+        _, rad, b = cheb_solid(F, b)
+        if rad <= 0:
             out.append(rad)
             continue
         F, b = no_net(F, b)

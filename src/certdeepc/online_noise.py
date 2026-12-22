@@ -5,9 +5,9 @@ import time
 
 import numpy as np
 
-from .config import EMPTY_RADIUS, MARGIN_MIN, TOL_SDP
+from .config import MARGIN_MIN, TOL_SDP
 from .deepc import U_fun, samples
-from .optim import cheb, cell_scale, lin, row_norm, normalize, prod, sdp
+from .optim import cheb_solid, cell_scale, lin, row_norm, normalize, prod, sdp
 from .plant import step_windows
 from .laws import law_of, regions_of
 from .verification import Domain, cells, bound_U, form, margin, origin_margin, t_bound
@@ -91,7 +91,8 @@ def domain_margin_c(law, dm, v_on):
             continue
         for g in law["regions"]:
             F, b = row_norm(np.vstack([g["F"], cfg.F_box, -h]), np.r_[g["b"], cfg.b_box, v_on * hy - d])
-            if cheb(F, b)[1] <= EMPTY_RADIUS:
+            _, r, b = cheb_solid(F, b)
+            if r <= 0:
                 continue
             U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
             U[:D, :D] += dm.DW

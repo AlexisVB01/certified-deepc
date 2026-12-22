@@ -25,7 +25,7 @@ def refine(parts, dm):
         for q in parts:
             F, b = row_norm(np.vstack([g["F"], q["F"] @ A]), np.r_[g["b"], q["b"] - q["F"] @ m])
             Fb, bb = np.vstack([F, dm.cfg.F_box]), np.r_[b, dm.cfg.b_box]
-            if cheb(Fb, bb)[1] > EMPTY_RADIUS:
+            if cheb(Fb, bb)[1] > 0:
                 F, b = no_net(Fb, bb)
                 out.append({"F": F, "b": b, "k": g["k"], "c": g["c"]})
     return out
@@ -57,7 +57,7 @@ class Synthesis:
     def __init__(self, parts, dm, hk, dk, common=False):
         """parts: regions {F, b, k, c} of the law; hk, dk: facets of X; common: one quadratic function for all the parts."""
         rad = [cheb(*row_norm(np.vstack([g["F"], hk, dm.cfg.F_box]), np.r_[g["b"], dk, dm.cfg.b_box]))[1] for g in parts]
-        parts = [g for g, r in zip(parts, rad) if r > EMPTY_RADIUS]          # parts that meet X
+        parts = [g for g, r in zip(parts, rad) if r > 0]          # parts that meet X
         self.parts, self.dm, self.common = parts, dm, common
         cfg, D, n = dm.cfg, dm.cfg.D, dm.n
         self.J = np.zeros((D + 1, n + 1))
@@ -68,7 +68,7 @@ class Synthesis:
         self.n_P = len(self.basis[0]) if common else int(self.first[-1])
         Fe, be = dm.extra()
         pad = lambda F: np.hstack([F, np.zeros((len(F), n - D))])
-        self.cells, self.fails, self.pos, self.dropped = [], [], [], max([0.0] + [r for r in rad if r <= EMPTY_RADIUS])
+        self.cells, self.fails, self.pos, self.dropped = [], [], [], max([0.0] + [r for r in rad if r <= 0])
         for i, g in enumerate(parts):
             F0, b0 = solid(*row_norm(np.vstack([g["F"], hk, cfg.F_box]), np.r_[g["b"], dk, cfg.b_box]))
             self.pos.append((i, F0, b0))
@@ -84,7 +84,7 @@ class Synthesis:
             for j, q in enumerate(parts):
                 F, b = row_norm(np.vstack([F2, q["F"] @ A]), np.r_[b2, q["b"] - q["F"] @ m])
                 r = cheb(F, b)[1]
-                if r <= EMPTY_RADIUS:
+                if r <= 0:
                     self.dropped = max(self.dropped, r)
                     continue
                 F, b = solid(F, b)
