@@ -22,7 +22,7 @@ def case(cfg, s, pool):
     U, Y = experiments(cfg)
     Yn = noise(cfg, Y, s)
     cs = CaseM(cfg, U, Yn)
-    r = (cs, explicit_law(cs, n_seed=4000, use_hull=False, limit=3600), predictor_set(cfg, U, Yn, pool))
+    r = (cs, explicit_law(cs, vertices=False), predictor_set(cfg, U, Yn, pool))
     save_case(os.path.join(CACHE, key + ".npz"), U, Yn, float(np.mean(cfg.vb)), 0.0, r[1], r[2])
     return r
 
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     with mp.Pool(10) as p:
         cs, law, set_kind = case(cfg, s, p)
         g = law["regions"]
-        print("law: regions", len(g), "facets X_d", len(law["hk"]), "complete", law["complete"], "gaps", law["gaps"], law["V_min_gaps"], "t", law["time_s"], flush=True)
+        print("law: regions", len(g), "facets X_d", len(law["hk"]), "complete", law["complete"], "t", law["time_s"], flush=True)
         print(diagnosis(cs, law, 2000), "radii", np.sort([x["rad"] if "rad" in x else 0 for x in g])[:1], round(time.time() - t0, 1), flush=True)
         t1 = time.time()
         W, t, cv = design_W(law, set_kind, None, n=60000)

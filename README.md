@@ -72,7 +72,7 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | True plant and online noise | `memory_matrix.py plant`, `memory_matrix.py online`, `online_noise_dpc.py`, `mimo_online.py <m>` | `single_output/w1_plant.json`, `w1_online.json`, `online_noise.json`, `two_outputs/m7_online_m*.json` |
 | Comparison with quadratic Lyapunov functions | `comparison_zcx_mpc.py zcx` (margin set by `CERTDEEPC_MARGIN_ZCX`, default 1e-7) | `single_output/comparison_zcx_m1e-0{6,7,8}.json` |
 | Least-squares MPC, timings | `comparison_zcx_mpc.py mpc`, `timing.py` | `single_output/comparison_mpc.json`, `cost.json` |
-| Coverage of X by the regions of the laws (Sec. IV-D) | `coverage_checks.py laws`, `coverage_checks.py networks`, `coverage_certificates.py levels`, `coverage_certificates.py ceiling2`, `coverage_certificates.py redo` | `single_output/coverage_*.json` |
+| Complete explicit laws: closure by adjacency, facets paired and sum of volumes (Sec. IV-D) | `complete_laws.py`, `complete_laws.py fresh`, `coverage_checks.py laws`, `coverage_checks.py networks` | `single_output/laws_coverage.json`, `laws_fresh.json`, `coverage_laws.json`, `coverage_networks.json` |
 | Window shorter than the lag (Assumption 1) | `lag_too_short.py` | `single_output/lag_too_short.json` |
 | Fig. 2 | `fig_sets.py` | `figures/fig2_certified_sets.pdf` |
 

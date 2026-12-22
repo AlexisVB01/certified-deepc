@@ -25,9 +25,9 @@ def config2(pct=0.1):
 
 class CaseM2(CaseM):
     """DeePC with two inputs; critical regions with vector gains."""
-    def region(self, act, vertices=True):
+    def region(self, act):
         """Critical region of an active set with u = K xi + k, K (m, D)."""
-        g = super().region(act, False)
+        g = super().region(act)
         if g is None:
             return None
         a = list(act)
@@ -68,7 +68,7 @@ def case2(pct, s, pool=None):
     U, Y = experiments(cfg)
     Yn = noise(cfg, Y, s)
     cs = CaseM2(cfg, U, Yn)
-    r = (cs, explicit_law(cs, n_seed=4000, use_hull=False, limit=3600), predictor_set(cfg, U, Yn, pool))
+    r = (cs, explicit_law(cs, vertices=False), predictor_set(cfg, U, Yn, pool))
     save_case(os.path.join(CACHE, key + ".npz"), U, Yn, float(np.mean(cfg.vb)), 0.0, r[1], r[2])
     return r
 

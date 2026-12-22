@@ -156,7 +156,7 @@ def base():
         nets = dict(zip([(s, nb, r) for s in REAL for nb, _, r in NETS], p.map(net, [(s, nb, q, r) for s in REAL for nb, q, r in NETS], chunksize=1)))
         for s in REAL:
             cs, law, set_kind = case(cfg, s, p)
-            result[f"data|{s}"] = {"regions_V": len(law["regions"]), "facets_X": len(law["hk"]), "gaps": law["gaps"], "time_law_s": law["time_s"], "outputs": [{k: v for k, v in q.items() if k not in ("V",)} for q in set_kind], "vertices_product": int(np.prod([q["vertices"] for q in set_kind]))}
+            result[f"data|{s}"] = {"regions_V": len(law["regions"]), "facets_X": len(law["hk"]), "time_law_s": law["time_s"], "outputs": [{k: v for k, v in q.items() if k not in ("V",)} for q in set_kind], "vertices_product": int(np.prod([q["vertices"] for q in set_kind]))}
             print(s, result[f"data|{s}"]["regions_V"], [q["vertices"] for q in set_kind], result[f"data|{s}"]["vertices_product"], flush=True)
             for nb, r, R in [("DeePC", 0, None)] + [(nb, r, nets[s, nb, r]) for nb, _, r in NETS]:
                 W, e, regs, dm = certified(cs, law, set_kind, R, p)
@@ -192,7 +192,7 @@ def ceiling(levels=()):
             for s in REAL:
                 cs, law, set_kind = case(cfg, s, p)
                 T = rank_test(cfg, U, noise(cfg, Y, s))[0]
-                x = {"T_estimated": T, "rank": cs.rank, "regions_V": len(law["regions"]), "bounded": all(q["bounded"] for q in set_kind), "f0_inside": [q.get("f0_inside") for q in set_kind], "vertices": [q.get("vertices") for q in set_kind], "gaps": law["gaps"]}
+                x = {"T_estimated": T, "rank": cs.rank, "regions_V": len(law["regions"]), "bounded": all(q["bounded"] for q in set_kind), "f0_inside": [q.get("f0_inside") for q in set_kind], "vertices": [q.get("vertices") for q in set_kind]}
                 for nb, r in (("DeePC", 0), ("linear", 1), ("4x4", 1)):
                     R = None if r == 0 else net((s, nb, None, r))
                     if not x["bounded"]:

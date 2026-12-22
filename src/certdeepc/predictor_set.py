@@ -9,28 +9,28 @@ from .data import windows
 from .optim import LPO
 
 
-def L_star(cfg, X, y, v):
-    """L* of eq. (4): max ||f_y||_1 over S = {f : |y - f x| <= v (1 + ||f_y||_1) on every sample}, one LP per orthant of f_y."""
+def L_star(cfg, X, y, v, e=0.0):
+    """L* of eq. (4): max ||f_y||_1 over S = {f : |y - f x| <= v (1 + ||f_y||_1) + e on every sample}, one LP per orthant of f_y; e bounds the process disturbance."""
     T, D, det = cfg.T, cfg.D, {}
     for s in itertools.product((1, -1), repeat=T):
         sv = np.r_[np.zeros(T), s]
         A = np.vstack([-X.T - v * sv, X.T - v * sv, np.diag(np.r_[np.zeros(T), -np.array(s)])[T:]])
-        r = linprog(-sv, A_ub=A, b_ub=np.r_[v - y, v + y, np.zeros(T)], bounds=[(None, None)] * D, method="highs", options=LPO)
+        r = linprog(-sv, A_ub=A, b_ub=np.r_[v + e - y, v + e + y, np.zeros(T)], bounds=[(None, None)] * D, method="highs", options={**LPO, "time_limit": 600.0})
         det[str(s)] = {"state": {0: "optimal", 2: "empty", 3: "unbounded"}.get(r.status, f"other {r.status}"), "L": float(-r.fun) if r.status == 0 else None}
     if any(d["state"] not in ("optimal", "empty") for d in det.values()):
         return np.inf, det
     return max(d["L"] for d in det.values() if d["L"] is not None), det
 
 
-def predictor_set(cfg, U, Yn, v, f0=None):
-    """Predictor set: f (least squares), L*, wb = v (1 + L*), vertices V (in d = f' - f) and ellipsoid P (|d xi| <= sqrt(xi'P xi))."""
+def predictor_set(cfg, U, Yn, v, f0=None, e=0.0):
+    """Predictor set: f (least squares), L*, wb = v (1 + L*) + e, vertices V (in d = f' - f) and ellipsoid P (|d xi| <= sqrt(xi'P xi))."""
     X, y = windows(cfg, U, Yn)
-    L, det = L_star(cfg, X, y, v)
+    L, det = L_star(cfg, X, y, v, e)
     f = y @ np.linalg.pinv(X, rcond=1e-12)
-    result = {"f": f, "L": L, "orthants": det, "norm1_fy": float(np.abs(f[cfg.T:]).sum()), "X": X, "y": y, "v": v}
+    result = {"f": f, "L": L, "orthants": det, "norm1_fy": float(np.abs(f[cfg.T:]).sum()), "X": X, "y": y, "v": v, "e": e}
     if not np.isfinite(L):
         return {**result, "informative": False}
-    wb = v * (1 + L) * (1 + 1e-9) + 1e-9
+    wb = (v * (1 + L) + e) * (1 + 1e-9) + 1e-9
     s = np.linalg.norm(X, axis=1)
     A, b = np.vstack([X.T, -X.T]) / s[None, :], np.r_[y - f @ X + wb, f @ X - y + wb]
     if np.any(b <= 0):

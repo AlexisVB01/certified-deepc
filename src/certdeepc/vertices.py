@@ -10,7 +10,7 @@ from scipy.spatial import HalfspaceIntersection, QhullError
 
 from .config import EMPTY_RADIUS, MARGIN_MIN
 from .deepc import U_fun, state_area, area_fraction, samples
-from .optim import cheb, cell_scale, lp_max, no_net, row_norm, sdp
+from .optim import cheb, cell_scale, join_thin, lp_max, no_net, row_norm, sdp, thin
 from .verification import Domain, bound_QP, bound_sdp, form, light
 
 
@@ -26,12 +26,12 @@ def inequalities_F(tb):
 
 def inequalities_S(cfg, tb):
     """S of eq. (3) as the union over nonempty orthants of f_y: list of (A, b)."""
-    X, y, v, T, result = tb["X"], tb["y"], tb["v"], cfg.T, []
+    X, y, v, e, T, result = tb["X"], tb["y"], tb["v"], tb.get("e", 0.0), cfg.T, []
     for s in itertools.product((1, -1), repeat=T):
         if tb["orthants"][str(s)]["state"] != "optimal":
             continue
         sv = np.r_[np.zeros(T), s]
-        result.append((np.vstack([-X.T - v * sv, X.T - v * sv, np.diag(np.r_[np.zeros(T), -np.array(s)])[T:]]), np.r_[v - y, v + y, np.zeros(T)]))
+        result.append((np.vstack([-X.T - v * sv, X.T - v * sv, np.diag(np.r_[np.zeros(T), -np.array(s)])[T:]]), np.r_[v + e - y, v + e + y, np.zeros(T)]))
     return result
 
 
@@ -108,7 +108,7 @@ def _piece(reg, Ci, cfg):
     F1, b1 = row_norm(np.vstack([reg["F"], Ci["F"], cfg.F_box]), np.r_[reg["b"], Ci["b"], cfg.b_box])
     x, r = cheb(F1, b1)
     if r <= EMPTY_RADIUS:
-        return None
+        return r
     F1, b1 = no_net(F1, b1)
     try:
         P = HalfspaceIntersection(np.hstack([F1, -b1[:, None]]), x).intersections
@@ -144,8 +144,8 @@ def _margin(M0, F, b, dm, level, memo, cache_key, Pr, check_empty=False):
         m = -float(np.linalg.eigvalsh(Tm.T @ _L(E, Pr, mult, M0, level) @ Tm).max()) / max(np.abs(M0t).max(), 1e-300)
         if m > 10 * MARGIN_MIN:
             return m, True
-    if check_empty and cheb(F, b)[1] <= EMPTY_RADIUS:
-        return None, False
+    if check_empty and (r := cheb(F, b)[1]) <= EMPTY_RADIUS:
+        return None, r
     Tm = cell_scale(F, b)
     if Tm is None:
         return -np.inf, False
@@ -183,8 +183,8 @@ def task(a):
     cfg, Ci, D, NN = dm.cfg, law["regions"][i], dm.cfg.D, dm.cfg.D + 1
     q = _piece(reg, Ci, cfg)
     nothing = {"ir": ir, "i": i, "fail": [], "c_Y": np.inf, "c_I": np.inf, "cells": 0, "reused": 0, "margin": np.inf, "origin": np.inf}
-    if q is None:
-        return nothing
+    if isinstance(q, float):
+        return {**nothing, "thin": thin([q])}
     F1, b1, P = q
     U = form(Ci, np.hstack([np.eye(D), np.zeros((D, 1))]), NN)
     U[:D, :D] += dm.DW
@@ -224,7 +224,7 @@ def task(a):
     if c is not None:
         level = -U.copy()
         level[-1, -1] += c
-    memo, result = {}, {**nothing, "c_Y": c_Y, "c_I": c_I}
+    memo, out, result = {}, [], {**nothing, "c_Y": c_Y, "c_I": c_I}
     base_U = None
     for j, Cj in enumerate(law["regions"]):
         if mode == "level":
@@ -257,6 +257,7 @@ def task(a):
                 continue
             mg, reu = _margin(M0, F, b, dm, level, memo, (j, tuple(keep)), Pr, mode == "all" and len(keep) > 0)
             if mg is None:
+                out.append(reu)
                 continue
             result["cells"] += 1
             result["reused"] += reu
@@ -265,6 +266,7 @@ def task(a):
                 result["fail"].append((ir, i, j, int(v), False, lo_U))
             else:
                 result["margin"] = min(result["margin"], mg)
+    result["thin"] = thin(out)
     return result
 
 
@@ -275,7 +277,7 @@ def evaluate(law, regs, dm, Fv, pool, M=None, cs=None, a0=None, w=None, bisectio
     rs = pool.map(task, [(k, g, i, lg, dm, Fv, "all", None, None) for k, g, i in pieces], chunksize=1)
     bad = [f for r in rs for f in r["fail"]]
     c_Y, c_I = min(r["c_Y"] for r in rs), min(r["c_I"] for r in rs)
-    res = {"vertices": len(Fv), "cells": sum(r["cells"] for r in rs), "multipliers_reused": sum(r["reused"] for r in rs), "fail_without_level": len(bad), "c_Y": c_Y, "c_I": c_I, "alpha_origin": min(r["origin"] for r in rs), "margin_LMI_min_without_level": min(r["margin"] for r in rs)}
+    res = {"vertices": len(Fv), "cells": sum(r["cells"] for r in rs), "multipliers_reused": sum(r["reused"] for r in rs), "fail_without_level": len(bad), "c_Y": c_Y, "c_I": c_I, "alpha_origin": min(r["origin"] for r in rs), "margin_LMI_min_without_level": min(r["margin"] for r in rs), **join_thin(rs)}
     if any(f[4] for f in bad):
         return {**res, "c": 0.0, "c_cert": 0.0, "limited_by": "origin", "area": 0.0, "over_X0": 0.0, "time_s": round(time.time() - t0, 1)}
     c_hi, lim = min(c_Y, c_I, 1e4), "Y" if c_Y <= c_I else "I"
@@ -313,8 +315,6 @@ def evaluate(law, regs, dm, Fv, pool, M=None, cs=None, a0=None, w=None, bisectio
             c_s = lo
     c_s = float(min(c_s, 1e4))
     c_c = 0.995 * c_s
-    if law.get("V_min_gaps", np.inf) < np.inf:
-        c_c = min(c_c, 0.98 * law["V_min_gaps"])
     res.update({"c": c_s, "c_cert": c_c, "limited_by": lim, "margin_LMI_min": float(mg)})
     if M is not None and c_s > 0:
         res["area"] = area_fraction(c_c, dm.DW, M)

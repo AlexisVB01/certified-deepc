@@ -2,11 +2,10 @@
 widths = () is the saturated linear law u = sat(k xi); (4, 4) is the 4x4 ReLU network.
 """
 import numpy as np
-from scipy.optimize import linprog
 
 from .config import EMPTY_RADIUS
 from .deepc import samples, targets, u_law
-from .optim import LPO, cheb
+from .optim import cheb, lp_max
 
 
 def train(cs, law, widths=(), rng_seed=1, threads=2):
@@ -142,9 +141,7 @@ def t_error(a):
         return 0.0
     best = 0.0
     for s in (1, -1):
-        q = linprog(-s * (g["k"] - r["Ku"]), A_ub=F, b_ub=b, bounds=[(None, None)] * cfg.D, method="highs", options=LPO)
-        if q.status == 0:
-            best = max(best, float(-q.fun + s * (g["c"] - r["ku"])))
+        best = max(best, float(lp_max(s * (g["k"] - r["Ku"]), F, b) + s * (g["c"] - r["ku"])))
     return best
 
 

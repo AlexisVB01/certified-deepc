@@ -20,7 +20,7 @@ def orthants(X, y, v, T):
     for s in itertools.product((1, -1), repeat=T):
         sv = np.r_[np.zeros(T), s]
         A = np.vstack([-X.T - v * sv, X.T - v * sv, np.diag(np.r_[np.zeros(T), -np.array(s)])[T:]])
-        r = linprog(-sv, A_ub=A, b_ub=np.r_[v - y, v + y, np.zeros(T)], bounds=[(None, None)] * D, method="highs", options=LPO)
+        r = linprog(-sv, A_ub=A, b_ub=np.r_[v - y, v + y, np.zeros(T)], bounds=[(None, None)] * D, method="highs", options={**LPO, "time_limit": 600.0})
         st.append({0: "optimal", 2: "empty", 3: "unbounded"}.get(r.status, f"other {r.status}"))
         L = max(L or 0.0, float(-r.fun)) if r.status == 0 else L
     return st, L

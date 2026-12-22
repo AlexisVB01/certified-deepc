@@ -91,7 +91,7 @@ def with_noise(cfg, v, seed):
     prepare_all([(cfg, v, seed, sc)], [(cfg, v, seed, (), 1, sc)])
     cs, law = case(cfg, v, seed, use_hull=False)
     tb = predictor_set_of(cfg, v, seed)
-    result = {"v": v, "rng_seed": seed, "q_e": cfg.q_e, "predictor_set": summary(tb), "regions": len(law["regions"]), "V_min_gaps": law["V_min_gaps"]}
+    result = {"v": v, "rng_seed": seed, "q_e": cfg.q_e, "predictor_set": summary(tb), "regions": len(law["regions"])}
     with pool() as p:
         for nb in ("DeePC", "s1"):
             R = None if nb == "DeePC" else net(cfg, v, seed, (), 1, use_hull=False)
@@ -100,7 +100,6 @@ def with_noise(cfg, v, seed):
             if w is not None:
                 ev = evaluate(law, regions_of(R, law), Domain(cfg, tb["f"], tb["P"], w, cs=cs), p)
                 if ev["c"] > 0:
-                    ev["c_cert"] = min(ev["c_cert"], 0.98 * law["V_min_gaps"])
                     ev["window_fraction"] = window_fraction(law, ev["c_cert"], w, 30000)
                 q.update(ev)
             result[nb] = q

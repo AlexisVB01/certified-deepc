@@ -5,7 +5,7 @@ import clarabel
 import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import linprog
-from scipy.spatial import ConvexHull, HalfspaceIntersection, QhullError
+from scipy.spatial import ConvexHull
 
 from .data import Hankel, experiments, noise
 from .optim import AJQ, SOLVED, cheb, hit_and_run, no_net
@@ -69,7 +69,7 @@ class Case:
         g = self.M @ xi + self.N @ z
         return tuple(np.where((lam > 1e-7) & ~self.null)[0].tolist()), float(g @ self.Cg @ g), float((self.U0 @ g)[0])
 
-    def region(self, act, vertices=True):
+    def region(self, act):
         """Critical region of an active set: polytope (F, b; Fall, ball with the box), u = Ku xi + ku, V = xi'H xi + h'xi + c."""
         c, a = self.cfg, list(act)
         if a:
@@ -96,12 +96,6 @@ class Case:
         Gx, g0 = self.M + self.N @ Kz, self.N @ kz
         reg = {"active": tuple(a), "F": F2[es], "b": b2[es], "Fall": F2, "ball": b2, "Ku": (self.U0 @ Gx).ravel(), "ku": float((self.U0 @ g0)[0]),
                "H": Gx.T @ self.Cg @ Gx, "h": 2 * Gx.T @ self.Cg @ g0, "c": float(g0 @ self.Cg @ g0), "center": c0}
-        if vertices:
-            try:
-                v = np.unique(np.round(HalfspaceIntersection(np.hstack([F2, -b2[:, None]]), cheb(F2, b2, fine=False)[0]).intersections, 10), axis=0)
-                reg["vertices"], reg["volume"] = v, float(ConvexHull(v, qhull_options="QJ").volume)
-            except QhullError:
-                return None
         return reg
 
 
@@ -111,116 +105,12 @@ def prepare(cfg, v=0.0, rng_seed=None, rel=None, q_e=None):
     return Case(cfg, U, Y, v, rng_seed, (cfg.lambda_rel if v > 0 else 0.0) if rel is None else rel)
 
 
-def explicit_law(cs, n_seed=6000, limit=1200, use_hull=True):
-    """Explicit law by neighbour enumeration of critical regions. use_hull: domain X as the convex hull of vertices; otherwise from boundary facets and Farkas certificates."""
-    cfg, t0, rng = cs.cfg, time.time(), np.random.default_rng(111)
-    D, nz = cfg.D, cs.Az.shape[1]
-    Fl = np.vstack([np.hstack([cs.Ax, cs.Az]), np.hstack([cfg.F_box, np.zeros((2 * D, nz))])])
-    bl = np.r_[cs.b, cfg.b_box]
-    nf = np.linalg.norm(Fl, axis=1)
-    ok = nf > 1e-10
-    Fl, bl = Fl[ok] / nf[ok, None], bl[ok] / nf[ok]
-    Xs = hit_and_run(Fl, bl, n_seed, rng, cheb(Fl, bl, fine=False)[0])[:, :D]
-    Xs = np.vstack([Xs, Xs[: n_seed // 2] * 10 ** rng.uniform(-3, 0, (n_seed // 2, 1))])
-    regs, queue, seen, without, complete, fr = {}, [], set(), 0, True, []
-    for x in Xs:
-        r = cs.qp(x)
-        if r is not None and r[0] not in seen:
-            seen.add(r[0])
-            queue.append(r[0])
-    while queue:
-        if time.time() - t0 > limit:
-            complete = False
-            break
-        a = queue.pop()
-        g = cs.region(a, use_hull)
-        if g is None:
-            without += 1
-            continue
-        regs[a] = g
-        for j in range(len(g["ball"])):
-            o = [i for i in range(len(g["ball"])) if i != j]
-            s = linprog(np.r_[np.zeros(D), -1.0], A_ub=np.hstack([g["Fall"][o], np.ones((len(o), 1))]), b_ub=g["ball"][o], A_eq=np.hstack([g["Fall"][j:j + 1], np.zeros((1, 1))]), b_eq=g["ball"][j:j + 1], bounds=[(None, None)] * D + [(None, 1.0)], method="highs")
-            if s.status != 0 or s.x[-1] <= 1e-9:
-                continue
-            edge = found = False
-            for p in (1e-6, 1e-5, 1e-4):
-                x = s.x[:D] + p * g["Fall"][j]
-                if np.any(cfg.F_box @ x > cfg.b_box):
-                    edge = True
-                    break
-                r = cs.qp(x)
-                if r is None:
-                    if use_hull:
-                        break
-                    continue
-                if r[0] != a:
-                    found = True
-                    if r[0] not in seen:
-                        seen.add(r[0])
-                        queue.append(r[0])
-                    break
-            if not use_hull:
-                if not edge and not found:
-                    edge = linprog(np.zeros(nz), A_ub=cs.Az, b_ub=cs.b - cs.Ax @ (s.x[:D] + 1e-3 * g["Fall"][j]), bounds=[(None, None)] * nz, method="highs").status == 2
-                if edge:
-                    fr.append(np.r_[g["Fall"][j], g["ball"][j]])
-    law = {"cfg": cfg, "complete": complete, "without_region": without, "active_tried": len(seen)}
-    if use_hull:
-        items_list = list(regs.values())
-        V = np.vstack([g["vertices"] for g in items_list])
-        hull = ConvexHull(V) if cfg.T == 2 else ConvexHull(V, qhull_options="Q12 Qt Qx")
-        e = np.unique(np.round(hull.equations, 9), axis=0)
-        law.update({"regions": items_list, "hk": e[:, :D], "dk": -e[:, D], "volume": float(hull.volume), "volume_sum": float(sum(g["volume"] for g in items_list)), "V_min_gaps": np.inf})
-    else:
-        R = np.array(fr)
-        R = R[np.unique(np.round(R, 7), axis=0, return_index=True)[1]]
-        cen = np.array([g["center"] for g in regs.values()])
-        R = R[np.all(cen @ R[:, :D].T <= R[:, D] + 1e-7, axis=0)]
-        law.update(_complete(cs, regs, seen, R[:, :D], R[:, D]))
-    law["time_s"] = round(time.time() - t0, 1)
+def explicit_law(cs, limit=7200, vertices=True):
+    """Explicit law: critical regions reached by adjacency from the unconstrained one, with the exact facets of the domain X (see certdeepc.closure). vertices: store also the vertices and the volume of every region."""
+    from .closure import close
+    law = close(cs, {"cfg": cs.cfg, "regions": [{"active": ()}], "hk": np.zeros((0, cs.cfg.D)), "dk": np.zeros(0)}, vertices, limit)
+    law["time_s"] = law["closure"]["time_s"]
     return law
-
-
-def farkas_facet(cs, x):
-    """Facet of X separating an infeasible window x: max l'(A_x x - b) subject to l'A_z = 0, l >= 0, sum l = 1."""
-    m, nz = cs.Az.shape
-    r = linprog(-(cs.Ax @ x - cs.b), A_eq=np.vstack([cs.Az.T, np.ones(m)]), b_eq=np.r_[np.zeros(nz), 1.0], bounds=[(0, None)] * m, method="highs")
-    if r.status != 0 or r.fun >= -1e-9:
-        return None
-    h = r.x @ cs.Ax
-    n = np.linalg.norm(h)
-    return (h / n, float(r.x @ cs.b) / n) if n > 1e-9 else None
-
-
-def _complete(cs, regs, seen, hk, dk, iterations=6, n=15000):
-    cfg, V_h, gaps = cs.cfg, np.inf, []
-    for q in range(iterations):
-        law = {"regions": list(regs.values())}
-        X = hit_and_run(np.vstack([hk, cfg.F_box]), np.r_[dk, cfg.b_box], n, np.random.default_rng(50 + q), np.zeros(cfg.D))
-        V_h, new, gaps = np.inf, 0, []
-        for x in X[np.isinf(V_law(X, law))]:
-            r = cs.qp(x)
-            if r is None:
-                fa = farkas_facet(cs, x)
-                if fa is not None:
-                    hk, dk, new = np.vstack([hk, fa[0]]), np.r_[dk, fa[1]], new + 1
-                    continue
-            elif r[0] not in seen:
-                seen.add(r[0])
-                g = cs.region(r[0], False)
-                if g is not None:
-                    regs[r[0]] = g
-                    new += 1
-                    continue
-            gaps.append(x)
-        for x in gaps:
-            r = cs.qp(x)
-            if r is not None:
-                V_h = min(V_h, r[1])
-        if new == 0:
-            break
-    return {"regions": list(regs.values()), "hk": hk, "dk": dk, "gaps": len(gaps), "V_min_gaps": V_h}
 
 
 def V_law(X, law):

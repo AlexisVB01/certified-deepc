@@ -9,7 +9,7 @@ import scipy.sparse as sp
 
 from .config import EMPTY_RADIUS, MARGIN_MIN, TOL_LP, TOL_SDP
 from .deepc import state_area, area_fraction, weight
-from .optim import AJ, SOLVED, max_eigval, cheb, cell_scale, lin, lp_max, no_net, row_norm, normalize, prod, sdp
+from .optim import AJ, SOLVED, max_eigval, cheb, cell_scale, join_thin, lin, lp_max, no_net, row_norm, normalize, prod, sdp, thin
 
 
 class Domain:
@@ -154,8 +154,9 @@ def task(a):
     Fe, be = dm.extra()
     pad = lambda F: np.hstack([F, np.zeros((len(F), n - D))])
     F1, b1 = row_norm(np.vstack([pad(reg["F"]), pad(Ci["F"]), dm.Fb, Fe]), np.r_[reg["b"], Ci["b"], dm.bb, be])
-    if cheb(F1, b1)[1] <= EMPTY_RADIUS:
-        return {"cell_list": [], "c_Y": np.inf, "c_I": np.inf, "sl_Y": np.inf, "sl_I": np.inf}
+    rad = cheb(F1, b1)[1]
+    if rad <= EMPTY_RADIUS:
+        return {"cell_list": [], "c_Y": np.inf, "c_I": np.inf, "sl_Y": np.inf, "sl_I": np.inf, "thin": thin([rad])}
     F1, b1 = no_net(F1, b1)
     U = form(Ci, np.hstack([np.eye(D), np.zeros((D, n - D + 1))]), NN)
     U[:D, :D] += dm.DW
@@ -176,17 +177,18 @@ def task(a):
             c_I = min(c_I, bound_U(dm, U, *row_norm(np.vstack([F1, -hA]), np.r_[b1, float(h @ m) - d])))
         else:
             sl_I = min(sl_I, q)
-    Wp, cell_list = np.hstack([A, m[:, None]]), []
+    Wp, cell_list, out = np.hstack([A, m[:, None]]), [], []
     for j, Cj in enumerate(law["regions"]):
         F, b = row_norm(np.vstack([F1, Cj["F"] @ A]), np.r_[b1, Cj["b"] - Cj["F"] @ m])
         rad = cheb(F, b)[1]
         if rad <= EMPTY_RADIUS:
+            out.append(rad)
             continue
         F, b = no_net(F, b)
         M0 = form(Cj, Wp, NN) + Wp.T @ dm.DW @ Wp - U
         cell_list.append({"M0": 0.5 * (M0 + M0.T), "F": F, "b": b, "U": U, "rad": rad, "ir": ir, "i": i, "j": j, "sat": bool(np.linalg.norm(reg["k"]) < 1e-9),
                     "orig": bool(np.all(b >= -1e-10)) and np.abs(M0[-1]).max() < 1e-9 and not dm.hd})
-    return {"cell_list": cell_list, "c_Y": c_Y, "c_I": c_I, "sl_Y": sl_Y, "sl_I": sl_I}
+    return {"cell_list": cell_list, "c_Y": c_Y, "c_I": c_I, "sl_Y": sl_Y, "sl_I": sl_I, "thin": thin(out)}
 
 
 def t_margin(a):
@@ -222,7 +224,7 @@ def cells(law, regs, dm, pool):
     """All cells of a law and the levels c_Y, c_I of (Y) and (I)."""
     lg = light(law)
     rs = pool.map(task, [(k, g, i, lg, dm) for k, g in enumerate(regs) for i in range(len(lg["regions"]))], chunksize=1)
-    return [c for x in rs for c in x["cell_list"]], {k: min(x[k] for x in rs) for k in ("c_Y", "c_I", "sl_Y", "sl_I")}
+    return [c for x in rs for c in x["cell_list"]], {**{k: min(x[k] for x in rs) for k in ("c_Y", "c_I", "sl_Y", "sl_I")}, **join_thin(rs)}
 
 
 def evaluate(law, regs, dm, pool, M=None, cs=None, a0=None, margins=True, w=None):
@@ -232,7 +234,7 @@ def evaluate(law, regs, dm, pool, M=None, cs=None, a0=None, margins=True, w=None
     mg = np.array(pool.map(t_margin, [(c, dm, None) for c in cell_list], chunksize=2)) if cell_list else np.zeros(0)
     bad = [k for k in range(len(cell_list)) if mg[k] <= MARGIN_MIN]
     fin = [k for k in range(len(cell_list)) if cell_list[k]["rad"] < 1e-6]
-    res = {"cells": len(cell_list), "cells_thin_1e-6": len(fin), "fail_without_level": len(bad), "c_Y": ex["c_Y"], "c_I": ex["c_I"], "slack_LP_Y_min": ex["sl_Y"], "slack_LP_I_min": ex["sl_I"],
+    res = {"cells": len(cell_list), "cells_thin_1e-6": len(fin), "fail_without_level": len(bad), "c_Y": ex["c_Y"], "c_I": ex["c_I"], "slack_LP_Y_min": ex["sl_Y"], "slack_LP_I_min": ex["sl_I"], **{k: x for k, x in ex.items() if k.startswith("discarded")},
            "alpha_origin": min((mg[k] for k in range(len(cell_list)) if cell_list[k]["orig"]), default=None), "radius_min": min((c["rad"] for c in cell_list), default=None)}
     c_hi, lim = min(ex["c_Y"], ex["c_I"]), "Y" if ex["c_Y"] <= ex["c_I"] else "I"
     if any(cell_list[k]["orig"] for k in bad):

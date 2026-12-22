@@ -6,7 +6,7 @@ from scipy.optimize import linprog
 
 from .config import NORM_FROB, TOL_LP, TOL_SDP
 
-LPO = {"primal_feasibility_tolerance": max(TOL_LP, 1e-10), "dual_feasibility_tolerance": max(TOL_LP, 1e-10)}
+LPO = {"primal_feasibility_tolerance": max(TOL_LP, 1e-10), "dual_feasibility_tolerance": max(TOL_LP, 1e-10), "time_limit": 3.0}   # HiGHS can cycle: after the limit another method is tried
 AJ = clarabel.DefaultSettings()
 AJ.verbose = False
 AJ.tol_gap_abs = AJ.tol_gap_rel = AJ.tol_feas = TOL_SDP
@@ -20,16 +20,33 @@ def lp_max(f, F, b):
     """max f'x subject to F x <= b; returns the optimal value or None."""
     n = F.shape[1]
     s = linprog(-f, A_ub=F, b_ub=b, bounds=[(None, None)] * n, method="highs", options=LPO)
-    if s.status != 0:
-        s = linprog(-f, A_ub=F, b_ub=b, bounds=[(-1e3, 1e3)] * n, method="highs", options=LPO)
+    for met in ("highs", "highs-ds", "highs-ipm"):
+        if s.status == 0:
+            break
+        s = linprog(-f, A_ub=F, b_ub=b, bounds=[(-1e3, 1e3)] * n, method=met, options=LPO)
     return -s.fun if s.status == 0 else np.inf
 
 
 def cheb(F, b, fine=True):
     """Chebyshev center and radius of {F x <= b} (normalized rows)."""
     n = F.shape[1]
-    s = linprog(np.r_[np.zeros(n), -1.0], A_ub=np.hstack([F, np.ones((len(b), 1))]), b_ub=b, bounds=[(None, None)] * n + [(None, 1.0)], method="highs", options=LPO if fine else None)
-    return (None, -1.0) if s.status != 0 else (s.x[:n], float(s.x[-1]))
+    for met in ("highs", "highs-ds", "highs-ipm"):                  # always feasible and bounded: a set is never taken as empty because an LP was not solved
+        s = linprog(np.r_[np.zeros(n), -1.0], A_ub=np.hstack([F, np.ones((len(b), 1))]), b_ub=b, bounds=[(None, None)] * n + [(None, 1.0)], method=met, options=LPO if fine else {"time_limit": 3.0})
+        if s.status == 0:
+            return s.x[:n], float(s.x[-1])
+    raise RuntimeError(f"Chebyshev LP not solved: {s.message}")
+
+
+def thin(rs):
+    """Discarded pieces and cells: (sum, largest) of their positive inradii. By the plank theorem, every point of S_c is closer to a verified cell than a multiple of the sum."""
+    p = [r for r in rs if r > 0]
+    return float(sum(p)), max(p, default=0.0)
+
+
+def join_thin(rs):
+    """Counts of thin() for a list of task results."""
+    t = [r.get("thin", (0.0, 0.0)) for r in rs]
+    return {"discarded_radius_sum": float(sum(x[0] for x in t)), "discarded_radius_max": float(max((x[1] for x in t), default=0.0))}
 
 
 def no_net(F, b, n_own=None):

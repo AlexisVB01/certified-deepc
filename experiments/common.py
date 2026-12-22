@@ -53,8 +53,8 @@ def cache_key(cfg, v, seed, extra=""):
     return b + (f"_v{v:g}_s{seed}" if v > 0 else "_exact") + extra
 
 
-def case(cfg, v=0.0, seed=None, q_e=None, use_hull=True, limit=1200):
-    """(case, explicit law): from results/laws if stored there (unless CERTDEEPC_RECOMPUTE=1), else from the local cache, else computed and cached."""
+def case(cfg, v=0.0, seed=None, q_e=None, use_hull=True):
+    """(case, explicit law): from results/laws if stored there (unless CERTDEEPC_RECOMPUTE=1), else from the local cache, else computed and cached. use_hull=False: laws stored without the vertices of the regions (file names ending in _sc)."""
     key = cache_key(cfg, v, seed, "" if use_hull else "_sc")
     build = lambda U, Y, v_, rel: Case(cfg, U, Y, v_, None, rel)
     for d in ((CACHE,) if RECOMPUTE else (LAWS, CACHE)):
@@ -62,7 +62,7 @@ def case(cfg, v=0.0, seed=None, q_e=None, use_hull=True, limit=1200):
         if os.path.exists(p):
             return load_case(p, cfg, build)[:2]
     cs = prepare(cfg, v, seed, None, q_e or ((12 if cfg.T == 2 else 24) if v == 0 else None))
-    law = explicit_law(cs, n_seed=6000 if cfg.T == 2 else 4000, limit=limit, use_hull=use_hull)
+    law = explicit_law(cs, vertices=use_hull)
     save_case(os.path.join(CACHE, key + ".npz"), cs.U, cs.Y, v, cfg.lambda_rel if v > 0 else 0.0, law)
     return cs, law
 

@@ -14,7 +14,7 @@ import certdeepc.verification as _verify
 from certdeepc.config import EMPTY_RADIUS, MARGIN_MIN
 from certdeepc.deepc import U_fun, V_law, samples, weight
 from certdeepc.memory_design import origin_region
-from certdeepc.optim import LPO, max_eigval, cell_scale, lin, no_net, row_norm, normalize, prod, sdp
+from certdeepc.optim import LPO, max_eigval, cell_scale, join_thin, lin, no_net, row_norm, normalize, prod, sdp, thin
 from certdeepc.laws import law_of
 from certdeepc.verification import bound_U, form, light, origin_margin
 
@@ -31,7 +31,6 @@ def cheb_s(F, b, fine=True):
     raise RuntimeError(f"Chebyshev LP not solved: {s.message}")
 
 
-LPO["time_limit"] = 20.0
 _optim.cheb = _verify.cheb = cheb_s
 
 
@@ -113,7 +112,7 @@ def task(a):
     F1, b1 = row_norm(np.vstack([reg["F"], Ci["F"], cfg.F_box]), np.r_[reg["b"], Ci["b"], cfg.b_box])
     x, rad = cheb_s(F1, b1)
     if rad <= EMPTY_RADIUS:
-        return vac
+        return {**vac, "thin": thin([rad])}
     F1, b1 = no_net(F1, b1)
     k, c0 = np.atleast_2d(reg["k"]), np.atleast_1d(reg["c"])
     E, without = extremes(F1, b1, x), 0
@@ -151,7 +150,7 @@ def task(a):
         if np.max(E @ (h @ A[:, :D]) + h @ m + r @ np.abs(ay)) + np.abs(h @ cfg.EU) @ db > d + 1e-8:
             nI += 1
             c_I = min(c_I, bound(dm, U, *row_norm(np.vstack([Fz, -(h @ A)]), np.r_[bz, float(h @ m) - d])))
-    Wp, cell_list = np.hstack([A, m[:, None]]), []
+    Wp, cell_list, out = np.hstack([A, m[:, None]]), [], []
     for j, Cj in enumerate(law["regions"]):
         G, q = Cj["F"] @ A, Cj["b"] - Cj["F"] @ m
 
@@ -160,12 +159,13 @@ def task(a):
         F, b = row_norm(np.vstack([Fz, G]), np.r_[bz, q])
         rad = cheb_s(F, b)[1]
         if rad <= EMPTY_RADIUS:
+            out.append(rad)
             continue
         F, b = no_net(F, b)
         M0 = form(Cj, Wp, n + 1) + Wp.T @ dm.DW @ Wp - U
         cell_list.append({"M0": 0.5 * (M0 + M0.T), "F": F, "b": b, "U": U, "rad": rad, "ir": ir, "i": i, "j": j, "sat": bool(np.linalg.norm(k) < 1e-9),
                     "orig": bool(np.all(b >= -1e-10)) and np.abs(M0[-1]).max() < 1e-9 and nd == 0})
-    return {"cell_list": cell_list, "c_Y": c_Y, "c_I": c_I, "piece": 1, "without_extremes": without, "failures_Y": nY, "failures_I": nI, "t": time.time() - t0}
+    return {"cell_list": cell_list, "c_Y": c_Y, "c_I": c_I, "piece": 1, "without_extremes": without, "failures_Y": nY, "failures_I": nI, "t": time.time() - t0, "thin": thin(out)}
 
 
 def _lp(f, F, b):
@@ -209,7 +209,7 @@ def _touches(k):
     g, cfg, result = regs[k], dm.cfg, []
     for i, C in enumerate(lg["regions"]):
         F, b = row_norm(np.vstack([g["F"], C["F"], cfg.F_box]), np.r_[g["b"], C["b"], cfg.b_box])
-        if cheb_s(F, b)[1] > EMPTY_RADIUS:
+        if cheb_s(F, b)[1] > 0:                                     # the thin pieces are discarded, and counted, in task
             result.append((k, i))
     return result
 
@@ -230,7 +230,7 @@ def evaluate(law, regs, dm, pool, report=False, rs=None):
     cell_list = [c for r in rs for c in r["cell_list"]]
     cY, cI = min(r["c_Y"] for r in rs), min(r["c_I"] for r in rs)
     res = {"law_regions": len(regs), "regions_V": len(lg["regions"]), "pieces": sum(r["piece"] for r in rs), "pieces_without_extremes": sum(r["without_extremes"] for r in rs), "cells": len(cell_list),
-           "failures_Y": sum(r["failures_Y"] for r in rs), "failures_I": sum(r["failures_I"] for r in rs), "c_Y": cY, "c_I": cI, "time_cells_s": round(time.time() - t0, 1)}
+           "failures_Y": sum(r["failures_Y"] for r in rs), "failures_I": sum(r["failures_I"] for r in rs), "c_Y": cY, "c_I": cI, **join_thin(rs), "time_cells_s": round(time.time() - t0, 1)}
     if report:
         print("   ", res, flush=True)
     mg = pool.map(t_margin, [(c, dm, None) for c in cell_list], chunksize=2)
@@ -253,7 +253,7 @@ def evaluate(law, regs, dm, pool, report=False, rs=None):
                 md = 0.5 * (lo + hi)
                 lo, hi = (md, hi) if ok(md) else (lo, md)
             c_hi = lo
-    c_c = min(0.995 * c_hi, 0.98 * law.get("V_min_gaps", np.inf))
+    c_c = 0.995 * c_hi
     den = [mg[k][0] for k in range(len(cell_list)) if k not in set(bad) and not cell_list[k]["orig"]]
     if bad:
         fin = with_c(c_c)

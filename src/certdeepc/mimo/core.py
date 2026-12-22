@@ -213,7 +213,7 @@ def t_lp(a):
     X, y, vi, om, nu, s = a
     D = len(X)
     sv = np.r_[np.zeros(nu), om * np.array(s)]
-    r = linprog(-sv, A_ub=np.vstack([-X.T - sv, X.T - sv]), b_ub=np.r_[vi - y, vi + y], bounds=[(None, None)] * nu + [(0, None) if q > 0 else (None, 0) for q in s], method="highs", options=LPO)
+    r = linprog(-sv, A_ub=np.vstack([-X.T - sv, X.T - sv]), b_ub=np.r_[vi - y, vi + y], bounds=[(None, None)] * nu + [(0, None) if q > 0 else (None, 0) for q in s], method="highs", options={**LPO, "time_limit": 600.0})
     return {0: "optimal", 2: "empty", 3: "unbounded"}.get(r.status, f"other {r.status}"), float(-r.fun) if r.status == 0 else None, D
 
 

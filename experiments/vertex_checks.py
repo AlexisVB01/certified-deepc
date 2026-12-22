@@ -69,15 +69,6 @@ def areas2(nets):
     save("vertices_areas2", result)
 
 
-def safe_law(cs):
-    """Explicit law with the convex hull; if Qhull fails, from facets and Farkas certificates."""
-    from scipy.spatial import QhullError
-    try:
-        return explicit_law(cs)
-    except QhullError:
-        return explicit_law(cs, use_hull=False)
-
-
 def ellipsoid2(vs, seeds):
     """Order 2, full W designed for the vertices: vertices against the ellipsoid with the same W (law s1)."""
     cfg, result = ORDER2(), {}
@@ -85,7 +76,7 @@ def ellipsoid2(vs, seeds):
         for v in vs:
             for s in seeds:
                 cs, tb = prepare(cfg, v, s), predictor_set_of(cfg, v, s)
-                law = safe_law(cs)
+                law = explicit_law(cs)
                 Fv, M, R = vertices_cert(cfg, tb), mesh(law), net(cfg, cfg.v, s, (), 1)
                 w, t, _ = design_weights(law, tb["f"], Fv, R, 60000, full=True)
                 if w is None:
@@ -111,7 +102,7 @@ def ceiling2(seed, laws, full=False):
                 try:
                     tb = predictor_set_of(cfg, v, seed)
                     cs = prepare(cfg, v, seed)
-                    law = safe_law(cs)
+                    law = explicit_law(cs)
                     Fv, w, t = vertices_cert(cfg, tb), None, 0.0
                     if full:
                         w, t, _ = design_weights(law, tb["f"], Fv, R, 60000, full=True)
@@ -150,7 +141,7 @@ def one3(v, seed, q_e, mode="lp", laws=("DeePC", "s1")):
     cs, law = case(cfg, v, seed, use_hull=False)
     tb = predictor_set_of(cfg, v, seed)
     Fv = vertices_cert(cfg, tb)
-    result = {"v": v, "v_pct": 100 * v / cfg.y_max, "rng_seed": seed, "q_e": q_e, "mode": mode, "predictor_set": summary(tb), "vertices_S": len(Fv), "regions": len(law["regions"]), "facets": len(law["hk"]), "V_min_gaps": law["V_min_gaps"], "complete": law["complete"]}
+    result = {"v": v, "v_pct": 100 * v / cfg.y_max, "rng_seed": seed, "q_e": q_e, "mode": mode, "predictor_set": summary(tb), "vertices_S": len(Fv), "regions": len(law["regions"]), "facets": len(law["hk"]), "complete": law["complete"]}
     print(v, seed, q_e, "regions", result["regions"], "vertices", len(Fv), round(time.time() - t0), flush=True)
     with pool() as p:
         for nb in laws:
@@ -171,7 +162,7 @@ def one3(v, seed, q_e, mode="lp", laws=("DeePC", "s1")):
                     ee = evaluate(law, regions_of(R, law), Domain(cfg, tb["f"], tb["P"], w, cs=cs), p, margins=False)
                     q["ellipsoid"] = {k: ee.get(k) for k in ("c", "limited_by", "fail_without_level", "cells", "alpha_origin")}
                     if ee["c"] > 0:
-                        q["ellipsoid"]["window_fraction"] = window_fraction(law, min(ee["c_cert"], 0.98 * law["V_min_gaps"]), w, 30000)
+                        q["ellipsoid"]["window_fraction"] = window_fraction(law, ee["c_cert"], w, 30000)
                     print(v, seed, nb, "ellipsoid, same W", q["ellipsoid"], flush=True)
             result[nb] = q
             print(v, seed, q_e, nb, short(q, ("c", "c_cert", "limited_by", "c_Y", "c_I", "fail_without_level", "cells", "multipliers_reused", "window_fraction", "margin_LMI_min", "alpha_origin", "t", "c_V_design", "time_s")), q.get("control"), flush=True)
@@ -189,7 +180,7 @@ def control2(seeds, full=False):
         for s in seeds:
             v = min(x["v_max"] for x in read("vertices_ceiling2" + ("_full" if full else "") + f"_s{s}").values())
             tb, cs = predictor_set_of(cfg, v, s), prepare(cfg, v, s)
-            law = safe_law(cs)
+            law = explicit_law(cs)
             Fv, M = vertices_cert(cfg, tb), mesh(law)
             for nb in ("DeePC", "sat"):
                 R = None if nb == "DeePC" else net(cfg, cfg.v, s, (), 1)

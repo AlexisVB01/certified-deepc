@@ -23,7 +23,7 @@ def cheb_strict(F, b):
     """Chebyshev center and radius; an LP that no method solves raises instead of being read as an empty set."""
     n = F.shape[1]
     for met in ("highs", "highs-ds", "highs-ipm"):
-        s = linprog(np.r_[np.zeros(n), -1.0], A_ub=np.hstack([F, np.ones((len(b), 1))]), b_ub=b, bounds=[(None, None)] * n + [(None, 1.0)], method=met, options={k: x for k, x in LPO.items() if k != "time_limit"})
+        s = linprog(np.r_[np.zeros(n), -1.0], A_ub=np.hstack([F, np.ones((len(b), 1))]), b_ub=b, bounds=[(None, None)] * n + [(None, 1.0)], method=met, options={**LPO, "time_limit": 20.0})
         if s.status == 0:
             return s.x[:n], float(s.x[-1])
     raise RuntimeError(f"Chebyshev LP not solved: {s.message}")

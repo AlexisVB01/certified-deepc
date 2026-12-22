@@ -11,13 +11,13 @@ from common import C, ORDER2, ORDER3, case, short, experiments, save, read, np, 
 from certdeepc import online_noise
 from certdeepc import vertices as ve
 from certdeepc.config import RESULTS
-from certdeepc.deepc import Case, U_fun, area_X0, window_fraction, mesh, samples, prepare
+from certdeepc.deepc import Case, U_fun, area_X0, explicit_law, window_fraction, mesh, samples, prepare
 from certdeepc.deepc import weight
 from certdeepc.memory_design import design_W, kappa_prime, origin_region
 from certdeepc.plant import simulate_certified
 from certdeepc.laws import train, law_of, regions_of
 from certdeepc.verification import Domain, evaluate
-from vertex_checks import safe_law, vertices_cert
+from vertex_checks import vertices_cert
 
 ARCH = {"sat": (), "2x2": (2, 2), "4x4": (4, 4), "8x8": (8, 8)}
 
@@ -34,7 +34,7 @@ def t_eigval2(a):
     s, nb, v = a
     cfg = ORDER2()
     cs, tb = prepare(cfg, v, s), predictor_set_of(cfg, v, s)
-    law, R = safe_law(cs), net2(cfg, s, nb)
+    law, R = explicit_law(cs), net2(cfg, s, nb)
     w, t, c_v = design_W(law, tb["f"], R, Fv=vertices_cert(cfg, tb), full=True, n=60000)
     return (s, nb, v), ({"W": w, "t": t, **kappa_prime(law, w)} if w is not None else {"W": None})
 
@@ -82,7 +82,7 @@ def eigval():
 def chain(cfg, U, Yn, v, vert_tb, p, do_train):
     """Data -> case, law, predictor set, vertices, W, certificate (and network), with the given configuration. Nothing reads the plant."""
     cs = Case(cfg, U, Yn, v, None, cfg.lambda_rel)
-    law = safe_law(cs) if cfg.T == 2 else __import__("certdeepc.deepc", fromlist=["x"]).explicit_law(cs, n_seed=4000, use_hull=False)
+    law = explicit_law(cs, vertices=False)
     tb = predictor_set(cfg, U, Yn, v)
     Fv = vertices_cert(cfg, tb)
     R = train(cs, law, (), 1) if do_train else None
@@ -124,7 +124,7 @@ def plant():
         cfg, v = ORDER2(), 0.14092648163485166
         for s in C.REALIZATIONS:
             cs, tb = prepare(cfg, v, s), predictor_set_of(cfg, v, s)
-            law = safe_law(cs)
+            law = explicit_law(cs)
             Fv, M = vertices_cert(cfg, tb), mesh(law)
             laws = {"DeePC": None, "sat": net2(cfg, s, "sat"), "sat_retrained": train(cs, law, (), 1), "4x4": net2(cfg, s, "4x4")}
             for nb, R in laws.items():
@@ -207,7 +207,6 @@ def measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, M=None, a0=None, n=40000
     if ev["c"] > 0:
         ev.update(kappa_prime(law, w))
         if cfg.T == 3:
-            ev["c_cert"] = min(ev["c_cert"], 0.98 * law["V_min_gaps"])
             ev["window_fraction"] = window_fraction(law, ev["c_cert"], w, 30000)
     return ev
 
@@ -242,7 +241,7 @@ def ceiling2(kind, set_kind, seeds=C.REALIZATIONS):
                 def ok(v):
                     try:
                         cs, tb = prepare(cfg, v, s), predictor_set_of(cfg, v, s)
-                        law = safe_law(cs)
+                        law = explicit_law(cs)
                         ev = measure(p, cfg, cs, law, tb, vertices_cert(cfg, tb), R, kind, set_kind, mesh(law), None) if cs.rank == 14 else {"area": 0.0, "limited_by": "rank 13", "c": 0.0}
                     except Exception as e:
                         ev = {"area": 0.0, "limited_by": f"failure {type(e).__name__}: {str(e)[:80]}", "c": 0.0}
@@ -296,7 +295,7 @@ def nets():
         for s in C.REALIZATIONS:
             for v in (0.004, v2):
                 cs, tb = prepare(cfg, v, s), predictor_set_of(cfg, v, s)
-                law = safe_law(cs)
+                law = explicit_law(cs)
                 Fv, M = vertices_cert(cfg, tb), mesh(law)
                 for nb in ("2x2", "4x4", "8x8"):
                     for q in C.NET_SEEDS:

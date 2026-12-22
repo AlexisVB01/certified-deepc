@@ -64,9 +64,9 @@ def run(name, cases, check):
             k = f"data|{pct:g}|{s}"
             if k not in result:
                 U, Y = mimo2.experiments(cs.cfg)
-                result[k] = {"T_estimated": mimo2.mimo.rank_test(cs.cfg, U, mimo2.noise(cs.cfg, Y, s))[0], "rank": cs.rank, "regions_V": len(law["regions"]), "facets": len(law["hk"]), "gaps": law["gaps"], "time_law_s": law["time_s"], "s_floor": [float(cs.H_.s[cs.rank - 1]), cs.H_.floor],
+                result[k] = {"T_estimated": mimo2.mimo.rank_test(cs.cfg, U, mimo2.noise(cs.cfg, Y, s))[0], "rank": cs.rank, "regions_V": len(law["regions"]), "facets": len(law["hk"]), "time_law_s": law["time_s"], "s_floor": [float(cs.H_.s[cs.rank - 1]), cs.H_.floor],
                           "outputs": [{a: b for a, b in q.items() if a != "V"} for q in set_kind]}
-                print(k, {a: result[k][a] for a in ("T_estimated", "rank", "regions_V", "facets", "gaps", "time_law_s", "s_floor")}, [(q["vertices"], q["L"], q["f0_inside"]) for q in set_kind], flush=True)
+                print(k, {a: result[k][a] for a in ("T_estimated", "rank", "regions_V", "facets", "time_law_s", "s_floor")}, [(q["vertices"], q["L"], q["f0_inside"]) for q in set_kind], flush=True)
             e = mimo2.saved(f"m6_{pct:g}_{s}_{nb}_{r}_{int(check)}", certified, pct, s, nb, r, p, check)
             result[f"{pct:g}|{s}|{nb}|{r}"] = e
             print(pct, s, nb, r, {a: e.get(a) for a in ("law_regions", "pieces", "cells", "cells_with_products", "fail_without_level", "fail_saturated", "c", "c_Y", "c_I", "limited_by", "fraction", "with_level", "margin_min", "eigval_min_W", "time_W_s", "time_total_s", "true_plant", "coverage", "control")}, flush=True)

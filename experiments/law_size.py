@@ -14,7 +14,7 @@ from common import C, ORDER2, ORDER3, case, save, np, pool, prepare_all, net
 from certdeepc.deepc import diagnosis, samples, u_law
 from certdeepc.laws import max_error, numbers, regions, u_net
 
-ARCH, LIM = ((2, 2), (4, 4), (8, 8)), 14400
+ARCH = ((2, 2), (4, 4), (8, 8))
 NOISE = os.environ.get("CERTDEEPC_NOISE", "0") == "1"
 SUF = "_noise" if NOISE else ""
 CASES = [(2, 5), (2, 10), (2, 20), (2, 30), (3, 5), (3, 7), (3, 10), (3, 20), (3, 30)]
@@ -58,10 +58,10 @@ def t_law(a):
     order, N = a
     cfg = config(order, N)
     try:
-        cs, law = case(cfg, *dat(order), None, limit=LIM, **opt(order, N))
+        cs, law = case(cfg, *dat(order), None, **opt(order, N))
         d = diagnosis(cs, law, 2000)
-        return a, {"complete": bool(law["complete"]), "regions": len(law["regions"]), "without_region_sets_active": law["without_region"], "numbers": coef(law), "facets": int(sum(g["F"].shape[0] for g in law["regions"])),
-                   "flops": flops_law(law), "time_enumeration_s": law["time_s"], "gaps": law.get("gaps"), "diag": d}
+        return a, {"complete": bool(law["complete"]), "regions": len(law["regions"]), "numbers": coef(law), "facets": int(sum(g["F"].shape[0] for g in law["regions"])),
+                   "flops": flops_law(law), "time_enumeration_s": law["time_s"], "diag": d}
     except Exception as e:
         return a, {"error": f"{type(e).__name__}: {str(e)[:200]}"}
 
@@ -83,7 +83,7 @@ def nets(sel):
     with pool() as p:
         for o, n in sel:
             cfg = config(o, n)
-            _, law = case(cfg, *dat(o), None, limit=LIM, **opt(o, n))
+            _, law = case(cfg, *dat(o), None, **opt(o, n))
             X = samples(law, 100000, np.random.default_rng(23), 0.2)
             u = u_law(X, law)
             for q in ARCH:
@@ -103,7 +103,7 @@ def times(sel):
     result = {}
     for o, n in sel:
         cfg = config(o, n)
-        _, law = case(cfg, *dat(o), None, limit=LIM, **opt(o, n))
+        _, law = case(cfg, *dat(o), None, **opt(o, n))
         X = samples(law, 5000, np.random.default_rng(29))
         Fs = np.vstack([g["F"] for g in law["regions"]])
         bs = np.concatenate([g["b"] for g in law["regions"]]) + 1e-8
