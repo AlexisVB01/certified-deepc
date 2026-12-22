@@ -1,15 +1,18 @@
 """Baseline: piecewise-quadratic Lyapunov function synthesized over the regions of the law (certdeepc.pwq), against U = V + xi'W xi with the full W, on the same predictor sets, tests (Y), (I) and acceptance rule.
 Exact data and noise, orders 2 and 3, saturated linear law and DeePC law.
-Usage: python pwq_baseline.py order2 | order3 | ceiling3
+The synthesized function is in general neither convex nor continuous in the new output y, so the tests at the vertices of the predictor polytope would not be valid for it: the synthesis and the
+validation treat y as a free variable of the cell, with the quadratic constraint (y - f xi)^2 <= xi'P xi and its own multiplier. "maximum" checks this independently on samples.
+Usage: python pwq_baseline.py order2 | order3 | ceiling3 | maximum
 """
 import sys
 import time
+from functools import lru_cache
 
-from common import C, ORDER2, ORDER3, case, save, np, pool, net, predictor_set_of
+from common import C, ORDER2, ORDER3, case, read, save, np, pool, net, predictor_set_of
 from certdeepc import pwq, search_tree
 from certdeepc.deepc import area_X0, explicit_law, prepare, samples, state_area
 from certdeepc.laws import law_of, regions_of
-from certdeepc.optim import cheb
+from certdeepc.optim import cheb, row_norm
 from certdeepc.plant import simulate_certified
 from certdeepc.verification import Domain
 
@@ -34,25 +37,82 @@ def merged(law):
     return out
 
 
+@lru_cache(maxsize=2)
+def data(order, v, s):
+    """Data, explicit law and verification domain of one realization."""
+    cfg, o = ORDER2() if order == 2 else ORDER3(), {} if order == 2 else {"use_hull": False}
+    if v == 0:
+        cs, law = case(cfg, **o)
+        return cfg, cs, law, Domain(cfg, cs.f, np.zeros((cfg.D, cfg.D)), cs=cs)
+    if order == 2 and v != cfg.v:
+        cs = prepare(cfg, v, s)
+        law = explicit_law(cs, vertices=False)
+    else:
+        cs, law = case(cfg, v, s, **o)
+    tb = predictor_set_of(cfg, v, s)
+    return cfg, cs, law, Domain(cfg, tb["f"], tb["P"], cs=cs)
+
+
+def setup(a):
+    """Data, law, domain and partition of one case."""
+    order, v, s, nb, mode = a
+    cfg, cs, law, dm = data(order, v, s)
+    R = None if nb == "DeePC" else net(cfg, 0.0 if v == 0 else (cfg.v if order == 2 else v), s, ARCH[nb], 1, **({} if order == 2 else {"use_hull": False}))
+    parts = merged(law) if R is None else regions_of(R, law)
+    return cfg, cs, law, dm, R, pwq.refine(parts, dm) if mode == "refined" else parts
+
+
+def maximum(a):
+    """Worker: exact maximum over y in [f xi - r, f xi + r], r^2 = xi'P xi, of w(xi+) for sampled windows with w <= 1, against its values at the two ends of the interval.
+    For a fixed xi, xi+ is affine in the scalar y and w(xi+) is a quadratic function of y on the interval where xi+ is in each part, so the maximum is at an end of such an interval or at an interior stationary point.
+    """
+    case_, Ps, n = a
+    order, mode = case_[0], case_[4]
+    cfg, cs, law, dm, R, parts = setup(case_)
+    q = object.__new__(pwq.Synthesis)
+    q.parts = [g for g in parts if cheb(*row_norm(np.vstack([g["F"], law["hk"], cfg.F_box]), np.r_[g["b"], law["dk"], cfg.b_box]))[1] > 0]
+    Ps = [np.array(P) for P in Ps]
+    assert len(q.parts) == len(Ps)
+    X = samples(law, 4 * n, np.random.default_rng(11))
+    w0 = q.value(X, Ps)
+    X, w0 = X[w0 <= 1][:n], w0[w0 <= 1][:n]
+    D, u = cfg.D, law_of(R, law)(X)
+    rad, mid = np.sqrt(np.maximum(np.einsum("ij,jk,ik->i", X, dm.P, X), 0)), X @ dm.f
+    x0, ey = X @ cfg.SH.T, np.eye(D)[cfg.IY]
+    x0[:, cfg.IU] += u
+    best = np.full(len(X), -np.inf)
+    for g, P in zip(q.parts, Ps):
+        c, s = x0 @ g["F"].T, g["F"] @ ey                                   # part j: c + s y <= b
+        lo, hi, ok = mid - rad, mid + rad, np.ones(len(X), bool)
+        for k in range(len(s)):
+            z = g["b"][k] + 1e-9 - c[:, k]
+            if abs(s[k]) < 1e-12:
+                ok &= z >= 0
+            elif s[k] > 0:
+                hi = np.minimum(hi, z / s[k])
+            else:
+                lo = np.maximum(lo, z / s[k])
+        ok &= lo <= hi
+        Z, e = np.column_stack([x0, np.ones(len(X))]), np.r_[ey, 0.0]
+        a2, a1, a0 = e @ P @ e, 2 * Z @ P @ e, np.einsum("ij,jk,ik->i", Z, P, Z)
+        f = lambda y: a2 * y ** 2 + a1 * y + a0
+        m = np.maximum(f(lo), f(hi))
+        if a2 < 0:
+            y = -a1 / (2 * a2)
+            m = np.where((y > lo) & (y < hi), np.maximum(m, f(y)), m)
+        best[ok] = np.maximum(best[ok], m[ok])
+    ends = np.max([q.value(x0 + np.outer(mid + g * rad, ey), Ps) for g in (-1.0, 1.0)], axis=0)
+    x2 = np.einsum("ij,ij->i", X, X)
+    inner = best > ends + 1e-6 * np.maximum(ends, 1e-6)
+    return case_, {"windows": len(X), "parts": len(Ps), "parts_concave_in_y": int(sum(P[cfg.IY, cfg.IY] < 0 for P in Ps)), "interior_maximum": int(inner.sum()),
+                   "interior_excess_max": float(np.max((best - ends)[np.isfinite(best)])), "increases": int(np.sum(best > w0)), "max_dw_over_xi2": float(np.max((best - w0) / x2))}
+
+
 def one(a):
     """Worker: synthesis, validation, sampling checks and size of the certified set for one case."""
     order, v, s, nb, mode = a
-    t0, cfg, o = time.time(), ORDER2() if order == 2 else ORDER3(), {} if order == 2 else {"use_hull": False}
-    if v == 0:
-        cs, law = case(cfg, **o)
-        dm = Domain(cfg, cs.f, np.zeros((cfg.D, cfg.D)), cs=cs)
-    else:
-        if order == 2 and v != cfg.v:
-            cs = prepare(cfg, v, s)
-            law = explicit_law(cs, vertices=False)
-        else:
-            cs, law = case(cfg, v, s, **o)
-        tb = predictor_set_of(cfg, v, s)
-        dm = Domain(cfg, tb["f"], tb["P"], cs=cs)
-    R = None if nb == "DeePC" else net(cfg, 0.0 if v == 0 else (cfg.v if order == 2 else v), s, ARCH[nb], 1, **o)
-    parts = merged(law) if R is None else regions_of(R, law)
-    if mode == "refined":
-        parts = pwq.refine(parts, dm)
+    t0 = time.time()
+    cfg, cs, law, dm, R, parts = setup(a)
     q = pwq.Synthesis(parts, dm, law["hk"], law["dk"], mode == "common")
     e = {"parts": len(q.parts), "cells": len(q.cells), "unknowns": q.n_P, "failing_sets": len(q.fails), "discarded_radius_max": q.dropped}
     r = q.solve(samples(law, 1500, np.random.default_rng(3)))
@@ -87,6 +147,19 @@ def one(a):
 
 if __name__ == "__main__":
     mode, result = sys.argv[1], {}
+    if mode == "maximum":
+        tasks = []
+        for order, name in ((2, "pwq_order2"), (3, "pwq_order3"), (3, "pwq_ceiling3")):
+            for k, e in read(name).items():
+                v, s, nb, m = k.split("|")
+                if e["certified"] and float(v) > 0:
+                    tasks.append(((order, float(v), int(s), nb, m), e["P"], 5000))
+        with pool() as p:
+            for (order, v, s, nb, m), e in p.imap_unordered(maximum, sorted(tasks, key=lambda x: x[0][:3]), chunksize=4):
+                result[f"{order}|{v:g}|{s}|{nb}|{m}"] = e
+                print(order, v, s, nb, m, e, flush=True)
+        save("pwq_maximum", result)
+        sys.exit()
     if mode == "order2":
         tasks = [(2, 0.0, None, nb, m) for nb in ("sat", "DeePC") for m in ("common", "law")]
         tasks += [(2, pct / 100 * 4, s, nb, m) for pct in (0.1, 1.0, 2.0, 3.0, 3.52) for s in C.REALIZATIONS for nb in ("sat", "DeePC") for m in ("common", "law", "refined")]
