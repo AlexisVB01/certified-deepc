@@ -2,6 +2,7 @@
 pieces (see certdeepc.coverage). Otherwise the law is completed (missing regions, their mirror images, and facets of X from Farkas certificates) and the
 certificate is computed again with its stored W.
 Usage: python coverage_certificates.py levels [2|3|m1|m2]       level of every certificate against its gaps
+       python coverage_certificates.py ceiling2                order 2 at 3.52 % noise, on laws computed again (not stored)
        python coverage_certificates.py redo [v] [seed]          order 3: complete the affected laws and repeat their certificates
 """
 import glob
@@ -11,17 +12,17 @@ import re
 import sys
 import time
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-from common import C, ORDER3, case, net, np, pool, predictor_set_of, save
+from common import C, ORDER2, ORDER3, case, net, np, pool, predictor_set_of, save
 from certdeepc import vertices as ve
 from certdeepc.coverage import facet_gaps, min_quadratic
-from certdeepc.deepc import farkas_facet, weight
+from certdeepc.deepc import farkas_facet, prepare, weight
 from certdeepc.laws import regions_of
 from certdeepc.optim import row_norm
 from certdeepc.storage import load_case
 from certdeepc.verification import Domain, evaluate
 from coverage_checks import config_of
 from memory_matrix import window_fraction
-from vertex_checks import vertices_cert
+from vertex_checks import safe_law, vertices_cert
 
 R1, R2 = (os.path.join(C.ROOT, "results", d) for d in ("single_output", "two_outputs"))
 
@@ -143,6 +144,18 @@ def levels(which):
     return result
 
 
+def ceiling2(v=0.14092648163485166):
+    """Order 2 at the highest noise level: DeePC, saturated linear law and networks (full W, vertices) against the gaps of the law of each realization."""
+    result, ref = {}, {**stored(os.path.join(R1, "vertices_control2_full.json")), **{k: e for k, e in stored(os.path.join(R1, "w1_nets.json")).items() if k.endswith("|0.1409")}}
+    with pool() as p:
+        for s in C.REALIZATIONS:
+            law = safe_law(prepare(ORDER2(), v, s))
+            G = gaps(law, p)
+            result[str(s)] = [{"certificate": k, "c_cert": 0.995 * e["c"], "U_min_gaps": level(G, weight(law["cfg"], e["W"]))} for k, e in ref.items() if k.startswith(str(s)) and e["c"] > 0]
+            print(s, len(law["regions"]), "regions,", len(G), "gaps,", len(result[str(s)]), "certificates,", sum(q["c_cert"] >= q["U_min_gaps"] for q in result[str(s)]), "reach a gap", flush=True)
+    return result
+
+
 def redo(v0=None, s0=None):
     """Order 3: certificates that reach a gap, computed again on the completed law with the same W."""
     out, cfg = [], ORDER3()
@@ -178,5 +191,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "levels":
         for q in sys.argv[2:] or ["2", "3", "m1", "m2"]:
             save("coverage_levels_" + q, levels(q))
+    elif sys.argv[1] == "ceiling2":
+        save("coverage_levels_2_ceiling", ceiling2())
     else:
         save("coverage_redo", redo(*(f(x) for f, x in zip((float, int), sys.argv[2:]))))
