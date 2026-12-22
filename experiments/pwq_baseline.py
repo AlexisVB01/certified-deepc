@@ -1,6 +1,6 @@
 """Baseline: piecewise-quadratic Lyapunov function synthesized over the regions of the law (certdeepc.pwq), against U = V + xi'W xi with the full W, on the same predictor sets, tests (Y), (I) and acceptance rule.
 Exact data and noise, orders 2 and 3, saturated linear law and DeePC law.
-Usage: python pwq_baseline.py order2 | order3
+Usage: python pwq_baseline.py order2 | order3 | ceiling3
 """
 import sys
 import time
@@ -86,11 +86,13 @@ def one(a):
 
 
 if __name__ == "__main__":
-    order, result = 2 if sys.argv[1] == "order2" else 3, {}
-    if order == 2:
+    mode, result = sys.argv[1], {}
+    if mode == "order2":
         tasks = [(2, 0.0, None, nb, m) for nb in ("sat", "DeePC") for m in ("common", "law")]
         tasks += [(2, pct / 100 * 4, s, nb, m) for pct in (0.1, 1.0, 2.0, 3.0, 3.52) for s in C.REALIZATIONS for nb in ("sat", "DeePC") for m in ("common", "law", "refined")]
         tasks += [(2, 0.004, s, nb, m) for s in C.REALIZATIONS for nb in ("4x4", "8x8") for m in ("common", "law")]
+    elif mode == "ceiling3":                                        # noise above the ceiling of U in order 3
+        tasks = [(3, v, s, nb, "law") for v in (0.025, 0.05, 0.075, 0.1) for s in (401, 402, 403) for nb in ("sat", "DeePC")]
     else:
         tasks = [(3, v, s, nb, m) for v in (0.005, 0.01, 0.015, 0.0175) for s in (401, 402, 403) for nb in ("sat", "DeePC") for m in ("common", "law")]
         tasks += [(3, 0.005, 401, "4x4", m) for m in ("common", "law")]
@@ -98,4 +100,4 @@ if __name__ == "__main__":
         for (_, v, s, nb, m), e in p.imap_unordered(one, tasks, chunksize=1):
             result[f"{v:g}|{s}|{nb}|{m}"] = e
             print(v, s, nb, m, {k: (round(x, 4) if isinstance(x, float) else x) for k, x in e.items() if k != "P"}, flush=True)
-    save("pwq_order" + str(order), result)
+    save("pwq_" + mode, result)

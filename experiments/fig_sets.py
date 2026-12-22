@@ -1,5 +1,5 @@
-"""Fig. 2: certified sets in the state plane, order 2, from stored certificates: X_0; exact data with diagonal W; 0.1 % noise (s1, full W, vertices,
-realization 401); quadratic ZCX ellipse with our bounds (maximum area, margin 1e-7); true-plant trajectories from the edge of the noisy-data set.
+"""Figure of the certified sets in the state plane, order 2, from stored certificates: X_0; exact data with diagonal W; 0.1 % noise (saturated linear law, full W, vertices,
+realization 401); ellipse of the certificate of [ZCX] with our bounds (maximum area, margin 1e-7); true-plant trajectories from the edge of the noisy-data set.
 Usage: python fig_sets.py
 """
 import json
@@ -14,7 +14,7 @@ from certdeepc.laws import law_of
 from memory_matrix import samples_Sc
 
 plt = plt_()
-plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
                      "pdf.fonttype": 42, "ps.fonttype": 42})
 OUT = os.path.join(os.path.dirname(RESULTS), "figures")
 V = 0.004
@@ -52,7 +52,7 @@ if __name__ == "__main__":
         x, X, _ = step_windows(cfg, x, X, pol(X))
     xs = np.array(xs)
 
-    fig, ax = plt.subplots(figsize=(COL, 2.75), layout="constrained")
+    fig, ax = plt.subplots(figsize=(COL, 1.5), layout="constrained")
     h = [ax.fill(*closed(p0).T, color="#ececec", lw=0)[0]]
     h += ax.plot(*closed(p_ex).T, color=INK_2, lw=1.1, ls=":")
     h += ax.plot(*closed(p_r).T, color=BLUE, lw=1.5)
@@ -67,15 +67,13 @@ if __name__ == "__main__":
     ax.set_xlabel(r"$x_1=y$")
     ax.set_ylabel(r"$x_2$")
     ax.set_xlim(-4.6, 4.6)
-    ax.set_ylim(-3.5, 3.5)
+    ax.set_ylim(-3.0, 3.0)
+    ax.set_yticks([-2, 0, 2])
     add_grid(ax)
-    et = [r"$\mathcal{X}_0$",
-          rf"ours, exact data, diagonal $W$ ({a_ex / a0:.2f})",
-          rf"ours, $\bar v=0.1\,\%$, full $W$, vertices ({a_r / a0:.2f})",
-          rf"quadratic (ZCX), exact data ({z['over_X0']:.2f})",
-          "true plant from the noisy-data set", r"output bound $|y|\leq 4$"]
-    fig.legend(h, et, loc="outside lower center", ncol=1, frameon=False, handlelength=2.2)
+    et = [r"$\mathcal{X}_0$", "exact data,\n" + rf"diag. $W$ ({a_ex / a0:.2f})", r"$\bar v=0.1\,\%$," + "\n" + rf"full $W$ ({a_r / a0:.2f})",
+          f"ZCX, exact\ndata ({z['over_X0']:.2f})", "true plant", r"$|y|\leq 4$"]
+    fig.legend(h, et, loc="outside right center", ncol=1, frameon=False, handlelength=1.8, handletextpad=0.5, labelspacing=0.45, borderaxespad=0.1)
     os.makedirs(OUT, exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(OUT, f"fig2_certified_sets.{ext}"), dpi=250)
+        fig.savefig(os.path.join(OUT, f"certified_sets.{ext}"), dpi=250)
     print("areas / X0: exact", a_ex / a0, "noise", a_r / a0, "(JSON", e["over_X0"], ") ZCX", z["over_X0"], "| |y|max traj", np.abs(xs[:, :, 0]).max())

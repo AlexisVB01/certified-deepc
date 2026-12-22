@@ -74,7 +74,7 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | Least-squares MPC, timings | `comparison_zcx_mpc.py mpc`, `timing.py` | `single_output/comparison_mpc.json`, `cost.json` |
 | Complete explicit laws: closure by adjacency, facets paired and sum of volumes (Sec. IV-D) | `complete_laws.py`, `complete_laws.py fresh`, `coverage_checks.py laws`, `coverage_checks.py networks` | `single_output/laws_coverage.json`, `laws_fresh.json`, `coverage_laws.json`, `coverage_networks.json` |
 | Window shorter than the lag (Assumption 1) | `lag_too_short.py` | `single_output/lag_too_short.json` |
-| Fig. 2 | `fig_sets.py` | `figures/fig2_certified_sets.pdf` |
+| Figure of the certified sets | `fig_sets.py` | `figures/certified_sets.pdf` |
 
 Fig. 1 is a diagram of the method and has no data.
 
