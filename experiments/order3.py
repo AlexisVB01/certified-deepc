@@ -6,7 +6,7 @@ import cvxpy as cp
 from common import ORDER3, C, case, short, save, np, pool, prepare_all, net, predictor_set_of
 from certdeepc.deepc import U_fun, V_law, diagnosis, window_fraction, samples
 from certdeepc.plant import simulate_certified
-from certdeepc.laws import law_of, regions_of
+from certdeepc.laws import law_of, origin_gain, regions_of
 from certdeepc.predictor_set import summary
 from certdeepc.verification import Domain, evaluate
 
@@ -55,7 +55,7 @@ def design_weights(law, tb, R):
     cfg, D = law["cfg"], law["cfg"].D
     G, dV, U_ = pset_samples(law, R, tb["f"], tb["P"])
     n2, V0, g0 = U_[:, 1], U_[:, 0], origin_region(law)
-    A = cfg.SH + np.outer(np.eye(D)[cfg.IU], g0["Ku"] if R is None else R["a"]) + np.outer(np.eye(D)[cfg.IY], tb["f"])
+    A = cfg.SH + np.outer(np.eye(D)[cfg.IU], g0["Ku"] if R is None else origin_gain(R)) + np.outer(np.eye(D)[cfg.IY], tb["f"])
     wb = float(np.sqrt(np.linalg.eigvalsh(tb["P"]).max()))
     Z, Q, I = np.hstack([A, (np.eye(D)[cfg.IY] * wb)[:, None]]), np.zeros((D + 1, D + 1)), np.zeros((D + 1, D + 1))
     Q[:D, :D], Q[D, D], I[:D, :D] = tb["P"] / wb ** 2, -1.0, np.eye(D)

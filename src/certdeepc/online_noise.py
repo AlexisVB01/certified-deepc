@@ -7,7 +7,7 @@ import numpy as np
 
 from .config import MARGIN_MIN, TOL_SDP
 from .deepc import U_fun, samples
-from .optim import cheb_solid, cell_scale, lin, row_norm, normalize, prod, sdp
+from .optim import cheb_solid, cell_scale, lin, row_norm, normalize, prod, sdp, wider
 from .plant import step_windows
 from .laws import law_of, regions_of
 from .verification import Domain, cells, bound_U, form, margin, origin_margin, t_bound
@@ -24,7 +24,16 @@ def with_alpha(M0, alpha, mu_d2, D):
 def t_mu(a):
     """Smallest mu dbar^2 of one cell at level c."""
     c, dm, nv, alpha = a
-    Tm = cell_scale(c["F"], c["b"])
+    for b in [c["b"]] + wider(c["F"], c["b"]):
+        m = _mu(c, b, dm, nv, alpha)
+        if np.isfinite(m):
+            return m
+    return np.inf
+
+
+def _mu(c, b, dm, nv, alpha):
+    """Smallest mu dbar^2 on {F z <= b}."""
+    Tm = cell_scale(c["F"], b)
     if Tm is None:
         return np.inf
     M0t = Tm.T @ with_alpha(c["M0"], alpha, 0.0, dm.cfg.D) @ Tm
@@ -32,7 +41,7 @@ def t_mu(a):
     E[-1, -1] = 1.0
     level = -c["U"].copy()
     level[-1, -1] += nv
-    r = sdp(0.5 * (M0t + M0t.T), [normalize(Tm.T @ M @ Tm) for M in dm.mults(c["F"], c["b"], True) + [level]], E, 0.0)
+    r = sdp(0.5 * (M0t + M0t.T), [normalize(Tm.T @ M @ Tm) for M in dm.mults(c["F"], b, True) + [level]], E, 0.0)
     return np.inf if r is None else max(-r[0], 0.0)
 
 

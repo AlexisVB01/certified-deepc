@@ -9,7 +9,7 @@ from common import C, ORDER2, ORDER3, case, save, np, pool, net, predictor_set_o
 from certdeepc import pwq, search_tree
 from certdeepc.deepc import area_X0, explicit_law, prepare, samples, state_area
 from certdeepc.laws import law_of, regions_of
-from certdeepc.optim import cheb, no_net, row_norm
+from certdeepc.optim import cheb
 from certdeepc.plant import simulate_certified
 from certdeepc.verification import Domain
 

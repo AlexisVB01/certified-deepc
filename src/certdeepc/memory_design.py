@@ -6,7 +6,7 @@ import numpy as np
 
 from .deepc import V_law, samples, weight
 from .optim import max_eigval, cheb, cell_scale, lin, normalize, row_norm, prod, sdp
-from .laws import law_of
+from .laws import law_of, origin_gain
 from .verification import form
 
 
@@ -45,7 +45,7 @@ def design_W(law, f, R, Fv=None, P=None, full=False, n=100000, c_min=3.0, trace_
         lv.append(V0[g])
     G, dV, n2, lv = np.vstack(G), np.concatenate(dV), np.concatenate(n2), np.concatenate(lv)
     g0 = origin_region(law)
-    A0 = cfg.SH + np.outer(np.eye(D)[cfg.IU], g0["Ku"] if R is None else R["a"])
+    A0 = cfg.SH + np.outer(np.eye(D)[cfg.IU], g0["Ku"] if R is None else origin_gain(R))
     ey = np.eye(D)[cfg.IY]
     if Fv is not None:
         As = A0[None] + ey[None, :, None] * Fv[:, None, :]

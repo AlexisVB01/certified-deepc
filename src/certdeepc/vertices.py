@@ -10,7 +10,7 @@ from scipy.spatial import HalfspaceIntersection, QhullError
 
 from .config import EMPTY_RADIUS, MARGIN_MIN
 from .deepc import U_fun, state_area, area_fraction, samples
-from .optim import cheb, cheb_solid, cell_scale, join_thin, lp_max, no_net, row_norm, sdp, thin
+from .optim import cheb, cheb_solid, cell_scale, join_thin, lp_max, no_net, row_norm, sdp, thin, wider
 from .verification import Domain, bound_QP, bound_sdp, form, light
 
 
@@ -148,13 +148,23 @@ def _margin(M0, F, b, dm, level, memo, cache_key, Pr, check_empty=False):
         _, r, b = cheb_solid(F, b)
         if r <= 0:
             return None, r
-    Tm = cell_scale(F, b)
+    best = _solve(M0, F, b, dm, level, Pr)
+    if best[0] <= MARGIN_MIN:                                       # a thin cell that fails is retried on larger cells that contain it
+        for b2 in wider(F, b):
+            best = max(best, _solve(M0, F, b2, dm, level, Pr), key=lambda x: x[0])
+            if best[0] > MARGIN_MIN:
+                break
+    if best[0] > 1e-5:
+        memo.setdefault(cache_key, []).insert(0, best[1])
+        del memo[cache_key][6:]
+    return best[0], False
+
+
+def _solve(M0, F, b, dm, level, Pr):
+    """(margin, (scaling, multipliers)) of the LMI of one cell."""
+    E, Tm = np.hstack([-F, b[:, None]]), cell_scale(F, b)
     if Tm is None:
-        b = cheb_solid(F, b)[2]
-        Tm = cell_scale(F, b)
-    E = np.hstack([-F, b[:, None]])
-    if Tm is None:
-        return -np.inf, False
+        return -np.inf, None
     M0t = Tm.T @ M0 @ Tm
     s0 = max(np.abs(M0t).max(), 1e-300)
     M0t = 0.5 * (M0t + M0t.T) / s0
@@ -177,10 +187,7 @@ def _margin(M0, F, b, dm, level, memo, cache_key, Pr, check_empty=False):
                 best = (m, (Tm, mult))
         if best[0] > 1e-2:
             break
-    if best[0] > 1e-5:
-        memo.setdefault(cache_key, []).insert(0, best[1])
-        del memo[cache_key][6:]
-    return best[0], False
+    return best
 
 
 def task(a):

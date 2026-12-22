@@ -9,7 +9,7 @@ import scipy.sparse as sp
 
 from .config import MARGIN_MIN, TOL_LP, TOL_SDP
 from .deepc import state_area, area_fraction, weight
-from .optim import AJ, SOLVED, max_eigval, cheb, cheb_solid, cell_scale, join_thin, lin, lp_max, no_net, row_norm, normalize, prod, sdp, thin
+from .optim import AJ, SOLVED, max_eigval, cheb, cheb_solid, cell_scale, join_thin, lin, lp_max, no_net, row_norm, normalize, prod, sdp, thin, wider
 
 
 class Domain:
@@ -61,7 +61,18 @@ def form(g, Tm, NN):
 
 
 def margin(dm, M0, F, b, level=None):
-    """Normalized margin of the cell LMI (a posteriori eigenvalue); > 0: certified. Tries linear multipliers first, then products."""
+    """Normalized margin of the cell LMI (a posteriori eigenvalue); > 0: certified. A thin cell that fails is retried on larger cells that contain it."""
+    best = _margin(dm, M0, F, b, level)
+    if best <= MARGIN_MIN:
+        for b2 in wider(F, b):
+            best = max(best, _margin(dm, M0, F, b2, level))
+            if best > MARGIN_MIN:
+                break
+    return best
+
+
+def _margin(dm, M0, F, b, level):
+    """Margin of one cell; tries linear multipliers first, then products."""
     Tm = cell_scale(F, b)
     if Tm is None:
         return -np.inf

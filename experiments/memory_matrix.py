@@ -15,7 +15,7 @@ from certdeepc.deepc import Case, U_fun, area_X0, explicit_law, window_fraction,
 from certdeepc.deepc import weight
 from certdeepc.memory_design import design_W, kappa_prime, origin_region
 from certdeepc.plant import simulate_certified
-from certdeepc.laws import train, law_of, regions_of
+from certdeepc.laws import origin_gain, train, law_of, regions_of
 from certdeepc.verification import Domain, evaluate
 from vertex_checks import vertices_cert
 
@@ -190,7 +190,7 @@ def origin_failure(law, Fv, R, w):
     """True if the origin cell does not decrease at some vertex (then there is no vertex certificate)."""
     cfg, D, g0 = law["cfg"], law["cfg"].D, origin_region(law)
     H = g0["H"] + weight(cfg, w)
-    As = (cfg.SH + np.outer(np.eye(D)[cfg.IU], g0["Ku"] if R is None else R["a"]))[None] + np.eye(D)[cfg.IY][None, :, None] * Fv[:, None, :]
+    As = (cfg.SH + np.outer(np.eye(D)[cfg.IU], g0["Ku"] if R is None else origin_gain(R)))[None] + np.eye(D)[cfg.IY][None, :, None] * Fv[:, None, :]
     return bool(np.linalg.eigvalsh(np.einsum("vji,jk,vkl->vil", As, H, As) - H)[:, -1].max() >= 0)
 
 
@@ -199,7 +199,7 @@ def measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, M=None, a0=None, n=40000
     w, t = weights(kind, set_kind, law, tb, Fv, R, n)
     if kind != "kappa" and w is None:
         return {"c": 0.0, "area": 0.0, "limited_by": "without W", "t": t, "window_fraction": 0.0}
-    if set_kind == "vertices" and (R is None or not R["layers"]) and origin_failure(law, Fv, R, w):
+    if set_kind == "vertices" and origin_failure(law, Fv, R, w):
         return {"c": 0.0, "area": 0.0, "limited_by": "origin", "t": t, "W": w, "window_fraction": 0.0, **kappa_prime(law, w)}
     regs = regions_of(R, law)
     ev = ve.evaluate(law, regs, ve.domain(cfg, tb["f"], cs, w), Fv, p, M, cs, a0, w) if set_kind == "vertices" else evaluate(law, regs, Domain(cfg, tb["f"], tb["P"], w, cs=cs), p, M, cs, a0, False, w)

@@ -69,6 +69,15 @@ def from_json(R):
     return {**R, "layers": [(np.array(W), np.array(b)) for W, b in R["layers"]], "w": np.array(R["w"]), "a": np.array(R["a"])}
 
 
+def origin_gain(R):
+    """Gain of a network on the region that contains the origin: linear term plus the active neurons."""
+    A, h = np.eye(len(R["a"])), np.zeros(len(R["a"]))
+    for W, b in R["layers"]:
+        z = W @ h + b
+        A, h = (z > 0)[:, None] * (W @ A), np.maximum(z, 0)
+    return np.asarray(R["a"]) + (R["w"] @ A if R["layers"] else 0.0)
+
+
 def u_net(R, X, cap):
     """Network input at windows X (n, D), clipped to |u| <= cap."""
     h = X

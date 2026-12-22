@@ -12,7 +12,7 @@ from mimo_minimal import CACHE, case
 from certdeepc.mimo.core import LAWS, RECOMPUTE
 from certdeepc.mimo.core import RES, ConfigM, np, rank_test, experiments, noise
 from certdeepc.deepc import U_fun, samples, weight
-from certdeepc.laws import from_json, train, law_of, regions_of, t_error
+from certdeepc.laws import from_json, origin_gain, train, law_of, regions_of, t_error
 from certdeepc.mimo.ellipsoids import DomainE, design_W, evaluate, fraction, task
 from certdeepc.verification import light
 
@@ -38,15 +38,6 @@ def save(name, d):
     print("saved", os.path.basename(file_path), flush=True)
 
 
-def k_origin(R):
-    """Gain of the network on the origin region."""
-    A, h = np.eye(len(R["a"])), np.zeros(len(R["a"]))
-    for W, b in R["layers"]:
-        z = W @ h + b
-        A, h = (z > 0)[:, None] * (W @ A), np.maximum(z, 0)
-    return np.asarray(R["a"]) + (R["w"] @ A if R["layers"] else 0.0)
-
-
 def net(a):
     """Network of one realization (cached)."""
     s, nb, widths, r = a
@@ -60,7 +51,7 @@ def net(a):
             json.dump(train(cs, law, widths, r), f, default=j)
     with open(file_path, encoding="utf-8") as f:
         R = from_json(json.load(f))
-    return {**R, "k0": k_origin(R)}
+    return {**R, "k0": origin_gain(R)}
 
 
 def samples_Sc(law, c, w, n):

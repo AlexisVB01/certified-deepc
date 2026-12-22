@@ -46,6 +46,11 @@ def cheb_solid(F, b):
     return x, r, b
 
 
+def wider(F, b):
+    """Right-hand sides of slightly larger cells that contain {F z <= b}, used if the SDP fails and the cell is thin (inradius below 1e-5), where its scaling is poor; none otherwise."""
+    return [b + q for q in (1e-7, 1e-6, 1e-5)] if cheb(F, b)[1] < 1e-5 else []
+
+
 def thin(rs):
     """Pieces and cells left out: (sum, largest) of their positive inradii (zero: the verified cells cover the certified set)."""
     p = [r for r in rs if r > 0]

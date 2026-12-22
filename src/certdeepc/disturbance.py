@@ -16,7 +16,7 @@ from .data import noise
 from .deepc import U_fun, samples
 from .laws import law_of
 from .online_noise import t_last
-from .optim import cell_scale, cheb_solid, join_thin, lp_max, row_norm, sdp, thin
+from .optim import cell_scale, cheb_solid, join_thin, lp_max, row_norm, sdp, thin, wider
 from .plant import simulate_open_loop
 from .verification import bound_QP, bound_sdp, form, light
 from .vertices import _L, _margin, _piece
@@ -139,14 +139,18 @@ def t_gamma(a):
         _, r, b = cheb_solid(F, b)
         if r <= 0:
             continue
-        Tm = cell_scale(F, b)
-        if Tm is None:
-            return np.inf
-        nf, Mt = len(F), Tm.T @ _shift(M0, alpha, 0.0, D) @ Tm
-        s0 = max(np.abs(Mt).max(), 1e-300)
-        Ms = [Tm.T @ x @ Tm for x in dm.mults(F, b, True) + [level]]
-        es = np.array([max(np.abs(x).max(), 1e-300) for x in Ms])
-        r = sdp(0.5 * (Mt + Mt.T) / s0, [x / e for x, e in zip(Ms, es)], E, 0.0)
+        r = None
+        for b2 in [b] + wider(F, b):
+            Tm = cell_scale(F, b2)
+            if Tm is None:
+                continue
+            nf, Mt = len(F), Tm.T @ _shift(M0, alpha, 0.0, D) @ Tm
+            s0 = max(np.abs(Mt).max(), 1e-300)
+            Ms = [Tm.T @ x @ Tm for x in dm.mults(F, b2, True) + [level]]
+            es = np.array([max(np.abs(x).max(), 1e-300) for x in Ms])
+            r = sdp(0.5 * (Mt + Mt.T) / s0, [x / e for x, e in zip(Ms, es)], E, 0.0)
+            if r is not None:
+                break
         if r is None:
             return np.inf
         g = -r[0] * s0

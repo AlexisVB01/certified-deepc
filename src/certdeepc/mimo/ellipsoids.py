@@ -14,7 +14,7 @@ import certdeepc.verification as _verify
 from certdeepc.config import MARGIN_MIN
 from certdeepc.deepc import U_fun, V_law, samples, weight
 from certdeepc.memory_design import origin_region
-from certdeepc.optim import LPO, max_eigval, cell_scale, cheb_solid, join_thin, lin, no_net, row_norm, normalize, prod, sdp, thin
+from certdeepc.optim import LPO, max_eigval, cell_scale, cheb_solid, join_thin, lin, no_net, row_norm, normalize, prod, sdp, thin, wider
 from certdeepc.laws import law_of
 from certdeepc.verification import bound_U, form, light, origin_margin
 
@@ -67,7 +67,18 @@ class DomainE:
 
 
 def margin(dm, M0, F, b, level=None):
-    """(normalized a posteriori margin, whether face products were needed)."""
+    """(normalized a posteriori margin, whether face products were needed). A thin cell that fails is retried on larger cells that contain it."""
+    best = _margin(dm, M0, F, b, level)
+    if best[0] <= MARGIN_MIN:
+        for b2 in wider(F, b):
+            best = max(best, _margin(dm, M0, F, b2, level), key=lambda x: x[0])
+            if best[0] > MARGIN_MIN:
+                break
+    return best
+
+
+def _margin(dm, M0, F, b, level):
+    """Margin of one cell; tries linear multipliers first, then products."""
     Tm = cell_scale(F, b)
     if Tm is None:
         return -np.inf, True
