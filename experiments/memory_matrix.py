@@ -154,16 +154,16 @@ def plant():
 
 
 def online():
-    """Online noise v_on = 0.004 with full W designed for the ellipsoid, data at 0.1 %: saturated linear laws and 2x2, 4x4, 8x8 networks (3 seeds, 5 realizations)."""
+    """Online noise v_on = 0.004 with full W designed for the ellipsoid, data at 0.1 %: DeePC, saturated linear laws and 2x2, 4x4, 8x8 networks (3 seeds, 5 realizations)."""
     cfg, result = ORDER2(), {}
     prepare_all([(cfg, 0.004, s) for s in C.REALIZATIONS], [(cfg, 0.004, s, q, r) for s in C.REALIZATIONS for q in ARCH.values() for r in C.NET_SEEDS])
     with pool() as p:
         for s in C.REALIZATIONS:
             cs, law = case(cfg, 0.004, s)
             tb = predictor_set_of(cfg, 0.004, s)
-            for nb in ARCH:
-                for r in C.NET_SEEDS:
-                    R = net2(cfg, s, nb, r)
+            for nb in ("DeePC", *ARCH):
+                for r in ((0,) if nb == "DeePC" else C.NET_SEEDS):
+                    R = None if nb == "DeePC" else net2(cfg, s, nb, r)
                     w, t, _ = design_W(law, tb["f"], R, P=tb["P"], full=True, n=40000)
                     e = online_noise.certify(p, cs, law, R, tb, 0.004, w=w)
                     e.update({"W": w, "t": t, **kappa_prime(law, w)})
