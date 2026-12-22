@@ -24,7 +24,7 @@ def merged(law):
     def leaf(i, F, b):
         if i < 0:
             F, b = np.array(F).reshape(-1, cfg.D), np.array(b)
-            if cheb(np.vstack([F, cfg.F_box, law["hk"]]), np.r_[b, cfg.b_box, law["dk"]])[1] > 1e-9:
+            if cheb(np.vstack([F, cfg.F_box, law["hk"]]), np.r_[b, cfg.b_box, law["dk"]])[1] > 0:
                 out.append({"F": F, "b": b, "k": T["K"][-1 - i][0], "c": float(T["k"][-1 - i][0])})
             return
         h, d = T["h"][i], T["d"][i]
@@ -92,7 +92,7 @@ if __name__ == "__main__":
         tasks += [(2, pct / 100 * 4, s, nb, m) for pct in (0.1, 1.0, 2.0, 3.0, 3.52) for s in C.REALIZATIONS for nb in ("sat", "DeePC") for m in ("common", "law", "refined")]
         tasks += [(2, 0.004, s, nb, m) for s in C.REALIZATIONS for nb in ("4x4", "8x8") for m in ("common", "law")]
     elif mode == "ceiling3":                                        # noise above the ceiling of U in order 3
-        tasks = [(3, v, s, nb, "law") for v in (0.025, 0.05, 0.075, 0.1) for s in (401, 402, 403) for nb in ("sat", "DeePC")]
+        tasks = [(3, v, s, nb, "law") for v in (0.025, 0.05) for s in (401, 402, 403) for nb in ("sat", "DeePC")]
     else:
         tasks = [(3, v, s, nb, m) for v in (0.005, 0.01, 0.015, 0.0175) for s in (401, 402, 403) for nb in ("sat", "DeePC") for m in ("common", "law")]
         tasks += [(3, 0.005, 401, "4x4", m) for m in ("common", "law")]
