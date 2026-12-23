@@ -129,7 +129,7 @@ def one_pwq(a):
 def synthesized(point, pct, limit, seeds):
     """Piecewise-quadratic function synthesized over the parts of each law, with a time limit (CPU s) per case."""
     out = {}
-    with mp.Pool(2 * len(seeds)) as p:
+    with mp.Pool(3) as p:                                           # memory of the SDPs
         for a, e in p.imap_unordered(one_pwq, [(point, pct, s, nb, limit) for nb in LAWS_T[::-1] for s in seeds], chunksize=1):
             out[f"{a[2]}|{a[3]}"] = e
             print(a, {k: v for k, v in e.items() if k != "P"}, flush=True)
