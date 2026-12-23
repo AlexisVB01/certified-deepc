@@ -53,6 +53,7 @@ def select(U, Y, vb, ell_bar, p, first=20):
     trace, m, q = {}, U.shape[2], Y.shape[2]
     for T in range(ell_bar, 0, -1):
         X, y = core.windows(U, Y, T)
+        assert np.linalg.matrix_rank(X[:m * T]) == m * T             # exact inputs of full rank: an unbounded direction of S has f_y != 0, so an LP detects it
         orth, om = list(itertools.product((1, -1), repeat=q * T)), np.tile(vb, T)
         states, L = [[] for _ in range(q)], [None] * q
         for i in range(q):
