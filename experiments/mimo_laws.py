@@ -14,6 +14,7 @@ from certdeepc.mimo.core import RES, ConfigM, np, rank_test, experiments, noise
 from certdeepc.deepc import U_fun, samples, weight
 from certdeepc.laws import from_json, origin_gain, train, law_of, regions_of, t_error
 from certdeepc.mimo.ellipsoids import DomainE, design_W, evaluate, fraction, task
+from certdeepc.storage import save_matrices
 from certdeepc.verification import light
 
 REAL = (401, 402, 403)
@@ -35,6 +36,7 @@ def save(name, d):
         file_path = os.path.join(RES, f"{name}_{k}.json")
     with open(file_path, "x", encoding="utf-8") as f:
         json.dump(d, f, indent=1, default=j)
+    save_matrices(file_path, d)
     print("saved", os.path.basename(file_path), flush=True)
 
 

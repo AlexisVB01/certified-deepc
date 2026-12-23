@@ -69,3 +69,27 @@ def load_case(path, cfg, build):
             g["active"] = tuple(int(a) for a in g["active"])
     law["regions"] = regs
     return cs, law, (sets or None)
+
+
+def matrices(d, key=""):
+    """Memory matrices W and Lyapunov matrices P of a nested result, {path of keys: array}. The levels of the path are joined by '/'."""
+    out = {}
+    for k, x in (d.items() if isinstance(d, dict) else enumerate(d) if isinstance(d, (list, tuple)) else ()):
+        q = f"{key}/{k}" if key else str(k)
+        if k == "W" and x is not None and not isinstance(x, dict):
+            out[q] = np.array(x, dtype=float)
+        elif k == "P" and isinstance(x, (list, tuple)) and len(x) and np.ndim(x[0]) == 2:
+            out.update({f"{q}/{i}": np.array(y, dtype=float) for i, y in enumerate(x)})
+        elif isinstance(x, (dict, list, tuple)):
+            out.update(matrices(x, q))
+    return out
+
+
+def save_matrices(json_path, d):
+    """W (or P) of every certificate of results/.../<name>.json in results/.../matrices/<name>.npz, so that each printed number can be verified without repeating the design."""
+    m = matrices(d)
+    if m:
+        folder = os.path.join(os.path.dirname(json_path), "matrices")
+        os.makedirs(folder, exist_ok=True)
+        np.savez_compressed(os.path.join(folder, os.path.basename(json_path)[:-5] + ".npz"), **m)
+    return len(m)

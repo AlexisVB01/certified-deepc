@@ -236,7 +236,7 @@ def ceiling2(kind, set_kind, seeds=C.REALIZATIONS):
     with pool() as p:
         for s in seeds:
             for nb in ("DeePC", "sat"):
-                R, hist = net2(cfg, s, nb), []
+                R, hist, found = net2(cfg, s, nb), [], {}
 
                 def ok(v):
                     try:
@@ -247,7 +247,9 @@ def ceiling2(kind, set_kind, seeds=C.REALIZATIONS):
                         ev = {"area": 0.0, "limited_by": f"failure {type(e).__name__}: {str(e)[:80]}", "c": 0.0}
                     hist.append([v, ev.get("area", 0.0), ev["limited_by"], ev["c"], ev.get("eigval_min_W"), ev.get("kappa_prime")])
                     print(s, nb, kind, set_kind, hist[-1], round(time.time() - t0), flush=True)
-                    return ev.get("area", 0.0) >= 0.30
+                    if ev.get("area", 0.0) >= 0.30:
+                        found[v] = {"W": ev.get("W"), "c": ev["c"], "c_cert": ev["c_cert"], "area": ev["area"]}
+                    return v in found
                 lo, hi, v = 0.0, None, 0.016 if kind == "kappa" else 0.02
                 while hi is None and v < 0.4:
                     if ok(v):
@@ -263,7 +265,7 @@ def ceiling2(kind, set_kind, seeds=C.REALIZATIONS):
                 while lo > 0 and hi is not None and hi / lo > 1.03:
                     md = float(np.sqrt(lo * hi))
                     lo, hi = (md, hi) if ok(md) else (lo, md)
-                result[f"{s}|{nb}"] = {"v_max": lo, "v_max_pct": 100 * lo / cfg.y_max, "history": hist}
+                result[f"{s}|{nb}"] = {"v_max": lo, "v_max_pct": 100 * lo / cfg.y_max, "certificate": found.get(lo), "history": hist}
     print(kind, set_kind, "worst", min(x["v_max_pct"] for x in result.values()), "median", float(np.median([x["v_max_pct"] for x in result.values()])))
     save(f"w1_ceiling2_{kind}_{set_kind}" + ("" if len(seeds) == 5 else "_s" + "_".join(map(str, seeds))), result)
 

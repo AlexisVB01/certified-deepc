@@ -12,7 +12,7 @@ from certdeepc.data import experiments, noise
 from certdeepc.deepc import Case, explicit_law, prepare
 from certdeepc.laws import from_json, train
 from certdeepc.predictor_set import predictor_set
-from certdeepc.storage import load_case, save_case
+from certdeepc.storage import load_case, save_case, save_matrices
 
 CACHE = os.path.join(C.CACHE, "single_output")
 LAWS = os.path.join(C.ROOT, "results", "laws", "single_output")
@@ -32,6 +32,7 @@ def save(name, d):
         file_path = os.path.join(C.RESULTS, f"{name}_{k}.json")
     with open(file_path, "x", encoding="utf-8") as f:
         json.dump(d, f, indent=1, default=_j)
+    save_matrices(file_path, d)
     print("saved", os.path.basename(file_path), flush=True)
     return file_path
 

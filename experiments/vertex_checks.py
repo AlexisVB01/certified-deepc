@@ -97,6 +97,7 @@ def ceiling2(seed, laws, full=False):
     with pool() as p:
         for nb in laws:
             R, hist = None if nb == "DeePC" else net(cfg, cfg.v, seed, arch[nb], 1), []
+            found = {}
 
             def ok(v):
                 try:
@@ -113,7 +114,9 @@ def ceiling2(seed, laws, full=False):
                     ev = {"area": 0.0, "limited_by": f"failure {type(e).__name__}: {str(e)[:80]}", "c": 0.0}
                 hist.append([v, ev.get("area", 0.0), ev["limited_by"], ev["c"], ev.get("over_X0")])
                 print(seed, nb, hist[-1], round(time.time() - t0), flush=True)
-                return ev.get("area", 0.0) >= 0.30
+                if ev.get("area", 0.0) >= 0.30:
+                    found[v] = {"W": w, "c": ev["c"], "c_cert": ev["c_cert"], "area": ev["area"]}
+                return v in found
             lo, hi, v = 0.0, None, 0.025 if full else 0.016
             while hi is None and v < 0.4:
                 if ok(v):
@@ -123,7 +126,7 @@ def ceiling2(seed, laws, full=False):
             while lo > 0 and hi is not None and hi / lo > 1.03:
                 md = float(np.sqrt(lo * hi))
                 lo, hi = (md, hi) if ok(md) else (lo, md)
-            result[nb] = {"v_max": lo, "v_max_pct": 100 * lo / cfg.y_max, "history": hist}
+            result[nb] = {"v_max": lo, "v_max_pct": 100 * lo / cfg.y_max, "certificate": found.get(lo), "history": hist}
     save("vertices_ceiling2" + ("_full" if full else "") + f"_s{seed}", result)
 
 
