@@ -1,0 +1,850 @@
+{
+ "description": "Quadruple-tank process (Johansson 2000), Johansson's linearization around P- and P+, ZOH-discretized. x = deviations of the four levels from h^0 (cm), u = deviations of the two pump voltages from v^0 (V), y = kc * (dh1, dh2) (V), D = 0. Flows: q_i = k_i v_i (cm^3/s).",
+ "sources": {
+  "johansson2000": "K. H. Johansson, 'The quadruple-tank process: a multivariable laboratory process with an adjustable zero', IEEE Trans. Control Syst. Technol., 8(3):456-465, 2000, doi:10.1109/87.845876. Original tables not read here (paywalled); values taken from the reproductions below.",
+  "wafi2023": "Wafi and Widjiantoro, 'Distributed estimation with decentralized control for quadruple-tank process', arXiv:2304.04763v2, Tables 1-3 (parameters, operating points P-/P+, time constants), citing Johansson (2000).",
+  "roinila2008": "T. Roinila, M. Vilkko, A. Jaatinen, 'Corrected mathematical model of quadruple tank process', 17th IFAC World Congress, Seoul, 2008, p. 11678 ff., doi:10.3182/20080706-5-KR-1001.01979. Eqs. (1)-(6): nonlinear and linearized model. The error it corrects is in Johansson's transfer matrix (k1, k2 swapped off the diagonal), not in the state-space model used here.",
+  "johansson2000_text": "Johansson (2000), process description: 'The height of each tank is 20 cm and the diameter is about 6 cm' (quoted from a search-engine excerpt of the paper, not read in the original).",
+  "berberich2021": "J. Berberich, J. Koehler, M. A. Mueller, F. Allgoewer, 'Data-driven model predictive control with stability and robustness guarantees', IEEE Trans. Autom. Control, 66(4):1702-1717, 2021, Sec. V (arXiv:1906.04679v3). Model: 'a linearized version of the system from' T. Raff, S. Huber, Z. K. Nagy, F. Allgoewer, 'Nonlinear model predictive control of a four tank system: an experimental stability study', IEEE CCA 2006, pp. 237-242. Sampling time not stated.",
+  "this_script": "Computed by quadruple_tank.py from the values above."
+ },
+ "parameters": {
+  "A1": {
+   "value": 28.0,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "A2": {
+   "value": 32.0,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "A3": {
+   "value": 28.0,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "A4": {
+   "value": 32.0,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "a1": {
+   "value": 0.071,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "a2": {
+   "value": 0.057,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "a3": {
+   "value": 0.071,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "a4": {
+   "value": 0.057,
+   "unit": "cm^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "kc": {
+   "value": 0.5,
+   "unit": "V/cm",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  },
+  "g": {
+   "value": 981.0,
+   "unit": "cm/s^2",
+   "source": "wafi2023 Table 1 (Johansson 2000 Table I)"
+  }
+ },
+ "tank_height": {
+  "value": 20.0,
+  "unit": "cm",
+  "source": "johansson2000_text"
+ },
+ "operating_points": {
+  "P-": {
+   "phase": "minimum phase (gamma1 + gamma2 = 1.30 > 1)",
+   "h0": {
+    "value": [
+     12.4,
+     12.7,
+     1.8,
+     1.4
+    ],
+    "unit": "cm",
+    "source": "wafi2023 Table 2"
+   },
+   "v0": {
+    "value": [
+     3.0,
+     3.0
+    ],
+    "unit": "V",
+    "source": "wafi2023 Table 2"
+   },
+   "k": {
+    "value": [
+     3.33,
+     3.35
+    ],
+    "unit": "cm^3/(V s)",
+    "source": "wafi2023 Table 2"
+   },
+   "gamma": {
+    "value": [
+     0.7,
+     0.6
+    ],
+    "unit": "-",
+    "source": "wafi2023 Table 2"
+   },
+   "q0": {
+    "value": [
+     9.99,
+     10.05
+    ],
+    "unit": "cm^3/s",
+    "source": "this_script (k_i v_i^0)"
+   },
+   "T_published": {
+    "value": [
+     62,
+     90,
+     23,
+     30
+    ],
+    "unit": "s",
+    "source": "wafi2023 Table 3"
+   }
+  },
+  "P+": {
+   "phase": "non-minimum phase (gamma1 + gamma2 = 0.77 < 1)",
+   "h0": {
+    "value": [
+     12.6,
+     13.0,
+     4.8,
+     4.9
+    ],
+    "unit": "cm",
+    "source": "wafi2023 Table 2"
+   },
+   "v0": {
+    "value": [
+     3.15,
+     3.15
+    ],
+    "unit": "V",
+    "source": "wafi2023 Table 2"
+   },
+   "k": {
+    "value": [
+     3.14,
+     3.29
+    ],
+    "unit": "cm^3/(V s)",
+    "source": "wafi2023 Table 2"
+   },
+   "gamma": {
+    "value": [
+     0.43,
+     0.34
+    ],
+    "unit": "-",
+    "source": "wafi2023 Table 2"
+   },
+   "q0": {
+    "value": [
+     9.891,
+     10.3635
+    ],
+    "unit": "cm^3/s",
+    "source": "this_script (k_i v_i^0)"
+   },
+   "T_published": {
+    "value": [
+     63,
+     91,
+     39,
+     56
+    ],
+    "unit": "s",
+    "source": "wafi2023 Table 3"
+   }
+  }
+ },
+ "continuous": {
+  "P-": {
+   "A": [
+    [
+     -0.015948101119319734,
+     0.0,
+     0.04185849126302005,
+     0.0
+    ],
+    [
+     0.0,
+     -0.011069870050970518,
+     0.0,
+     0.03334113387614947
+    ],
+    [
+     0.0,
+     0.0,
+     -0.04185849126302005,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     -0.03334113387614947
+    ]
+   ],
+   "B": [
+    [
+     0.08325,
+     0.0
+    ],
+    [
+     0.0,
+     0.0628125
+    ],
+    [
+     0.0,
+     0.04785714285714286
+    ],
+    [
+     0.031218750000000007,
+     0.0
+    ]
+   ],
+   "C": [
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ]
+   ],
+   "D": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "T_computed": [
+    62.703,
+    90.335,
+    23.89,
+    29.993
+   ],
+   "source": "roinila2008 Eqs. (5)-(6), T_i = (A_i/a_i) sqrt(2 h_i^0/g)"
+  },
+  "P+": {
+   "A": [
+    [
+     -0.015821022591188717,
+     0.0,
+     0.02563298624928673,
+     0.0
+    ],
+    [
+     0.0,
+     -0.01094139525417911,
+     0.0,
+     0.01782158569301622
+    ],
+    [
+     0.0,
+     0.0,
+     -0.025632986249286727,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     -0.01782158569301622
+    ]
+   ],
+   "B": [
+    [
+     0.048221428571428575,
+     0.0
+    ],
+    [
+     0.0,
+     0.03495625
+    ],
+    [
+     0.0,
+     0.07755
+    ],
+    [
+     0.05593125000000001,
+     0.0
+    ]
+   ],
+   "C": [
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ]
+   ],
+   "D": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "T_computed": [
+    63.207,
+    91.396,
+    39.012,
+    56.112
+   ],
+   "source": "roinila2008 Eqs. (5)-(6), T_i = (A_i/a_i) sqrt(2 h_i^0/g)"
+  }
+ },
+ "discrete": {
+  "Ts": 5.0,
+  "unit": "s",
+  "method": "zero-order hold, exact (matrix exponential)",
+  "P-": {
+   "A": [
+    [
+     0.9233559209950021,
+     0.0,
+     0.18125689398232592,
+     0.0
+    ],
+    [
+     0.0,
+     0.9461545508762811,
+     0.0,
+     0.14926435248530917
+    ],
+    [
+     0.0,
+     0.0,
+     0.8111579726789225,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.8464487104497542
+    ]
+   ],
+   "B": [
+    [
+     0.4000864760906559,
+     0.022761506656323063
+    ],
+    [
+     0.012089827240949013,
+     0.30552908548254143
+    ],
+    [
+     0.0,
+     0.21590457769129923
+    ],
+    [
+     0.14377673352242792,
+     0.0
+    ]
+   ],
+   "C": [
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ]
+   ],
+   "D": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "eig_A": [
+    0.811158,
+    0.846449,
+    0.923356,
+    0.946155
+   ]
+  },
+  "P+": {
+   "A": [
+    [
+     0.9239428009817751,
+     0.0,
+     0.11555923109048995,
+     0.0
+    ],
+    [
+     0.0,
+     0.946762531199031,
+     0.0,
+     0.08292944374825159
+    ],
+    [
+     0.0,
+     0.0,
+     0.8797082757965096,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.914746841024032
+    ]
+   ],
+   "B": [
+    [
+     0.23181730312697157,
+     0.023197289479731962
+    ],
+    [
+     0.011878585345920165,
+     0.17008637614686892
+    ],
+    [
+     0.0,
+     0.36393041065358744
+    ],
+    [
+     0.2675584445801127,
+     0.0
+    ]
+   ],
+   "C": [
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ]
+   ],
+   "D": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "eig_A": [
+    0.879708,
+    0.914747,
+    0.923943,
+    0.946763
+   ]
+  }
+ },
+ "observability": {
+  "P-": {
+   "indices_discrete": [
+    2,
+    2
+   ],
+   "rank_[C;CA]_discrete": 4,
+   "singular_values_[C;CA]_discrete": [
+    0.6902531634820034,
+    0.6833467253023839,
+    0.06631219821172002,
+    0.05406145179123139
+   ],
+   "cond_[C;CA]_discrete": 12.767936128455219,
+   "indices_continuous": [
+    2,
+    2
+   ],
+   "rank_[C;CA]_continuous": 4,
+   "n_equals_pT": true,
+   "T_window": 2
+  },
+  "P+": {
+   "indices_discrete": [
+    2,
+    2
+   ],
+   "rank_[C;CA]_discrete": 4,
+   "singular_values_[C;CA]_discrete": [
+    0.6891328290233361,
+    0.6818805060502083,
+    0.04236784526949839,
+    0.030084709454990775
+   ],
+   "cond_[C;CA]_discrete": 22.906414637453487,
+   "indices_continuous": [
+    2,
+    2
+   ],
+   "rank_[C;CA]_continuous": 4,
+   "n_equals_pT": true,
+   "T_window": 2
+  }
+ },
+ "bounds": {
+  "P-": {
+   "u_V": [
+    0.5,
+    0.5
+   ],
+   "q_cm3_per_s": [
+    1.665,
+    1.675
+   ],
+   "y_V": [
+    2.5,
+    2.5
+   ],
+   "h_lower_tanks_cm": [
+    5.0,
+    5.0
+   ],
+   "form": "symmetric boxes on deviations, |u_i| <= u_V[i], |y_i| <= y_V[i] (as ub, yb in certdeepc.mimo.core.ConfigM)",
+   "physical_limits": {
+    "pump_voltage_nonnegative_V": [
+     3.0,
+     3.0
+    ],
+    "level_room_below_cm": [
+     12.4,
+     12.7
+    ],
+    "level_room_above_cm": [
+     7.6,
+     7.300000000000001
+    ],
+    "upper_tanks_min_level_cm": [
+     1.228,
+     0.932
+    ]
+   },
+   "max_reachable_|y|_V_from_rest": [
+    2.0552,
+    2.1236
+   ],
+   "max_reachable_|dh|_cm_from_rest": [
+    4.1104,
+    4.2472
+   ],
+   "nonlinear_vs_linear_max_error_cm": 0.3631,
+   "nonlinear_max_|dh|_cm": 4.599,
+   "nonlinear_equilibrium_h_cm": [
+    12.263,
+    12.783,
+    1.634,
+    1.409
+   ],
+   "rationale": "u: +-0.5 V around v^0 is the input step used in roinila2008 Sec. 3; it keeps v > 0 and the upper tanks above 0. y: Ad and Bd are nonnegative, so the impulse response is nonnegative and the largest |y| reachable from rest equals ubar times the row sums of the DC gain; ybar is that value plus about 20 %, and stays below the room left to the tank top (20 cm)."
+  },
+  "P+": {
+   "u_V": [
+    0.5,
+    0.5
+   ],
+   "q_cm3_per_s": [
+    1.57,
+    1.645
+   ],
+   "y_V": [
+    2.5,
+    2.5
+   ],
+   "h_lower_tanks_cm": [
+    5.0,
+    5.0
+   ],
+   "form": "symmetric boxes on deviations, |u_i| <= u_V[i], |y_i| <= y_V[i] (as ub, yb in certdeepc.mimo.core.ConfigM)",
+   "physical_limits": {
+    "pump_voltage_nonnegative_V": [
+     3.15,
+     3.15
+    ],
+    "level_room_below_cm": [
+     12.6,
+     13.0
+    ],
+    "level_room_above_cm": [
+     7.4,
+     7.0
+    ],
+    "upper_tanks_min_level_cm": [
+     3.287,
+     3.331
+    ]
+   },
+   "max_reachable_|y|_V_from_rest": [
+    1.9874,
+    2.0767
+   ],
+   "max_reachable_|dh|_cm_from_rest": [
+    3.9748,
+    4.1534
+   ],
+   "nonlinear_vs_linear_max_error_cm": 0.3405,
+   "nonlinear_max_|dh|_cm": 4.4824,
+   "nonlinear_equilibrium_h_cm": [
+    12.442,
+    13.167,
+    4.73,
+    4.986
+   ],
+   "rationale": "u: +-0.5 V around v^0 is the input step used in roinila2008 Sec. 3; it keeps v > 0 and the upper tanks above 0. y: Ad and Bd are nonnegative, so the impulse response is nonnegative and the largest |y| reachable from rest equals ubar times the row sums of the DC gain; ybar is that value plus about 20 %, and stays below the room left to the tank top (20 cm)."
+  }
+ },
+ "checks": {
+  "P-": {
+   "T_computed_minus_published_s": [
+    0.703,
+    0.335,
+    0.89,
+    -0.007
+   ],
+   "Ad_nonnegative": true,
+   "Bd_nonnegative": true,
+   "published_h0_minus_nonlinear_equilibrium_cm": [
+    0.137,
+    -0.083,
+    0.166,
+    -0.009
+   ]
+  },
+  "P+": {
+   "T_computed_minus_published_s": [
+    0.207,
+    0.396,
+    0.012,
+    0.112
+   ],
+   "Ad_nonnegative": true,
+   "Bd_nonnegative": true,
+   "published_h0_minus_nonlinear_equilibrium_cm": [
+    0.158,
+    -0.167,
+    0.07,
+    -0.086
+   ]
+  }
+ },
+ "sampling_period_scan": {
+  "P-": [
+   {
+    "Ts": 1,
+    "sigma_min_[C;CA]": 0.011591332899764765,
+    "cond_[C;CA]": 60.676268570443206
+   },
+   {
+    "Ts": 2,
+    "sigma_min_[C;CA]": 0.02279015409034832,
+    "cond_[C;CA]": 30.704660118254907
+   },
+   {
+    "Ts": 3,
+    "sigma_min_[C;CA]": 0.03359868349960492,
+    "cond_[C;CA]": 20.72748949327874
+   },
+   {
+    "Ts": 5,
+    "sigma_min_[C;CA]": 0.05406145179123139,
+    "cond_[C;CA]": 12.767936128455219
+   },
+   {
+    "Ts": 10,
+    "sigma_min_[C;CA]": 0.09879069092232531,
+    "cond_[C;CA]": 6.854065439699678
+   },
+   {
+    "Ts": 15,
+    "sigma_min_[C;CA]": 0.13518450147645092,
+    "cond_[C;CA]": 4.926285219848504
+   },
+   {
+    "Ts": 20,
+    "sigma_min_[C;CA]": 0.1644047184760551,
+    "cond_[C;CA]": 3.9887020062593517
+   }
+  ],
+  "P+": [
+   {
+    "Ts": 1,
+    "sigma_min_[C;CA]": 0.006244570150265289,
+    "cond_[C;CA]": 112.62539029608736
+   },
+   {
+    "Ts": 2,
+    "sigma_min_[C;CA]": 0.012375930889203043,
+    "cond_[C;CA]": 56.5291452879483
+   },
+   {
+    "Ts": 3,
+    "sigma_min_[C;CA]": 0.018393372929285154,
+    "cond_[C;CA]": 37.84035110081045
+   },
+   {
+    "Ts": 5,
+    "sigma_min_[C;CA]": 0.030084709454990775,
+    "cond_[C;CA]": 22.906414637453487
+   },
+   {
+    "Ts": 10,
+    "sigma_min_[C;CA]": 0.057306883607213914,
+    "cond_[C;CA]": 11.751692107513804
+   },
+   {
+    "Ts": 15,
+    "sigma_min_[C;CA]": 0.08170436512973564,
+    "cond_[C;CA]": 8.072216070754273
+   },
+   {
+    "Ts": 20,
+    "sigma_min_[C;CA]": 0.10338226517358205,
+    "cond_[C;CA]": 6.25821967988554
+   }
+  ]
+ },
+ "berberich2021": {
+  "A": [
+   [
+    0.921,
+    0,
+    0.041,
+    0
+   ],
+   [
+    0,
+    0.918,
+    0,
+    0.033
+   ],
+   [
+    0,
+    0,
+    0.924,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0.937
+   ]
+  ],
+  "B": [
+   [
+    0.017,
+    0.001
+   ],
+   [
+    0.001,
+    0.023
+   ],
+   [
+    0,
+    0.061
+   ],
+   [
+    0.072,
+    0
+   ]
+  ],
+  "C": [
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ]
+  ],
+  "D": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "Ts": null,
+  "source": "berberich2021 Sec. V (as printed; D not printed, y = C x)",
+  "note": "Not Johansson's rig: a linearized four-tank model of Raff et al. (2006). Their example: no input/output constraints, data u in [-1, 1]^2, N = 400, uniform output noise of bound 0.002, L = 30, setpoint u = (1, 1), y = (0.65, 0.77).",
+  "observability": {
+   "indices": [
+    2,
+    2
+   ],
+   "rank_[C;CA]": 4,
+   "singular_values_[C;CA]": [
+    1.3597841248707396,
+    1.3576531909140799,
+    0.030151844877507626,
+    0.024306649312835032
+   ]
+  }
+ },
+ "generated": {
+  "script": "quadruple_tank.py",
+  "date": "2026-12-23",
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1"
+ }
+}

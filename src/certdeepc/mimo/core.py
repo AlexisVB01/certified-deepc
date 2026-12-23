@@ -9,9 +9,10 @@ from functools import cached_property
 import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import linprog
-from scipy.spatial import HalfspaceIntersection
+from scipy.spatial import HalfspaceIntersection, QhullError
 
 from certdeepc import config as _C
+from certdeepc.closure import scaled_vertices
 from certdeepc.config import Config
 from certdeepc.deepc import Case
 from certdeepc.optim import LPO
@@ -235,8 +236,11 @@ def predictor_set(cfg, U, Yn, pool, T=None, only_lp=False):
         wb = (cfg.vb[i] + d["L"]) * (1 + 1e-9) + 1e-9
         s = np.linalg.norm(X, axis=1)
         A, b = np.vstack([X.T, -X.T]) / s, np.r_[y[i] - f @ X + wb, f @ X - y[i] + wb]
-        hs = HalfspaceIntersection(np.hstack([A, -b[:, None]]), np.zeros(len(X)))
-        V = np.unique(np.round(hs.intersections[np.all(np.isfinite(hs.intersections), axis=1)] / s, 12), axis=0)
+        try:
+            hs = HalfspaceIntersection(np.hstack([A, -b[:, None]]), np.zeros(len(X))).intersections
+        except QhullError:                                          # badly scaled polytope: vertices in the coordinates of its analytic ellipsoid
+            hs = scaled_vertices(A, b, np.zeros(len(X)))[0]
+        V = np.unique(np.round(hs[np.all(np.isfinite(hs), axis=1)] / s, 12), axis=0)
         P = mvee_centered(V)
         d.update({"f": f, "wb": wb, "V": V, "P": P, "vertices": len(V), "norm_f": float(np.abs(f[nu:]) @ om), "halfwidth": float(np.sqrt(np.linalg.eigvalsh(P).max())), "vertices_in_E": float(np.einsum("ij,jk,ik->i", V, np.linalg.inv(P), V).max())})
         f0 = cfg.F_true[i]

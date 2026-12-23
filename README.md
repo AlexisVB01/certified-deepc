@@ -28,7 +28,7 @@ There are three levels, from seconds to days.
 python paper_numbers.py            # all the numbers; "python paper_numbers.py L-CSS" or "arXiv" for one version
 ```
 
-Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.363"); they are checked as bounds.
+Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.321"); they are checked as bounds.
 
 **Level 2: certificates re-run from the stored laws (minutes).**
 
@@ -47,6 +47,28 @@ Set `CERTDEEPC_RECOMPUTE=1` and run the scripts listed below. The laws are then 
 
 The certificates rest on LPs, SDPs and a QP solved in floating point, and the noise ceilings come from bisections whose verdict at the boundary depends on the last digits. With another CPU, BLAS or number of threads, a recomputed number may differ in its last digit, and a ceiling may move by one bisection step. The criterion for level 3 is that every number falls within the ranges given in the paper (worst case and median over realizations), not that it matches to all digits.
 
+**Comparing certificates.** The published certified sets are {U <= 0.995 c}, where c is the level found by bisection. When a certificate is repeated with the same W, the published set is reproduced if the new c is at least 0.995 times the stored one. W is proposed offline by an SDP (`design_W`), whose solution depends on the solver and on the number of threads; the certificate is the verification with W fixed. All the W used are in this repository: the W of every certificate (or the matrices P of the synthesized functions) is stored in `results/*/matrices/<result>.npz`, under the same keys as in `<result>.json`, so that a set can be verified without repeating the design. The standard diagonal W needs no file, because it is a formula (Sec. IV-B).
+
+**Solver messages.** HiGHS may print "Solve error" and CVXPY "Solution may be inaccurate"; neither decides a certificate. The LPs with the first message remove redundant rows of a cell. They are solved again with bounds of 1e3 on the variables, and a row stays if its LP is still not solved, so the cell is unchanged. In the tests (Y) and (I), an LP without solution counts as a failed test. The second message comes from the design of W, which is only a proposal (with the stored W it is not solved). The SDP of a cell is accepted only if its normalized margin exceeds 1e-7.
+
+**Which W is used.** W is proposed offline by an SDP; the certificate is the verification with W fixed; all the W used are in the repository. `design_W` solves the SDP with the windows of the whole domain and, if it is infeasible, with those with V <= c_v for c_v = 60, 40, 25, 15, 10, 6, 3; the first W found is kept, without looking at the set that it certifies. One rule holds for every certificate (`certdeepc.storage.proposals`): a certificate published in the first version of the results (commit aa418ff) with its W, now in `results/W_published.json`, keeps this W while it is still valid with the complete explicit laws; W is designed again only if none was stored or if the stored one gives no certificate. With `CERTDEEPC_DESIGN=1` every W is designed again.
+
+New designs under this rule: the ceilings of order 2 with an optimized diagonal W (same figures) and with the full W and the ellipsoid (2.90 %; 3.15 % in the first version, whose W had not been stored), DeePC with online noise in order 2 (now with the full W, as the other laws: 5 of 5 realizations; with the standard diagonal W, 3 of 5, `online_noise.json`), and the experiments that were not in the first version.
+
+**How many W were tried.** No W was chosen by the size of the set that it certifies, but the rule was fixed after every W had been designed again with the complete laws, so it was adopted knowing both results. `results/redesign.json` has the new designs, with their W, and `sensitivity_W.py` compares them with the ones in force:
+
+| Case | Proposals | Result with each one |
+|---|---|---|
+| Networks of order 2 at 3.52 % (45) | 4 | stored W: 45 of 45 certified on at least 30 % of the domain; new design with an error in the gain at the origin, stopped after 22 networks: 17 certified; corrected design (`memory_matrix.py nets design`): 44 of 45; samples restricted to V <= 40, computed only to keep the better of the last two, discarded: 45 of 45 |
+| Ceilings with m = 2 (45) | 2 | stored W: 1.1 %; new design, stopped before the end (`mimo_two_inputs.py design 0.6:401 1.1` repeats its critical cases): one law certifies less than 30 % at 1.1 %, so the ceiling would be 1.0 % |
+| All the other certificates with a stored W | 2 | table of `sensitivity_W.py` |
+
+The first implementation of `design_W` took the linear term of a network as its gain at the origin and left out the neurons that are active there. The stored W of the networks were designed with it. This does not affect the validity of any certificate: W is only a proposal, and the verification uses the exact pieces of the network.
+
+The number of sampled windows also changes W: 4e4 in Table I, 6e4 in the amount of data and in the ceilings with vertices. At 0.1 %, order 2, vertices, they give 0.636-0.638 and 0.641-0.642 of X_0. In the amount of data, the row with 768 experiments at 0.1 % is the case of Table I and keeps its W.
+
+**Certified fractions.** The total is always the whole domain, computed with the complete laws. Areas in percent of the domain are counted on a grid of side 0.1 of the state plane with 2e5 sampled windows; `area_exact` in `w1_nets.json` is the same ratio computed by SOCPs. Areas relative to X_0 are exact (SOCPs), except in `candidate_costs.py`, where both candidates are measured on the grid.
+
 The two-output laws for noise levels other than 0.1 % (373 MB) are not in this repository. They are archived on Zenodo (DOI: to be added); unpack them into `zenodo/laws/two_outputs` to skip their recomputation.
 
 ## Environment of the paper
@@ -61,7 +83,7 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 
 | Paper | Script (in `experiments/`) | Results (in `results/`) |
 |---|---|---|
-| Rank test (Sec. II) | `audit_checks.py rank`, `mimo_audit_checks.py` | `single_output/gaps_rank.json`, `two_outputs/m8_gaps.json` |
+| Rank test (Sec. II; App. X) | `audit_checks.py rank`, `mimo_audit_checks.py` | `single_output/gaps_rank.json`, `two_outputs/m8_gaps.json` |
 | Orthants, width of the predictor set (Sec. III) | `audit_checks.py orthants`, `vertex_checks.py exact2`, `vertex_checks.py exact3` | `single_output/gaps_orthants.json`, `exact_vertices2.json`, `exact_vertices3.json` |
 | Nominal case (Sec. V) | `nominal.py`, `order3.py nominal` | `single_output/nominal.json`, `order3_nominal.json` |
 | Predictor set with noise (Sec. V) | `noise_chain.py`, `audit_checks.py volume` | `single_output/chain_noise.json`, `gaps_volume.json` |
@@ -70,17 +92,22 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | Table I, summary | `memory_matrix.py summary` | `single_output/w1_summary_3.json` |
 | kappa' and lambda_min(W) | `memory_matrix.py eigval`, `memory_matrix.py nets` | `single_output/w1_eigvals.json`, `w1_nets.json` |
 | Table II | `audit_checks.py regions`, `law_size.py nets`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
-| Two outputs, m = 1 | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |
-| Two outputs, m = 2 | `mimo_two_inputs.py base`, `mimo_two_inputs.py ceiling <pct ...>` | `two_outputs/m6_*.json` |
+| Two outputs, m = 1 (App. IX) | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |
+| Two outputs, m = 2 (App. IX) | `mimo_two_inputs.py base`, `mimo_two_inputs.py ceiling <pct ...>` | `two_outputs/m6_*.json` |
+| Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
 | ReLU networks | `memory_matrix.py nets`, `network_deviation.py` | `single_output/w1_nets.json`, `siso_deviation_Sc.json` |
-| What the law decides, cost | `law_sweep.py`, `closed_loop_cost.py`, `audit_checks.py rho` | `single_output/law_sweep.json`, `cost_loop.json`, `gaps_rho_2.json` |
-| True plant and online noise | `memory_matrix.py plant`, `memory_matrix.py online`, `online_noise_dpc.py`, `mimo_online.py <m>` | `single_output/w1_plant.json`, `w1_online.json`, `online_noise.json`, `two_outputs/m7_online_m*.json` |
-| Comparison with quadratic Lyapunov functions | `comparison_zcx_mpc.py zcx` (margin set by `CERTDEEPC_MARGIN_ZCX`, default 1e-7) | `single_output/comparison_zcx_m1e-0{6,7,8}.json` |
+| Other proposals of W (App. IV) | `memory_matrix.py nets design`, `mimo_two_inputs.py design 0.6:401 1.1`, every script with `CERTDEEPC_DESIGN=1`, `sensitivity_W.py` | `redesign.json`, `single_output/w_sensitivity.json`, `w1_nets_design.json`, `two_outputs/m6_design.json` |
+| What the law decides, nine plants, scaled gains (Sec. V; App. X), cost (App. VI) | `law_sweep.py`, `closed_loop_cost.py`, `audit_checks.py rho` | `single_output/law_sweep.json`, `cost_loop.json`, `gaps_rho_2.json` |
+| True plant and online noise (Sec. V; App. IX and X) | `memory_matrix.py plant`, `memory_matrix.py online`, `online_noise_dpc.py`, `mimo_online.py <m>` | `single_output/w1_plant.json`, `w1_online.json`, `online_noise.json`, `two_outputs/m7_online_m*.json` |
+| Comparison of formulations with exact data | `comparison_zcx_mpc.py zcx` (margin set by `CERTDEEPC_MARGIN_ZCX`, default 1e-7), `comparison_zcx_mpc.py pwq` | `single_output/comparison_zcx_m1e-0{6,7,8}.json`, `comparison_pwq.json` |
 | Least-squares MPC, timings | `comparison_zcx_mpc.py mpc`, `timing.py` | `single_output/comparison_mpc.json`, `cost.json` |
-| Complete explicit laws: closure by adjacency, facets paired and sum of volumes (Sec. IV-D) | `complete_laws.py`, `complete_laws.py fresh`, `coverage_checks.py laws`, `coverage_checks.py networks` | `single_output/laws_coverage.json`, `laws_fresh.json`, `coverage_laws.json`, `coverage_networks.json` |
-| Window shorter than the lag (Assumption 1) | `lag_too_short.py` | `single_output/lag_too_short.json` |
-| Process disturbance (Prop. 1, Sec. V; App. VI) | `process_disturbance.py` | `single_output/process_disturbance.json` |
-| Synthesized quadratic and piecewise-quadratic Lyapunov functions (Sec. V; App. VII) | `pwq_baseline.py order2`, `order3`, `ceiling3` | `single_output/pwq_order2.json`, `pwq_order3.json`, `pwq_ceiling3.json` |
+| Complete explicit laws: closure by adjacency, facets paired and sum of volumes (Sec. IV-D; App. I) | `complete_laws.py`, `complete_laws.py fresh`, `coverage_checks.py laws`, `coverage_checks.py networks` | `single_output/laws_coverage.json`, `laws_fresh.json`, `coverage_laws.json`, `coverage_networks.json` |
+| Choice of the window length T from a bound of the lag (Sec. III; App. V) | `lag_selection.py` | `single_output/lag_selection.json` |
+| Window shorter than the lag (Sec. III; App. V) | `lag_too_short.py`, `lag_too_short.py two_outputs` | `single_output/lag_too_short.json`, `lag_too_short_two_outputs.json` |
+| Certificates at the ceilings of Table I, order 2, with their W | `ceiling_matrices.py` | `single_output/ceiling_matrices.json` |
+| Process disturbance (Prop. 1, Sec. V; App. VII) | `process_disturbance.py` | `single_output/process_disturbance.json` |
+| Synthesized quadratic and piecewise-quadratic Lyapunov functions (Sec. V; App. VIII) | `pwq_baseline.py order2`, `order3`, `ceiling3`; `maximum` and `pwq_exact_maximum.py` (two outputs) check the certificates by an exact maximization over the outputs | `single_output/pwq_order2.json`, `pwq_order3.json`, `pwq_ceiling3.json`, `pwq_maximum.json`, `pwq_exact_maximum_two_outputs.json` |
+| Cost of the two Lyapunov candidates, U and synthesized (Sec. V; App. VIII) | `candidate_costs.py <order2\|order3\|two_outputs_1\|two_outputs_2> <U\|pwq> [limit in s]` (`two_outputs_2 pwq 1800` for the paper) | `single_output/candidate_costs_*.json` |
 | Evaluation of the laws, affine pieces of the DeePC law (Table II; App. II) | `evaluation_times.py` | `single_output/evaluation_times.json` |
 | Amount of data and more realizations (App. III) | `data_and_realizations.py amount`, `realizations` | `single_output/data_amount.json`, `realizations_area.json`, `vertices_ceiling2_full_s40{6..10}.json` |
 | Certified fraction against noise (App. III) | `data_and_realizations.py curve2`, `curve3`, `fig_curves.py` | `single_output/curve_order2.json`, `curve_order3.json`, `figures/curves.pdf` |

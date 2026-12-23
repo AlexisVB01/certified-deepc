@@ -1,4 +1,4 @@
-"""Level-2 reproduction: re-run the certificates from the stored laws (results/laws) and compare them with the stored results.
+"""Level-2 reproduction: re-run the certificates from the stored laws (results/laws) and the stored W (results/W_published.json) and compare them with the stored results.
 
 Usage: python reverify.py order2|order3|two_outputs
 The two-output part runs with one BLAS thread, as in the paper.
@@ -49,7 +49,7 @@ def order2(report):
             for nb in ("DeePC", "sat"):
                 for kind, set_kind in KINDS:
                     k = f"{s}|{nb}|{kind}|{set_kind}"
-                    compare("order2 " + k, measure(p, cfg, cs, law, tb, Fv, net2(cfg, s, nb), kind, set_kind, M, a0), ref[k], report)
+                    compare("order2 " + k, measure(p, cfg, cs, law, tb, Fv, net2(cfg, s, nb), kind, set_kind, M, a0, key="table2|" + k), ref[k], report)
 
 
 def order3(report, s=401, v=0.005):
@@ -63,7 +63,7 @@ def order3(report, s=401, v=0.005):
             R = None if nb == "DeePC" else net(cfg, v, s, (), 1, use_hull=False)
             for kind, set_kind in (("diag", "ellipsoid"), ("kappa", "ellipsoid"), ("kappa", "vertices"), ("full", "ellipsoid"), ("full", "vertices")):
                 k = f"{s}|{nb}|{kind}|{set_kind}"
-                compare("order3 " + k, measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, n=100000), ref[k], report)
+                compare("order3 " + k, measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, n=100000, key=f"table3|{v:g}|{k}"), ref[k], report)
 
 
 def two_outputs(report, s=401):
@@ -77,7 +77,7 @@ def two_outputs(report, s=401):
         cs, law, sets = case_m(ConfigM(), s, p)
         for nb, widths, r in (("DeePC", None, 0), ("linear", (), 1), ("4x4", (4, 4), 1)):
             R = None if widths is None else net_m((s, nb, widths, r))
-            e = certified(cs, law, sets, R, p)[1]
+            e = certified(cs, law, sets, R, p, key=f"m3|0.1|{s}|{nb}|{r}")[1]
             compare(f"two_outputs {s}|{nb}|{r}", e, ref[f"{s}|{nb}|{r}"], report)
 
 
