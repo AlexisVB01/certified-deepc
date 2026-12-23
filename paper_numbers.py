@@ -358,7 +358,7 @@ def section_window():
     """Choice of the window length T (Sec. III; App. V)."""
     d, src = load("single_output/lag_selection.json"), "single_output/lag_selection.json"
     ok = [x["T"] == x["ell"] for x in d.values()]
-    check("Sec. III, cases in which the LPs return T = lag", "67 of 67", f"{sum(ok)} of {len(ok)}", src)
+    check("Sec. III, cases in which the LPs return T = lag", "79 of 79", f"{sum(ok)} of {len(ok)}", src)
     top = lambda n: max(float(k.split("|")[1]) for k in d if k.startswith(n))
     check("Sec. III, largest noise tested, order 2 (%)", "20", f"{top('order 2'):g}", src)
     check("Sec. III, largest noise tested, order 3 and two outputs (%)", "10", ",".join(sorted({f"{top(n):g}" for n in ("order 3", "two outputs, m = 1", "two outputs, m = 2")})), src)
@@ -388,6 +388,32 @@ def section_candidates():
     check("Sec. V, PWQ function, DeePC law, m=2, syntheses that end within the limit", "0", str(sum(e["finished"] for e in d)), src.format("two_outputs_2", "pwq"))
     v = [e["ellipsoid"]["time_verification_s"] for e in get("two_outputs_2", "U", "0.10", "DeePC")]
     check("Sec. V, U, DeePC law, m=2, CPU time of the verification (s)", "366--677", rng(min(v), max(v), 0), src.format("two_outputs_2", "U"))
+    x, q = load("single_output/pwq_exact_maximum_two_outputs.json"), "single_output/pwq_exact_maximum_two_outputs.json"
+    c = [f"{e_}|{k}" for e_ in ("two_outputs_2",) for k, e in load(src.format(e_, "pwq")).items() if e["certified"]]
+    done = {f"{k.split('|')[0]}|{float(k.split('|')[1]):.2f}|{k.split('|')[2]}|{k.split('|')[3]}" for k in x}
+    bound("App. VIII, PWQ functions with two outputs, m=2, all checked by the exact maximum over y", "all", len(c), all(k in done for k in c), q, ARX)
+    check("App. VIII, PWQ functions with two outputs, increases in the exact check", "0", sum(e["increases"] for e in x.values()), q, ARX)
+    bound("App. VIII, PWQ functions with two outputs, largest (w+ - w)/|xi|^2 of the local search", "< 0", fmt(max(e["search_max_dw_over_xi2"] for e in x.values()), 6), max(e["search_max_dw_over_xi2"] for e in x.values()) < 0, q, ARX)
+
+
+def section_tanks():
+    """Quadruple tank at its minimum-phase point (Sec. V, Table II; App. IX)."""
+    k = "two_outputs/tanks_minus_Ts30_N10_0.1"
+    b, nl, w = load(k + ".json"), load(k + "_nonlinear.json"), load(k + "_pwq.json")
+    laws = [e for i, e in b.items() if not i.startswith("data")]
+    data = [e for i, e in b.items() if i.startswith("data")]
+    check("Sec. V, tank, fraction of D certified with U (%)", "40--42", rng(100 * min(e["fraction"] for e in laws), 100 * max(e["fraction"] for e in laws), 0), k + ".json")
+    p = [e for i, e in w.items() if i.endswith("|linear")]
+    check("Sec. V, tank, saturated linear law, fraction of D certified with a PWQ function (%)", "95", rng(100 * min(e["window_fraction"] for e in p), 100 * max(e["window_fraction"] for e in p), 0), k + "_pwq.json")
+    check("Sec. V, tank, nonlinear model, violations", "0", sum(e["violate"] for e in nl.values()), k + "_nonlinear.json")
+    check("Sec. V, tank, nonlinear model, largest equation error (% of y_max)", "8.5", fmt(100 * max(e["equation_error_max"] for e in nl.values()), 1), k + "_nonlinear.json")
+    bound("Sec. V, tank, nonlinear model, trajectories per law", "10^4", min(e["trajectories"] for e in nl.values()), min(e["trajectories"] for e in nl.values()) == 10000 and len(nl) == 6, k + "_nonlinear.json")
+    check("Table II, tank, regions of V", "81--93", rng(min(e["regions_V"] for e in data), max(e["regions_V"] for e in data), 0), k + ".json")
+    n = [e["outputs"][0]["vertices"] * e["outputs"][1]["vertices"] for e in data]
+    check("Table II, tank, vertices n_q (10^9)", "1.2", rng(min(n) / 1e9, max(n) / 1e9, 1), k + ".json")
+    check("Table II, tank, cells (10^3)", "0.10--0.16", rng(min(e["cells"] for e in laws) / 1e3, max(e["cells"] for e in laws) / 1e3, 2), k + ".json")
+    check("Table II, tank, time per law (s)", "29", rng(min(e["time_total_s"] for e in laws), max(e["time_total_s"] for e in laws), 0), k + ".json")
+    check("Table II, tank, affine pieces of the DeePC law", "0", rng(min(e["parts"] for i, e in w.items() if i.endswith("|DeePC")), max(e["parts"] for i, e in w.items() if i.endswith("|DeePC")), 0), k + "_pwq.json")
 
 
 def rows_of(name):
@@ -478,7 +504,7 @@ def section_tables_arxiv():
 
 
 def main():
-    for f in (section_method, section_nominal, section_table1, section_two_outputs, section_table2, section_laws, section_proposals, section_true_plant, section_comparisons, section_coverage, section_synthesized, section_window, section_candidates, section_tables_arxiv):
+    for f in (section_method, section_nominal, section_table1, section_two_outputs, section_table2, section_laws, section_proposals, section_true_plant, section_comparisons, section_coverage, section_synthesized, section_window, section_candidates, section_tanks, section_tables_arxiv):
         f()
     rows = [r for r in ROWS if len(sys.argv) < 2 or r[5] in ("both", sys.argv[1])]
     w = max(len(r[0]) for r in rows)

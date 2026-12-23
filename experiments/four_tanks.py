@@ -113,16 +113,18 @@ def base(point, pct, seeds):
     m3.save(f"tanks_{'minus' if point == 'P-' else 'plus'}_Ts{TS:g}_N{HORIZON}_{pct:g}", out)
 
 
+def problem(point, pct, s, nb):
+    """The same tuple as candidate_costs.problem."""
+    cs, law, sets = case(point, pct, s)
+    R = None if nb == "DeePC" else linear(point, s)
+    return cs.cfg, cs, law, R, t2.regs_of(R, law), sets
+
+
 def one_pwq(a):
     """Worker: synthesis for one law."""
     import candidate_costs as cc
     point, pct, s, nb, limit = a
-
-    def problem(*_):
-        cs, law, sets = case(point, pct, s)
-        R = None if nb == "DeePC" else linear(point, s)
-        return cs.cfg, cs, law, R, t2.regs_of(R, law), sets
-    cc.problem = problem
+    cc.problem = lambda *_: problem(point, pct, s, nb)
     return a, cc.cost_pwq("two_outputs_tanks", pct, s, nb, limit)
 
 

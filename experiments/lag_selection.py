@@ -1,10 +1,12 @@
 """Choice of the window length T from an upper bound of the lag (Assumption 1): the LPs of eq. (4) are solved for T = ell_bar, ell_bar - 1, ... and the first T is returned
 for which all of them are bounded and every S_i is nonempty. For T > ell the noise-free windows span a proper subspace, so S is unbounded (Lemma 2) and T is never returned;
 at T = ell the LPs are bounded if the data are informative enough for the noise level. The rank test is printed next to it as an additional check.
-Usage: python lag_selection.py            (0.1 %, the noise ceiling of each example and larger levels)
+Usage: python lag_selection.py            (0.1 %, the noise ceiling of the three examples with a ceiling, and larger levels)
+       python lag_selection.py <example>  (only that example, printed)
 """
 import itertools
 import os
+import sys
 import time
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -16,7 +18,8 @@ from certdeepc.optim import LPO, linprog
 
 # name: (upper bound of the lag, true lag, noise levels in % of each output bound (the second one is the ceiling of the certificate), realizations)
 CASES = {"order 2": (4, 2, (0.1, 3.52, 9.0, 12.0, 20.0), C.REALIZATIONS), "order 3": (5, 3, (0.1, 0.30, 2.6, 5.0, 10.0), C.REALIZATIONS[:3]),
-         "two outputs, m = 1": (4, 2, (0.1, 0.9, 2.2, 5.0, 10.0), C.REALIZATIONS[:3]), "two outputs, m = 2": (4, 2, (0.1, 1.1, 5.0, 10.0), C.REALIZATIONS[:3])}
+         "two outputs, m = 1": (4, 2, (0.1, 0.9, 2.2, 5.0, 10.0), C.REALIZATIONS[:3]), "two outputs, m = 2": (4, 2, (0.1, 1.1, 5.0, 10.0), C.REALIZATIONS[:3]),
+         "quadruple tank": (4, 2, (0.1, 1.0, 5.0, 10.0), C.REALIZATIONS[:3])}
 
 
 def orthant(a):
@@ -41,8 +44,12 @@ def data(name, pct, s):
         U, Y = siso.experiments(cfg)
         Yn = siso.noise(Y, v, s)
         return U[..., None], Yn[..., None], np.array([v]), siso.lag(U, Yn, v)
-    b = core.ConfigM() if name.endswith("1") else config2()
-    cfg = b.updated(vb=tuple(pct / 100 * y for y in b.yb))
+    if name == "quadruple tank":
+        import four_tanks
+        cfg = four_tanks.config("P-", pct)
+    else:
+        b = core.ConfigM() if name.endswith("1") else config2()
+        cfg = b.updated(vb=tuple(pct / 100 * y for y in b.yb))
     U, Y = core.experiments(cfg)
     Yn = core.noise(cfg, Y, s)
     return U, Yn, np.array(cfg.vb), core.rank_test(cfg, U, Yn)[0]
@@ -74,6 +81,8 @@ def select(U, Y, vb, ell_bar, p, first=20):
 
 if __name__ == "__main__":
     R = {}
+    if len(sys.argv) > 1:
+        CASES = {sys.argv[1]: CASES[sys.argv[1]]}
     with pool() as p:
         for name, (ell_bar, ell, levels, seeds) in CASES.items():
             for pct in levels:
@@ -87,4 +96,5 @@ if __name__ == "__main__":
         for pct in levels:
             q = [x for k, x in R.items() if k.startswith(f"{name}|{pct:g}|")]
             print(f"{name:20s} {pct:5.2f} %  correct T: {sum(x['T'] == ell for x in q)}/{len(q)}   rank test correct: {sum(x['rank_test'] == ell for x in q)}/{len(q)}")
-    save("lag_selection", R)
+    if len(sys.argv) == 1:
+        save("lag_selection", R)
