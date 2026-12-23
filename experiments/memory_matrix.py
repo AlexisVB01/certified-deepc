@@ -134,7 +134,7 @@ def plant():
                     print(s, nb, "without W", flush=True)
                     continue
                 ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, M, cs, None, w)
-                e = {"v": v, "v_pct": 100 * v / cfg.y_max, "t": t, **kappa_prime(law, w), **short(ev, ("c", "c_cert", "area", "limited_by", "margin_LMI_min"))}
+                e = {"v": v, "v_pct": 100 * v / cfg.y_max, "W": w, "t": t, **kappa_prime(law, w), **short(ev, ("c", "c_cert", "area", "limited_by", "margin_LMI_min"))}
                 if ev["c"] > 0:
                     e["true_plant"] = simulate_certified(cfg, samples_Sc(law, ev["c_cert"], w, 10000), law_of(R, law), U_fun(law, w), ev["c_cert"])
                     e["control"] = ve.control(law, law_of(R, law), Fv, ev["c_cert"], w, 1000000)

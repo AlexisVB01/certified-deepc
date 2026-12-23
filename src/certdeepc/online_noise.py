@@ -121,7 +121,7 @@ def certify(pool, cs, law, R, tb, v_on, alphas=(0.1, 0.25, 0.4, 0.55, 0.7, 0.85)
     dm = Domain(cfg, tb["f"], tb["P"], w, dbar=dbar, cs=cs)
     cell_list, ex = cells(law, regs, dm, pool)
     a_or = min(origin_margin(dm0, c["M0"]) for c in cells(law, regs, dm0, pool)[0] if c["orig"])
-    result = {"v_on": v_on, "dbar": dbar, "K_y_norm1": max(kn), "cells": len(cell_list), "alpha_origin_without_d": a_or, "factor_dbar": fac, "c_by_domain_of_law": cd, **ex}
+    result = {"W": dm.DW, "v_on": v_on, "dbar": dbar, "K_y_norm1": max(kn), "cells": len(cell_list), "alpha_origin_without_d": a_or, "factor_dbar": fac, "c_by_domain_of_law": cd, **ex}
     if a_or <= 0:
         return {**result, "certified": False, "reason": "origin without d", "time_s": round(time.time() - t0, 1)}
     c = 0.995 * min(ex["c_Y"], ex["c_I"])

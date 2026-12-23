@@ -255,7 +255,7 @@ def evaluate(law, regs, dm, pool, M=None, cs=None, a0=None, margins=True, w=None
     mg = np.array(pool.map(t_margin, [(c, dm, None) for c in cell_list], chunksize=2)) if cell_list else np.zeros(0)
     bad = [k for k in range(len(cell_list)) if mg[k] <= MARGIN_MIN]
     fin = [k for k in range(len(cell_list)) if cell_list[k]["rad"] < 1e-6]
-    res = {"cells": len(cell_list), "cells_thin_1e-6": len(fin), "fail_without_level": len(bad), "c_Y": ex["c_Y"], "c_I": ex["c_I"], "slack_LP_Y_min": ex["sl_Y"], "slack_LP_I_min": ex["sl_I"], **{k: x for k, x in ex.items() if k.startswith("discarded")},
+    res = {"W": dm.DW, "cells": len(cell_list), "cells_thin_1e-6": len(fin), "fail_without_level": len(bad), "c_Y": ex["c_Y"], "c_I": ex["c_I"], "slack_LP_Y_min": ex["sl_Y"], "slack_LP_I_min": ex["sl_I"], **{k: x for k, x in ex.items() if k.startswith("discarded")},
            "alpha_origin": min((mg[k] for k in range(len(cell_list)) if cell_list[k]["orig"]), default=None), "radius_min": min((c["rad"] for c in cell_list), default=None)}
     c_hi, lim = min(ex["c_Y"], ex["c_I"]), "Y" if ex["c_Y"] <= ex["c_I"] else "I"
     if any(cell_list[k]["orig"] for k in bad):

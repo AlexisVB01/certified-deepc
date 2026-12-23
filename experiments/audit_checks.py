@@ -84,8 +84,8 @@ def rho():
         for r in (0.3, 0.5, 0.7, 0.8, 0.85, 0.9, 1.0, 1.1, 1.2, 1.4, 1.6, 1.7, 1.8, 2.0, 2.2):
             R = {"layers": [], "w": np.zeros(0), "c": 0.0, "a": r * k}
             ev = evaluate(law, regions_of(R, law), Domain(cfg, tb["f"], tb["P"], cs=cs), p, mesh(law), cs, a0)
-            result["by_rho"][f"{r:g}"] = {"radius_spectral_real": float(np.abs(np.linalg.eigvals(A + np.outer(B, r * k))).max()), "over_X0": ev.get("over_X0", 0.0), "c": ev["c"], "limited_by": ev["limited_by"]}
-            print(r, result["by_rho"][f"{r:g}"], flush=True)
+            result["by_rho"][f"{r:g}"] = {"radius_spectral_real": float(np.abs(np.linalg.eigvals(A + np.outer(B, r * k))).max()), "over_X0": ev.get("over_X0", 0.0), "W": ev["W"], "c": ev["c"], "limited_by": ev["limited_by"]}
+            print(r, {q: x for q, x in result["by_rho"][f"{r:g}"].items() if q != "W"}, flush=True)
     cert = [float(r) for r, d in result["by_rho"].items() if d["over_X0"] > 0]
     result["rho_certified"] = [min(cert), max(cert)] if cert else None
     result["rho_diverges_from"] = min(float(r) for r, d in result["by_rho"].items() if d["radius_spectral_real"] > 1)

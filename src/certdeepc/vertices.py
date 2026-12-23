@@ -290,7 +290,7 @@ def evaluate(law, regs, dm, Fv, pool, M=None, cs=None, a0=None, w=None, bisectio
     rs = pool.map(task, [(k, g, i, lg, dm, Fv, "all", None, None) for k, g, i in pieces], chunksize=1)
     bad = [f for r in rs for f in r["fail"]]
     c_Y, c_I = min(r["c_Y"] for r in rs), min(r["c_I"] for r in rs)
-    res = {"vertices": len(Fv), "cells": sum(r["cells"] for r in rs), "multipliers_reused": sum(r["reused"] for r in rs), "fail_without_level": len(bad), "c_Y": c_Y, "c_I": c_I, "alpha_origin": min(r["origin"] for r in rs), "margin_LMI_min_without_level": min(r["margin"] for r in rs), **join_thin(rs)}
+    res = {"W": dm.DW, "vertices": len(Fv), "cells": sum(r["cells"] for r in rs), "multipliers_reused": sum(r["reused"] for r in rs), "fail_without_level": len(bad), "c_Y": c_Y, "c_I": c_I, "alpha_origin": min(r["origin"] for r in rs), "margin_LMI_min_without_level": min(r["margin"] for r in rs), **join_thin(rs)}
     if any(f[4] for f in bad):
         return {**res, "c": 0.0, "c_cert": 0.0, "limited_by": "origin", "area": 0.0, "over_X0": 0.0, "time_s": round(time.time() - t0, 1)}
     c_hi, lim = min(c_Y, c_I, 1e4), "Y" if c_Y <= c_I else "I"
