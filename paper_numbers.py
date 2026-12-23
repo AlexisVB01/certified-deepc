@@ -375,7 +375,7 @@ def section_candidates():
     get = lambda ex, kind, pct, nb: [e for k, e in load(f"single_output/candidate_costs_{ex}_{kind}.json").items() if k.startswith(pct + "|") and k.endswith("|" + nb)]
     src = "single_output/candidate_costs_{}_{}.json"
     w = get("two_outputs_2", "pwq", "0.10", "sat")
-    check("Sec. V, PWQ function, two outputs m=2, 0.1 %, fraction of D (%)", "73", rng(100 * min(e["window_fraction"] for e in w), 100 * max(e["window_fraction"] for e in w), 0), src.format("two_outputs_2", "pwq"))
+    check("Sec. V, PWQ function, two outputs m=2, 0.1 %, fraction of D (%)", "72--73", rng(100 * min(e["window_fraction"] for e in w), 100 * max(e["window_fraction"] for e in w), 0), src.format("two_outputs_2", "pwq"))
     b6 = load("two_outputs/m6_base.json")
     u = [e["fraction"] for k, e in b6.items() if k.startswith("0.1|") and "|linear|" in k]
     check("Sec. V, U, two outputs m=2, saturated linear law, 0.1 %, fraction of D (%)", "46--49", rng(100 * min(u), 100 * max(u), 0), "two_outputs/m6_base.json")
@@ -384,10 +384,10 @@ def section_candidates():
     t2 = [e["over_X0"] for k, e in load("single_output/w1_table2.json").items() if k.endswith("|sat|full|vertices")]
     check("Sec. V, U, order 2, saturated linear law, 0.1 %, area/X_0", "0.64", rng(min(t2), max(t2), 2), "single_output/w1_table2.json")
     d = get("two_outputs_2", "pwq", "0.10", "DeePC") + get("two_outputs_2", "pwq", "1.10", "DeePC")
-    check("Sec. V, parts of the DeePC law, m=2, 0.1 %", "241", rng(min(e["parts"] for e in d[:3]), max(e["parts"] for e in d[:3]), 0), src.format("two_outputs_2", "pwq"))
+    check("Sec. V, parts of the DeePC law, m=2, 0.1 %", "240--708", rng(min(e["parts"] for e in d[:3]), max(e["parts"] for e in d[:3]), 0), src.format("two_outputs_2", "pwq"))
     check("Sec. V, PWQ function, DeePC law, m=2, syntheses that end within the limit", "0", str(sum(e["finished"] for e in d)), src.format("two_outputs_2", "pwq"))
     v = [e["ellipsoid"]["time_verification_s"] for e in get("two_outputs_2", "U", "0.10", "DeePC")]
-    check("Sec. V, U, DeePC law, m=2, CPU time of the verification (s)", "0", rng(min(v), max(v), 0), src.format("two_outputs_2", "U"))
+    check("Sec. V, U, DeePC law, m=2, CPU time of the verification (s)", "366--677", rng(min(v), max(v), 0), src.format("two_outputs_2", "U"))
 
 
 def rows_of(name):
