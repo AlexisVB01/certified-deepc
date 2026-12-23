@@ -1,6 +1,9 @@
 """Two outputs, m = 2 (window in R^8) at 0.1 % and noise ceiling.
+W is only a proposal, verified afterwards: the one stored in results/two_outputs/m6_W.json is used if there is one for the case; otherwise, or with CERTDEEPC_RECOMPUTE set, it is designed by eq. (8).
 Usage: python mimo_two_inputs.py base [seeds] | ceiling <pct ...> | one <pct> <seed> <law> <net_seed>
 """
+import json
+import os
 import sys
 import time
 
@@ -13,6 +16,8 @@ import multiprocessing as mp
 
 m3.law_of = pi_of
 LAWS = [("DeePC", None, 0), ("linear", (), 1), ("4x4", (4, 4), 1)]
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "two_outputs", "m6_W.json"), encoding="utf-8") as _f:
+    STORED = json.load(_f)
 
 
 def where_idx(Z, law):
@@ -39,7 +44,8 @@ def certified(pct, s, nb, r, pool, check=True):
     """Certificate of one law at noise pct, with optional checks."""
     cs, law, set_kind = case2(pct, s, pool)
     R, t0 = None if r == 0 else net2((s, nb, dict((a, b) for a, b, _ in LAWS)[nb], r)), time.time()
-    W, t, _ = design_W(law, set_kind, R, n=60000)
+    q = None if mimo2.RECOMPUTE else STORED.get(f"{pct:g}|{s}|{nb}|{r}")
+    W, t = (np.array(q["W"]), q["t"]) if q else design_W(law, set_kind, R, n=60000)[:2]
     tw = time.time() - t0
     if W is None:
         return {"c": 0.0, "limited_by": "without W", "fraction": 0.0}

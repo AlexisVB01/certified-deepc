@@ -98,7 +98,18 @@ def origin_margin(dm, M0):
 
 
 def bound_QP(dm, F, b):
-    """Lower bound of U on {F z <= b} from the joint QP in (z, z_QP)."""
+    """Lower bound of U on {F z <= b} from the joint QP in (z, z_QP); inf if the set is empty, 0 if there is no bound.
+    On a very thin set the solver may return no solution or declare it empty: the bound is then computed on slightly larger sets that contain it, so it stays valid, and "empty" is accepted only if a larger set is empty too.
+    """
+    for q in (0.0, 1e-7, 1e-6, 1e-5):
+        c = _bound_QP(dm, F, b + q)
+        if 0 < c < np.inf or (q > 0 and c == np.inf):
+            return c
+    return 0.0
+
+
+def _bound_QP(dm, F, b):
+    """Joint QP on one set."""
     Ax, Az, bq, Cg, M, N = dm.qp
     D, n, nz = dm.cfg.D, dm.n, Az.shape[1]
     G = np.hstack([M, np.zeros((M.shape[0], n - D)), N])
@@ -128,10 +139,9 @@ def bound_sdp(dm, MU, F, b):
             break
     if r is None:
         return 0.0
-    if r[0] > 5e3:
-        return np.inf
     L = Ut - r[0] * E - sum(x * M for x, M in zip(r[1], Ms))
-    return r[0] + min(0.0, float(np.linalg.eigvalsh(0.5 * (L + L.T)).min())) * (1 + len(F) ** 2)
+    c = r[0] + min(0.0, float(np.linalg.eigvalsh(0.5 * (L + L.T)).min())) * (1 + len(F) ** 2)
+    return np.inf if c > 5e3 else c                                 # above every value of U in the domain: the set is empty
 
 
 def bound_U(dm, MU, F, b):
