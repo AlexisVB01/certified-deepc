@@ -1,5 +1,5 @@
 """Memory matrix W and predictor set: Table I, Table II (orders 2 and 3), kappa', networks, true plant and online noise.
-Usage: python memory_matrix.py eigval | leak | plant | online | table2 | summary | nets | ceiling2 <kappa|diag|full> <ellipsoid|vertices> [seeds]
+Usage: python memory_matrix.py eigval | leak | plant | online | table2 | summary | nets [design] | ceiling2 <kappa|diag|full> <ellipsoid|vertices> [seeds]
        | table3 <v> [kind-set ...]
 """
 import json
@@ -11,7 +11,7 @@ from common import C, ORDER2, ORDER3, case, short, experiments, save, read, np, 
 from certdeepc import online_noise
 from certdeepc import vertices as ve
 from certdeepc.config import RESULTS
-from certdeepc.deepc import Case, U_fun, area_X0, explicit_law, window_fraction, mesh, samples, prepare
+from certdeepc.deepc import Case, U_fun, area_X0, explicit_law, window_fraction, mesh, samples, prepare, state_area
 from certdeepc.deepc import weight
 from certdeepc.memory_design import design_W, kappa_prime, origin_region
 from certdeepc.plant import simulate_certified
@@ -178,11 +178,11 @@ def online():
 
 
 
-def weights(kind, set_kind, law, tb, Fv, R, n=40000, c_max=np.inf):
+def weights(kind, set_kind, law, tb, Fv, R, n=40000):
     """W of a kind (kappa: kappa (1..T); diag: diagonal by LP; full) designed for the given predictor set."""
     if kind == "kappa":
         return None, None
-    w, t, _ = design_W(law, tb["f"], R, full=kind == "full", n=n, c_max=c_max, **({"Fv": Fv} if set_kind == "vertices" else {"P": tb["P"]}))
+    w, t, _ = design_W(law, tb["f"], R, full=kind == "full", n=n, **({"Fv": Fv} if set_kind == "vertices" else {"P": tb["P"]}))
     return w, t
 
 
@@ -194,9 +194,9 @@ def origin_failure(law, Fv, R, w):
     return bool(np.linalg.eigvalsh(np.einsum("vji,jk,vkl->vil", As, H, As) - H)[:, -1].max() >= 0)
 
 
-def measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, M=None, a0=None, n=40000, c_max=np.inf):
-    """Certificate of one law with one kind of W and predictor set."""
-    w, t = weights(kind, set_kind, law, tb, Fv, R, n, c_max)
+def measure(p, cfg, cs, law, tb, Fv, R, kind, set_kind, M=None, a0=None, n=40000, stored=None):
+    """Certificate of one law with one kind of W and predictor set. stored: a W already proposed (with its t), verified instead of a new design."""
+    w, t = (np.array(stored["W"]), stored["t"]) if stored else weights(kind, set_kind, law, tb, Fv, R, n)
     if kind != "kappa" and w is None:
         return {"c": 0.0, "area": 0.0, "limited_by": "without W", "t": t, "window_fraction": 0.0}
     if set_kind == "vertices" and origin_failure(law, Fv, R, w):
@@ -288,9 +288,10 @@ def table3(v, kinds):
     save(f"w1_table3_v{v:g}_" + "_".join(sorted({t[0] + t[1][0] for t in kinds})), result)
 
 
-def nets():
-    """ReLU networks 2x2, 4x4, 8x8 (3 seeds, 5 realizations, trained at 0.1 %) with full W and vertices: area at 0.1 %, certificate and true plant at 3.52 %."""
-    cfg, result = ORDER2(), {}
+def nets(design=False):
+    """ReLU networks 2x2, 4x4, 8x8 (3 seeds, 5 realizations, trained at 0.1 %) with full W and vertices: area at 0.1 %, certificate and true plant at 3.52 %.
+    The W stored in results/single_output/nets_W.json are verified; design: they are proposed again by eq. (8) (saved apart, as w1_nets_design)."""
+    cfg, result, W = ORDER2(), {}, {} if design else json.load(open(os.path.join(C.ROOT, "results", "single_output", "nets_W.json"), encoding="utf-8"))
     a0, v2 = area_X0(cfg)[0], 0.14092648163485166
     prepare_all([(cfg, 0.004, s) for s in C.REALIZATIONS], [(cfg, 0.004, s, ARCH[q], r) for s in C.REALIZATIONS for q in ("2x2", "4x4", "8x8") for r in C.NET_SEEDS])
     with pool() as p:
@@ -298,20 +299,21 @@ def nets():
             for v in (0.004, v2):
                 cs, tb = prepare(cfg, v, s), predictor_set_of(cfg, v, s)
                 law = explicit_law(cs)
-                Fv, M = vertices_cert(cfg, tb), mesh(law)
+                Fv, M, aD = vertices_cert(cfg, tb), mesh(law), state_area(cs, 1e4)[0]
                 for nb in ("2x2", "4x4", "8x8"):
                     for q in C.NET_SEEDS:
                         R = net2(cfg, s, nb, q)
-                        e = measure(p, cfg, cs, law, tb, Fv, R, "full", "vertices", M, a0 if v == 0.004 else None)
+                        e = measure(p, cfg, cs, law, tb, Fv, R, "full", "vertices", M, a0 if v == 0.004 else None, stored=W.get(f"{s}|{nb}|{q}|{v:.4g}"))
                         if e["c"] > 0:
                             w = e["W"]
                             e["true_plant"] = simulate_certified(cfg, samples_Sc(law, e["c_cert"], w, 10000), law_of(R, law), U_fun(law, w), e["c_cert"])
+                            e["area_exact"] = state_area(cs, e["c_cert"], w)[0] / aD
                         result[f"{s}|{nb}|{q}|{v:.4g}"] = e
                         print(s, nb, q, round(v, 4), short(e, ("c", "limited_by", "area", "over_X0", "kappa_prime", "margin_LMI_min", "t", "time_s")), sum(x for k, x in e.get("true_plant", {}).items() if k != "trajectories"), flush=True)
     for v in (0.004, v2):
         q = [e for k, e in result.items() if k.endswith(f"|{v:.4g}")]
         print(v, "certified (area >= 0.30)", sum(e.get("area", 0) >= 0.30 for e in q), "de", len(q))
-    save("w1_nets", result)
+    save("w1_nets" + ("_design" if design else ""), result)
 
 
 def summary():
@@ -365,7 +367,9 @@ def summary():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[0] in ("eigval", "leak", "plant", "online", "table2", "summary", "nets"):
+    if a[0] == "nets":
+        nets("design" in a or os.environ.get("CERTDEEPC_RECOMPUTE") == "1")
+    elif a[0] in ("eigval", "leak", "plant", "online", "table2", "summary"):
         globals()[a[0]]()
     elif a[0] == "ceiling2":
         ceiling2(a[1], a[2], [int(x) for x in a[3:]] or C.REALIZATIONS)

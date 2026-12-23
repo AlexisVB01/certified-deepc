@@ -1,6 +1,6 @@
 """Two outputs, m = 2 (window in R^8) at 0.1 % and noise ceiling.
 W is only a proposal, verified afterwards: the one stored in results/two_outputs/m6_W.json is used if there is one for the case; otherwise, or with CERTDEEPC_RECOMPUTE set, it is designed by eq. (8).
-Usage: python mimo_two_inputs.py base [seeds] | ceiling <pct ...> | one <pct> <seed> <law> <net_seed>
+Usage: python mimo_two_inputs.py base [seeds] | ceiling <pct ...> | one <pct> <seed> <law> <net_seed> | design <pct[:seed] ...>
 """
 import json
 import os
@@ -15,6 +15,7 @@ from mimo_laws import control, save, true_plant
 import multiprocessing as mp
 
 m3.law_of = pi_of
+DESIGN = sys.argv[1:2] == ["design"]                                  # W proposed again instead of the stored one
 LAWS = [("DeePC", None, 0), ("linear", (), 1), ("4x4", (4, 4), 1)]
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "two_outputs", "m6_W.json"), encoding="utf-8") as _f:
     STORED = json.load(_f)
@@ -44,7 +45,7 @@ def certified(pct, s, nb, r, pool, check=True):
     """Certificate of one law at noise pct, with optional checks."""
     cs, law, set_kind = case2(pct, s, pool)
     R, t0 = None if r == 0 else net2((s, nb, dict((a, b) for a, b, _ in LAWS)[nb], r)), time.time()
-    q = None if mimo2.RECOMPUTE else STORED.get(f"{pct:g}|{s}|{nb}|{r}")
+    q = None if mimo2.RECOMPUTE or DESIGN else STORED.get(f"{pct:g}|{s}|{nb}|{r}")
     W, t = (np.array(q["W"]), q["t"]) if q else design_W(law, set_kind, R, n=60000)[:2]
     tw = time.time() - t0
     if W is None:
@@ -73,7 +74,7 @@ def run(name, cases, check):
                 result[k] = {"T_estimated": mimo2.mimo.rank_test(cs.cfg, U, mimo2.noise(cs.cfg, Y, s))[0], "rank": cs.rank, "regions_V": len(law["regions"]), "facets": len(law["hk"]), "time_law_s": law["time_s"], "s_floor": [float(cs.H_.s[cs.rank - 1]), cs.H_.floor],
                           "outputs": [{a: b for a, b in q.items() if a != "V"} for q in set_kind]}
                 print(k, {a: result[k][a] for a in ("T_estimated", "rank", "regions_V", "facets", "time_law_s", "s_floor")}, [(q["vertices"], q["L"], q["f0_inside"]) for q in set_kind], flush=True)
-            e = mimo2.saved(f"m6_{pct:g}_{s}_{nb}_{r}_{int(check)}", certified, pct, s, nb, r, p, check)
+            e = mimo2.saved(f"m6_{pct:g}_{s}_{nb}_{r}_{int(check)}" + "_design" * DESIGN, certified, pct, s, nb, r, p, check)
             result[f"{pct:g}|{s}|{nb}|{r}"] = e
             print(pct, s, nb, r, {a: e.get(a) for a in ("law_regions", "pieces", "cells", "cells_with_products", "fail_without_level", "fail_saturated", "c", "c_Y", "c_I", "limited_by", "fraction", "with_level", "margin_min", "eigval_min_W", "time_W_s", "time_total_s", "true_plant", "coverage", "control")}, flush=True)
             if e.get("time_total_s", 0) > 3600:
@@ -85,6 +86,8 @@ def run(name, cases, check):
 if __name__ == "__main__":
     if sys.argv[1] == "one":
         run("m6_one", [(float(sys.argv[2]), int(sys.argv[3]), sys.argv[4], int(sys.argv[5]))], False)
+    elif DESIGN:
+        run("m6_design", [(float(v.split(":")[0]), s, nb, r) for v in sys.argv[2:] for s in ([int(v.split(":")[1])] if ":" in v else [401, 402, 403]) for nb, _, r in LAWS], False)
     elif sys.argv[1] == "base":
         ss = [int(x) for x in sys.argv[2:]] or [401, 402, 403]
         with mp.Pool(8) as p:

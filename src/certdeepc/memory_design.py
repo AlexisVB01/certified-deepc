@@ -15,10 +15,10 @@ def origin_region(law):
     return law["regions"][int(np.argmin([np.linalg.norm(g["center"]) if np.allclose(g["h"], 0, atol=1e-7) else 1e9 for g in law["regions"]]))]
 
 
-def design_W(law, f, R, Fv=None, P=None, full=False, n=100000, c_min=3.0, trace_max=50.0, floor=1e-3, c_max=np.inf):
+def design_W(law, f, R, Fv=None, P=None, full=False, n=100000, c_min=3.0, trace_max=50.0, floor=1e-3):
     """Design of eq. (8): max t with U(xi+) - U(xi) <= -t |xi|^2 on domain samples with y at both ends of the predictor set, and on the origin cell for the whole set
     (vertices Fv: one LMI per vertex, with cuts; ellipsoid P centered at f: S-lemma). Variables W (diagonal or symmetric) and t; W >= floor I, trace(W) <= trace_max.
-    The samples are those with V <= c_v, for the first c_v of a decreasing list (from c_max, all the domain by default) with a solution.
+    The samples are those with V <= c_v, for the first c_v of a decreasing list (all the domain first) with a solution.
     Linear in W because xi+ does not depend on W. Returns (W, t, level of V covered) or (None, -1, 0).
     """
     cfg, D, T = law["cfg"], law["cfg"].D, law["cfg"].T
@@ -57,8 +57,6 @@ def design_W(law, f, R, Fv=None, P=None, full=False, n=100000, c_min=3.0, trace_
         Qe[:D, :D], Qe[D, D], Ie[:D, :D] = P / wb ** 2, -1.0, np.eye(D)
     rng = np.random.default_rng(0)
     for c_v in (np.inf, 60, 40, 25, 15, 10, 6, 3):
-        if c_v > c_max:
-            continue
         if c_v < c_min:
             break
         idx = np.where(lv <= c_v)[0]

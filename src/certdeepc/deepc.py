@@ -218,11 +218,9 @@ def mesh(law, n=200000):
 
 
 def area_fraction(c, DW, M):
-    """Fraction of the area of X_0 covered by {U <= c}, from a mesh M."""
+    """Fraction of the area of the domain, in the state plane, covered by {U <= c}, from a mesh M. The total is the whole domain, that is, the cells of all the samples."""
     X, b, V = M
-    ok = np.isfinite(V)
-    tot = {tuple(r) for r in b[ok]}
-    return len({tuple(r) for r in b[ok & (V + np.einsum("ij,jk,ik->i", X, DW, X) <= c)]}) / max(len(tot), 1)
+    return len({tuple(r) for r in b[np.isfinite(V) & (V + np.einsum("ij,jk,ik->i", X, DW, X) <= c)]}) / len({tuple(r) for r in b})
 
 
 def window_fraction(law, c, w=None, n=60000):
