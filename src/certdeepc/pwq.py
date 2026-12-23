@@ -5,6 +5,8 @@ On part i the function is w_i(xi) = [xi; 1]'P_i [xi; 1] (homogeneous on the part
   w_i >= eps |xi|^2 on part i;  w_i >= 1 where (Y) or (I) can fail;  w_j(xi+) <= w_i(xi) - eps |xi|^2 on every cell {xi in part i, (Y), (I), xi+ in part j},
 so {w <= 1} is invariant and satisfies the constraints. The cost is the sum of max(0, w - 1) over windows sampled in the domain, reweighted to enlarge {w <= 1}.
 """
+import time
+
 import clarabel
 import numpy as np
 import scipy.sparse as sp
@@ -51,18 +53,28 @@ def solid(F, b):
     raise RuntimeError("set without interior")
 
 
+def next_tests(dm, g, hk, dk):
+    """(A, m, S, s): next window A z + m of a part g and the constraints S z <= s of (Y) and (I). A domain with several outputs provides its own."""
+    if hasattr(dm, "next_tests"):
+        return dm.next_tests(g, hk, dk)
+    cfg, (A, m) = dm.cfg, next_regions(dm, g)
+    return A, m, np.vstack([A[cfg.IY], -A[cfg.IY], hk @ A]), np.r_[cfg.y_max - m[cfg.IY], -cfg.y_inf + m[cfg.IY], dk - hk @ m]
+
+
 class Synthesis:
     """Cells and constraints of the synthesis for one law, partition and predictor set."""
 
-    def __init__(self, parts, dm, hk, dk, common=False):
-        """parts: regions {F, b, k, c} of the law; hk, dk: facets of X; common: one quadratic function for all the parts."""
+    def __init__(self, parts, dm, hk, dk, common=False, limit=np.inf, max_nonzeros=np.inf):
+        """parts: regions {F, b, k, c} of the law; hk, dk: facets of X; common: one quadratic function for all the parts;
+        limit: seconds for the whole synthesis (TimeoutError); max_nonzeros: largest SDP that is built (MemoryError)."""
+        self.deadline, self.max_nonzeros = time.time() + limit, max_nonzeros
         rad = [cheb(*row_norm(np.vstack([g["F"], hk, dm.cfg.F_box]), np.r_[g["b"], dk, dm.cfg.b_box]))[1] for g in parts]
         parts = [g for g, r in zip(parts, rad) if r > 0]          # parts that meet X
         self.parts, self.dm, self.common = parts, dm, common
         cfg, D, n = dm.cfg, dm.cfg.D, dm.n
         self.J = np.zeros((D + 1, n + 1))
         self.J[:D, :D], self.J[D, n] = np.eye(D), 1.0
-        self.home = [bool(np.all(g["b"] > 1e-9)) and abs(g["c"]) < 1e-9 for g in parts]
+        self.home = [bool(np.all(g["b"] > 1e-9)) and bool(np.all(np.abs(g["c"]) < 1e-9)) for g in parts]
         self.basis = [_sym(D, h or common) for h in self.home]
         self.first = np.zeros(len(parts) + 1, int) if common else np.r_[0, np.cumsum([len(b) for b in self.basis])]
         self.n_P = len(self.basis[0]) if common else int(self.first[-1])
@@ -70,11 +82,11 @@ class Synthesis:
         pad = lambda F: np.hstack([F, np.zeros((len(F), n - D))])
         self.cells, self.fails, self.pos, self.dropped = [], [], [], max([0.0] + [r for r in rad if r <= 0])
         for i, g in enumerate(parts):
+            self._clock()
             F0, b0 = solid(*row_norm(np.vstack([g["F"], hk, cfg.F_box]), np.r_[g["b"], dk, cfg.b_box]))
             self.pos.append((i, F0, b0))
             F1, b1 = row_norm(np.vstack([pad(F0), Fe.reshape(-1, n)]), np.r_[b0, be])
-            A, m = next_regions(dm, g)
-            S, s = np.vstack([A[cfg.IY], -A[cfg.IY], hk @ A]), np.r_[cfg.y_max - m[cfg.IY], -cfg.y_inf + m[cfg.IY], dk - hk @ m]
+            A, m, S, s = next_tests(dm, g, hk, dk)
             act = [r for r in range(len(s)) if lp_max(S[r], F1, b1) > s[r] + 1e-9]
             for r in act:
                 F, b = row_norm(np.vstack([F1, -S[r]]), np.r_[b1, -s[r]])
@@ -90,6 +102,11 @@ class Synthesis:
                 F, b = solid(F, b)
                 Z = np.vstack([np.hstack([A, m[:, None]]), np.eye(n + 1)[-1]])
                 self.cells.append((i, j, F, b, Z, self.home[i] and i == j and bool(np.all(b > -1e-10))))
+
+    def _clock(self):
+        """TimeoutError after the time limit."""
+        if time.time() > self.deadline:
+            raise TimeoutError(f"time limit: {len(self.cells)} cells and {len(self.fails)} sets of (Y) and (I) so far")
 
     def forms(self):
         """All matrix inequalities: (list of (variable block, basis forms), constant form, F, b, forms of z?, homogeneous)."""
@@ -120,9 +137,15 @@ class Synthesis:
         for i, B in enumerate(self.basis):
             s = part == i
             G[np.ix_(s, np.arange(first[i], first[i] + len(B)))] = np.einsum("na,kab,nb->nk", Z[s], B, Z[s])
-        blocks = []
-        for vs, M0, F, b, z, home in self.forms():
+        blocks, forms = [], self.forms()
+        rows = lambda M0: len(M0) * (len(M0) + 1) // 2
+        nz = sum(rows(M0) * (len(self.dm.Q) if home and z else 0 if home else len(F) + (len(self.dm.prod) + len(self.dm.Q) if z else 0) + len(F) * (len(F) + 1) // 2) for _, M0, F, _, z, home in forms)
+        self.size = {"unknowns": nP, "matrix_inequalities": len(forms), "nonzeros_multipliers": int(nz)}
+        if nz > self.max_nonzeros:
+            raise MemoryError(f"SDP not built: {nz:.2g} nonzeros")
+        for vs, M0, F, b, z, home in forms:
             n = len(M0)
+            self._clock()
             if home:
                 k = n - 1
                 T, Ms = np.eye(n)[:, :k], ([m for m in self.dm.Q] if z else [])
@@ -138,12 +161,12 @@ class Synthesis:
             for i, B in vs:
                 P[:, first[i]:first[i] + len(B)] += np.column_stack([t(x) for x in B])
             N = np.column_stack([svec(normalize(0.5 * T.T @ (M + M.T) @ T)) for M in Ms]) if Ms else np.zeros((size, 0))
-            blocks.append((P, N, t(M0) + DELTA * svec(np.eye(T.shape[1])), T.shape[1]))
+            blocks.append((sp.csc_matrix(P), sp.csc_matrix(N), t(M0) + DELTA * svec(np.eye(T.shape[1])), T.shape[1]))
         nm = sum(b[1].shape[1] for b in blocks)
         nv, c0 = nP + len(X) + nm, nP + len(X)
         A, rhs, cones, at = [], [], [], 0
         for P, N, m0, k in blocks:
-            A.append(sp.hstack([sp.csc_matrix(P), sp.csc_matrix((len(P), c0 - nP + at)), sp.csc_matrix(N), sp.csc_matrix((len(P), nm - at - N.shape[1]))], format="csc"))
+            A.append(sp.hstack([P, sp.csc_matrix((P.shape[0], c0 - nP + at)), N, sp.csc_matrix((P.shape[0], nm - at - N.shape[1]))], format="csc"))
             at += N.shape[1]
             rhs.append(-m0)
             cones.append(clarabel.PSDTriangleConeT(k))
@@ -157,7 +180,10 @@ class Synthesis:
         A, rhs = sp.vstack(A, format="csc"), np.concatenate(rhs)
         w, best, aj = np.ones(len(X)) / len(X), None, clarabel.DefaultSettings()
         aj.verbose = False
+        self.size.update({"multipliers": nm, "nonzeros": int(A.nnz)})
         for _ in range(rounds):
+            if np.isfinite(self.deadline):
+                aj.time_limit = max(self.deadline - time.time(), 1.0)
             c = np.zeros(nv)
             c[nP:c0] = w
             s = clarabel.DefaultSolver(sp.csc_matrix((nv, nv)), c, A, rhs, cones, aj).solve()
