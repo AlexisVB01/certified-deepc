@@ -1,5 +1,5 @@
-"""Noise ceilings of order 2 (Table I): the certificate at the ceiling of every realization, law and kind of W is repeated once and stored with its W, so that it can be verified
-without repeating the design. The level c must be the one found in the search (memory_matrix.py ceiling2). Usage: python ceiling_matrices.py
+"""Noise ceilings of order 2 (Table I): the certificate at the ceiling of every realization, law and kind of W is repeated once and stored with its W (rule of
+certdeepc.storage.proposals), so that it can be verified without repeating the design. The level c must be the one found in the search (memory_matrix.py ceiling2). Usage: python ceiling_matrices.py
 """
 from common import C, ORDER2, np, pool, predictor_set_of, read, save
 from certdeepc.deepc import explicit_law, mesh, prepare
@@ -25,7 +25,7 @@ if __name__ == "__main__":
             for (s, nb), (v, c0) in ceilings(kind, q).items():
                 cs, tb = prepare(cfg, v, int(s)), predictor_set_of(cfg, v, int(s))
                 law = explicit_law(cs)
-                e = measure(p, cfg, cs, law, tb, vertices_cert(cfg, tb), net2(cfg, int(s), nb), kind, q, mesh(law), None, **({"n": 60000} if kind == "full" and q == "vertices" else {}))
+                e = measure(p, cfg, cs, law, tb, vertices_cert(cfg, tb), net2(cfg, int(s), nb), kind, q, mesh(law), None, **({"n": 60000, "key": f"ceiling2|{s}|{nb}|{v:.9g}"} if kind == "full" and q == "vertices" else {}))
                 d = e["c"] / c0 - 1
                 worst = max(worst, abs(d))
                 result[f"{s}|{nb}|{kind}|{q}"] = {"v": v, "v_pct": 100 * v / cfg.y_max, "c_search": c0, **{k: e.get(k) for k in ("c", "c_cert", "area", "limited_by", "W", "kappa_prime", "discarded_radius_max")}}

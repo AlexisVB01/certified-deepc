@@ -16,6 +16,7 @@ from certdeepc import pwq, vertices as ve
 from certdeepc.deepc import U_fun, area_X0, samples, state_area
 from certdeepc.laws import law_of, regions_of
 from certdeepc.memory_design import design_W
+from certdeepc.storage import published_W
 from certdeepc.verification import Domain, evaluate
 
 LEVELS = {"order2": (0.1, 3.5231620408712916), "order3": (0.1, 0.30), "two_outputs_1": (0.1, 0.9), "two_outputs_2": (0.1, 1.1)}
@@ -85,19 +86,18 @@ def size(ex, cs, law, inside, w=None, c=None):
 
 
 def cost_U(ex, pct, s, nb):
-    """Times of the design of W and of the verification of U, with vertices (one output) and with ellipsoids."""
+    """Times of the design of W and of the verification of U, with vertices (one output) and with ellipsoids. The W verified is the published one, if there is one for the case
+    (rule of certdeepc.storage.proposals); the design is timed in any case."""
     from memory_matrix import vertices_cert
     from common import predictor_set_of
     cfg, cs, law, R, regs, dm = problem(ex, pct, s, nb)
     out, clock = {"law_regions": len(regs), "regions_V": len(law["regions"])}, time.process_time
     if ex.startswith("two"):
-        import json
         from certdeepc.mimo import ellipsoids as E
         t0 = clock()
         W = E.design_W(law, dm, R, n=60000)[0]
         t1 = clock()
-        p = os.path.join(C.ROOT, "results", "two_outputs", "m6_W.json")
-        q = json.load(open(p, encoding="utf-8")).get(f"{pct:g}|{s}|{nb if R is None else 'linear'}|{0 if R is None else 1}") if ex.endswith("2") else None
+        q = published_W(f"{'m6' if ex.endswith('2') else 'm3'}|{pct:g}|{s}|" + ("DeePC|0" if R is None else "linear|1"))
         W = np.array(q["W"]) if q else W
         d = E.DomainE(cfg, dm, W, cs)
         E._init(regs, law_light(law), d)
@@ -112,7 +112,10 @@ def cost_U(ex, pct, s, nb):
             Fv = vertices_cert(cfg, tb) if kind == "vertices" else None
             tv = clock()
             W = design_W(law, tb["f"], R, full=True, n=40000 if ex == "order2" else 100000, **({"Fv": Fv} if kind == "vertices" else {"P": tb["P"]}))[0]
-            t1 = clock()
+            t1, n3 = clock(), nb if R is None else "s1"
+            q = published_W({("order2", "vertices"): f"table2|{s}|{nb}|full|vertices" if pct == 0.1 else f"ceiling2|{s}|{nb}|{v:.9g}", ("order2", "ellipsoid"): f"table2|{s}|{nb}|full|ellipsoid" if pct == 0.1 else "",
+                             ("order3", "vertices"): f"table3|{v:g}|{s}|{n3}|full|vertices" if pct == 0.1 else f"vertices3|full|{v:g}|{s}|{n3}", ("order3", "ellipsoid"): f"table3|{v:g}|{s}|{n3}|full|ellipsoid"}[ex, kind])
+            W = np.array(q["W"]) if q else W
             if W is None:
                 sets[kind] = (t1 - tv, 0.0, None, {"c": 0.0})
                 continue

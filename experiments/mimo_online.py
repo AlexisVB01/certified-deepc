@@ -6,6 +6,7 @@ import sys
 import time
 
 from certdeepc.mimo.two_inputs import case2, saved, np, pi_of, net2, regs_of
+from certdeepc.storage import proposals
 import mimo_laws as m3
 import multiprocessing as mp
 from certdeepc.deepc import U_fun, samples
@@ -126,11 +127,13 @@ def simulate(cfg, law, R, W, c, cmin, von, mode, n=10000, steps=100):
     return {"trajectories": n, "steps": steps, "violates_y": int(vy.sum()), "violates_u": int(vu.sum()), "exits_of_c": int(sc.sum()), "exits_of_c_min_after_enter": int(sm.sum()), "no_enter": int(np.sum(~inside)), "step_of_input_max": int(t_in.max()), "U_max_final": float(Un.max()), "law_undefined": nodef, "error_u_max": errmax}
 
 
-def online_case(p, cs, law, set_kind, R):
+def online_case(p, cs, law, set_kind, R, key=None):
     """Certificate and simulations of one law."""
-    W, t, _ = design_W(law, set_kind, R, n=60000)
-    e = certify(p, cs, law, set_kind, R, W, cs.cfg.vb)
-    e.update({"W": W, "t": t})
+    for W, t, origin in proposals(key, lambda: design_W(law, set_kind, R, n=60000)):
+        e = certify(p, cs, law, set_kind, R, W, cs.cfg.vb)
+        if e["certified"]:
+            break
+    e.update({"W": W, "t": t, "W_from": origin})
     if e["certified"]:
         for md in ("uniform", "adverse"):
             e[md] = simulate(cs.cfg, law, R, W, e["c"], e["c_min"], cs.cfg.vb, md)
@@ -148,7 +151,7 @@ if __name__ == "__main__":
             for nb, a, r in group:
                 file_path = f"m7_m{m}_{s}_{nb}_{r}"
                 R = None if r == 0 else (m3.net((s, nb, a, r)) if m == 1 else net2((s, nb, a, r)))
-                e = saved(file_path, online_case, p, cs, law, set_kind, R)
+                e = saved(file_path, online_case, p, cs, law, set_kind, R, f"m7|{m}|{s}|{nb}|{r}")
                 result[f"{s}|{nb}|{r}"] = e
                 print(s, nb, r, {k: e.get(k) for k in ("certified", "dbar", "cells", "cells_inside", "c_Y", "c_by_domain_of_law", "c", "c_min", "c_min_over_c", "fraction", "alpha", "margin_LMI_min", "time_s", "uniform", "adverse")}, e["history"][-6:] if not e["certified"] else "", flush=True)
                 if e["time_s"] > 3600:

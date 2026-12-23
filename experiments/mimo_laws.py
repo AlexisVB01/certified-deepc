@@ -14,6 +14,7 @@ from certdeepc.mimo.core import RES, ConfigM, np, rank_test, experiments, noise
 from certdeepc.deepc import U_fun, samples, weight
 from certdeepc.laws import from_json, origin_gain, train, law_of, regions_of, t_error
 from certdeepc.mimo.ellipsoids import DomainE, design_W, evaluate, fraction, task
+from certdeepc.storage import proposals
 from certdeepc.storage import save_matrices
 from certdeepc.verification import light
 
@@ -127,15 +128,18 @@ def coverage(law, regs, set_kind, R, w, dm, pool, n=200000):
     return {"transitions_seen": len(vis), "pairs_in_cells": len(has), "no_covered": len(vis - has)}
 
 
-def certified(cs, law, set_kind, R, pool, n=60000):
+def certified(cs, law, set_kind, R, pool, n=60000, key=None):
     """Certificate, checks and true plant of one law."""
     cfg, t0 = cs.cfg, time.time()
-    W, t, cv = design_W(law, set_kind, R, n=n)
-    if W is None:
-        return None, {"c": 0.0, "fraction": 0.0, "limited_by": "without W"}, None, None
-    regs, dm = regions_of(R, law), DomainE(cfg, set_kind, W, cs)
-    e = evaluate(law, regs, dm, pool)
-    e.update({"W": W, "t": t, "time_W_s": round(time.time() - t0 - e["time_s"], 1), "eigval_min_W": float(np.linalg.eigvalsh(W).min())})
+    regs = regions_of(R, law)
+    for W, t, origin in proposals(key, lambda: design_W(law, set_kind, R, n=n)):
+        if W is None:
+            return None, {"c": 0.0, "fraction": 0.0, "limited_by": "without W"}, None, None
+        dm = DomainE(cfg, set_kind, W, cs)
+        e = evaluate(law, regs, dm, pool)
+        if e["c"] > 0:
+            break
+    e.update({"W": W, "t": t, "W_from": origin, "time_W_s": round(time.time() - t0 - e["time_s"], 1), "eigval_min_W": float(np.linalg.eigvalsh(W).min())})
     e["fraction"], e["error_typical"] = fraction(law, e["c_cert"], W) if e["c"] > 0 else (0.0, 0.0)
     return W, e, regs, dm
 
@@ -152,7 +156,7 @@ def base():
             result[f"data|{s}"] = {"regions_V": len(law["regions"]), "facets_X": len(law["hk"]), "time_law_s": law["time_s"], "outputs": [{k: v for k, v in q.items() if k not in ("V",)} for q in set_kind], "vertices_product": int(np.prod([q["vertices"] for q in set_kind]))}
             print(s, result[f"data|{s}"]["regions_V"], [q["vertices"] for q in set_kind], result[f"data|{s}"]["vertices_product"], flush=True)
             for nb, r, R in [("DeePC", 0, None)] + [(nb, r, nets[s, nb, r]) for nb, _, r in NETS]:
-                W, e, regs, dm = certified(cs, law, set_kind, R, p)
+                W, e, regs, dm = certified(cs, law, set_kind, R, p, key=f"m3|0.1|{s}|{nb}|{r}")
                 if e["c"] > 0:
                     e["coverage"] = coverage(law, regs, set_kind, R, W, dm, p)
                     e["control"] = control(cs, law, set_kind, R, W, e["c_cert"])
@@ -190,8 +194,8 @@ def ceiling(levels=()):
                     R = None if r == 0 else net((s, nb, None, r))
                     if not x["bounded"]:
                         continue
-                    W, e, _, _ = certified(cs, law, set_kind, R, p)
-                    x[nb] = {k: e.get(k) for k in ("c", "c_cert", "limited_by", "fraction", "cells", "fail_without_level", "fail_saturated", "time_s", "eigval_min_W", "W")}
+                    W, e, _, _ = certified(cs, law, set_kind, R, p, key=f"m3|{v:g}|{s}|{nb}|{r}")
+                    x[nb] = {k: e.get(k) for k in ("c", "c_cert", "limited_by", "fraction", "cells", "fail_without_level", "fail_saturated", "time_s", "eigval_min_W", "W", "W_from", "discarded_radius_max")}
                     if e["c"] > 0:
                         x[nb]["true_plant"] = true_plant(cfg, law, R, W, e["c_cert"])
                 result[f"{v}|{s}"] = x

@@ -9,6 +9,7 @@ from common import ORDER2, ORDER3, C, case, short, save, np, pool, prepare_all, 
 from certdeepc import vertices as ve
 from certdeepc.deepc import area_X0, window_fraction, explicit_law, mesh, samples, prepare
 from certdeepc.memory_design import design_W
+from certdeepc.storage import proposals
 from certdeepc.plant import simulate_certified
 from certdeepc.deepc import U_fun
 from certdeepc.laws import law_of, regions_of
@@ -104,18 +105,19 @@ def ceiling2(seed, laws, full=False):
                     tb = predictor_set_of(cfg, v, seed)
                     cs = prepare(cfg, v, seed)
                     law = explicit_law(cs)
-                    Fv, w, t = vertices_cert(cfg, tb), None, 0.0
-                    if full:
-                        w, t, _ = design_weights(law, tb["f"], Fv, R, 60000, full=True)
-                        if w is None:
+                    Fv, M = vertices_cert(cfg, tb), mesh(law)
+                    for w, t, origin in proposals(f"ceiling2|{seed}|{nb}|{v:.9g}" if full else None, lambda: design_weights(law, tb["f"], Fv, R, 60000, full=True) if full else (None, 0.0)):
+                        if full and w is None:
                             raise ValueError("no W")
-                    ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, mesh(law), cs, None if full else a0, w)
+                        ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, M, cs, None if full else a0, w)
+                        if ev["c"] > 0:
+                            break
                 except Exception as e:
                     ev = {"area": 0.0, "limited_by": f"failure {type(e).__name__}: {str(e)[:80]}", "c": 0.0}
                 hist.append([v, ev.get("area", 0.0), ev["limited_by"], ev["c"], ev.get("over_X0")])
                 print(seed, nb, hist[-1], round(time.time() - t0), flush=True)
                 if ev.get("area", 0.0) >= 0.30:
-                    found[v] = {"W": w, "c": ev["c"], "c_cert": ev["c_cert"], "area": ev["area"]}
+                    found[v] = {"W": w, "W_from": origin if full else "standard", "c": ev["c"], "c_cert": ev["c_cert"], "area": ev["area"], "limited_by": ev["limited_by"]}
                 return v in found
             lo, hi, v = 0.0, None, 0.025 if full else 0.016
             while hi is None and v < 0.4:
@@ -126,7 +128,7 @@ def ceiling2(seed, laws, full=False):
             while lo > 0 and hi is not None and hi / lo > 1.03:
                 md = float(np.sqrt(lo * hi))
                 lo, hi = (md, hi) if ok(md) else (lo, md)
-            result[nb] = {"v_max": lo, "v_max_pct": 100 * lo / cfg.y_max, "certificate": found.get(lo), "history": hist}
+            result[nb] = {"v_max": lo, "v_max_pct": 100 * lo / cfg.y_max, "certificate": found.get(lo), "certificates": {repr(float(v)): q for v, q in found.items()}, "history": hist}
     save("vertices_ceiling2" + ("_full" if full else "") + f"_s{seed}", result)
 
 
@@ -149,11 +151,13 @@ def one3(v, seed, q_e, mode="lp", laws=("DeePC", "s1")):
     with pool() as p:
         for nb in laws:
             R = None if nb == "DeePC" else net(cfg, v, seed, (), 1, use_hull=False)
-            w, t, c_v = (None, None, None) if mode == "weights123" else design_weights(law, tb["f"], Fv, R, full=mode == "full")
-            q = {"W": w, "t": t, "c_V_design": c_v}
-            print(v, seed, nb, "t", t, "c_V", c_v, round(time.time() - t0), flush=True)
+            for w, t, origin in proposals(f"vertices3|{mode}|{v:g}|{seed}|{nb}", lambda: (None, None) if mode == "weights123" else design_weights(law, tb["f"], Fv, R, full=mode == "full")):
+                ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, w=w) if mode == "weights123" or w is not None else {"c": 0.0}
+                if ev["c"] > 0:
+                    break
+            q = {"W": w, "t": t, "W_from": "standard" if mode == "weights123" else origin}
+            print(v, seed, nb, "t", t, "W", q["W_from"], round(time.time() - t0), flush=True)
             if mode == "weights123" or w is not None:
-                ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, w=w)
                 if ev["c"] > 0:
                     ev["window_fraction"] = window_fraction(law, ev["c_cert"], w, 30000)
                     X = samples(law, 30000, np.random.default_rng(301))
@@ -187,8 +191,10 @@ def control2(seeds, full=False):
             Fv, M = vertices_cert(cfg, tb), mesh(law)
             for nb in ("DeePC", "sat"):
                 R = None if nb == "DeePC" else net(cfg, cfg.v, s, (), 1)
-                w = design_weights(law, tb["f"], Fv, R, 60000, full=True)[0] if full else None
-                ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, M, cs, None if full else a0, w)
+                for w, _, _ in proposals(f"ceiling2|{s}|{nb}|{v:.9g}" if full else None, lambda: design_weights(law, tb["f"], Fv, R, 60000, full=True) if full else (None, 0.0)):
+                    ev = ve.evaluate(law, regions_of(R, law), ve.domain(cfg, tb["f"], cs, w), Fv, p, M, cs, None if full else a0, w)
+                    if ev["c"] > 0:
+                        break
                 X, DW = samples(law, 60000, np.random.default_rng(301)), np.diag(np.tile(cfg.weights_W, 2)) if w is None else w
                 X = X[U_fun(law, w)(X) <= ev["c_cert"]][:10000]
                 rs = np.array(p.map(t_qp, [(cs, DW, ev["c_cert"], R, X[i:i + 500], Fv[np.random.default_rng(i).integers(0, len(Fv), len(X[i:i + 500]))]) for i in range(0, len(X), 500)]))

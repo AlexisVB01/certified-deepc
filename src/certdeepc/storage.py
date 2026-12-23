@@ -1,4 +1,5 @@
-"""Storage of data, explicit laws and predictor sets in npz files (no pickles)."""
+"""Storage of data, explicit laws and predictor sets in npz files (no pickles), and the memory matrices W of the published certificates."""
+import functools
 import json
 import os
 
@@ -69,6 +70,29 @@ def load_case(path, cfg, build):
             g["active"] = tuple(int(a) for a in g["active"])
     law["regions"] = regs
     return cs, law, (sets or None)
+
+
+@functools.lru_cache(maxsize=1)
+def _published():
+    from .config import ROOT
+    with open(os.path.join(ROOT, "results", "W_published.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def published_W(key):
+    """{"W", "t"} of a certificate that was published with its W (results/W_published.json), or None. With CERTDEEPC_DESIGN=1 (or CERTDEEPC_RECOMPUTE=1) always None: every W is proposed again."""
+    if "1" in (os.environ.get("CERTDEEPC_DESIGN"), os.environ.get("CERTDEEPC_RECOMPUTE")):
+        return None
+    return _published().get(key)
+
+
+def proposals(key, design):
+    """The single rule for W in this repository: (W, t, origin) to verify, in this order. A certificate published with its W keeps it while it is valid; W is designed by eq. (8) only
+    if none was published, or if the published one gives no certificate (the caller stops at the first W that gives one). design() returns (W or None, t, ...)."""
+    q = published_W(key) if key else None
+    if q:
+        yield np.array(q["W"]), q["t"], "published"
+    yield (*design()[:2], "design")
 
 
 def matrices(d, key=""):

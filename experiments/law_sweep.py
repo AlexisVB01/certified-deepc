@@ -10,6 +10,7 @@ from certdeepc.comparison import counterexamples, simulate_from
 from certdeepc.deepc import U_fun, area_X0, state_area, diagnosis, mesh, samples
 from certdeepc.memory_design import design_W
 from certdeepc.plant import simulate_certified
+from certdeepc.storage import proposals
 from certdeepc.laws import max_error, law_of, dead_neurons, numbers, regions_of
 from certdeepc.verification import Domain, evaluate
 from vertex_checks import vertices_cert
@@ -30,14 +31,14 @@ def limited_by(ev):
     return "none" if ev["c"] >= 1e4 else ev["limited_by"]
 
 
-def nominal(p, cfg, cs, law, M, a0, R, kind):
+def nominal(p, cfg, cs, law, M, a0, R, kind, key):
     """Certificate of one law with exact data."""
-    w = None
-    if kind == "full":
-        w, t, _ = design_W(law, cs.f, R, Fv=cs.f[None], full=True, n=40000)
-        if w is None:
+    for w, _, _ in proposals(key if kind == "full" else None, lambda: design_W(law, cs.f, R, Fv=cs.f[None], full=True, n=40000) if kind == "full" else (None, 0.0)):
+        if kind == "full" and w is None:
             return {"c": 0.0, "area": 0.0, "over_X0": 0.0, "limited_by": "without W"}
-    e = evaluate(law, regions_of(R, law), Domain(cfg, cs.f, np.zeros((cfg.D, cfg.D)), w, cs=cs), p, M, cs, a0, True, w)
+        e = evaluate(law, regions_of(R, law), Domain(cfg, cs.f, np.zeros((cfg.D, cfg.D)), w, cs=cs), p, M, cs, a0, True, w)
+        if e["c"] > 0:
+            break
     e["W"], e["limited_by"] = w, limited_by(e)
     if e["c"] > 0:
         Xc = samples_Sc(law, min(e["c_cert"], 1e4), w, 5000)
@@ -60,7 +61,7 @@ def sweep():
             print(k, short(f, ("area_X0", "domain_over_X0")), short(f["diag"], ("regions", "complete", "volume", "volume_sum", "error_V_max", "without_region")), flush=True)
             for nb, q in laws:
                 R = None if q is None else net(cfg, 0.0, None, *q)
-                e = {t: nominal(p, cfg, cs, law, M, a0, R, t) for t in ("kappa", "full")}
+                e = {t: nominal(p, cfg, cs, law, M, a0, R, t, f"law_sweep|{k}|{nb}") for t in ("kappa", "full")}
                 if R is not None:
                     e["error_max"], e["neurons"] = max_error(p, regions_of(R, law), law), dead_neurons(R, law)
                     e["counterexamples"], _ = counterexamples(law, R, tb, cfg.f_true, 100000)

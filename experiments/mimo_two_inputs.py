@@ -1,8 +1,7 @@
 """Two outputs, m = 2 (window in R^8) at 0.1 % and noise ceiling.
-W is only a proposal, verified afterwards: the one stored in results/two_outputs/m6_W.json is used if there is one for the case; otherwise, or with CERTDEEPC_RECOMPUTE set, it is designed by eq. (8).
+W is only a proposal, verified afterwards; it follows the rule of certdeepc.storage.proposals, and 'design' proposes every W again.
 Usage: python mimo_two_inputs.py base [seeds] | ceiling <pct ...> | one <pct> <seed> <law> <net_seed> | design <pct[:seed] ...>
 """
-import json
 import os
 import sys
 import time
@@ -11,14 +10,15 @@ from certdeepc.mimo import two_inputs as mimo2
 from certdeepc.mimo.two_inputs import case2, np, pi_of, net2, regs_of
 import mimo_laws as m3
 from certdeepc.mimo.ellipsoids import DomainE, design_W, evaluate, fraction, pieces
+from certdeepc.storage import proposals
 from mimo_laws import control, save, true_plant
 import multiprocessing as mp
 
 m3.law_of = pi_of
-DESIGN = sys.argv[1:2] == ["design"]                                  # W proposed again instead of the stored one
+DESIGN = sys.argv[1:2] == ["design"] or os.environ.get("CERTDEEPC_DESIGN") == "1"      # every W proposed again
+if DESIGN:
+    os.environ["CERTDEEPC_DESIGN"] = "1"
 LAWS = [("DeePC", None, 0), ("linear", (), 1), ("4x4", (4, 4), 1)]
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "two_outputs", "m6_W.json"), encoding="utf-8") as _f:
-    STORED = json.load(_f)
 
 
 def where_idx(Z, law):
@@ -45,15 +45,17 @@ def certified(pct, s, nb, r, pool, check=True):
     """Certificate of one law at noise pct, with optional checks."""
     cs, law, set_kind = case2(pct, s, pool)
     R, t0 = None if r == 0 else net2((s, nb, dict((a, b) for a, b, _ in LAWS)[nb], r)), time.time()
-    q = None if mimo2.RECOMPUTE or DESIGN else STORED.get(f"{pct:g}|{s}|{nb}|{r}")
-    W, t = (np.array(q["W"]), q["t"]) if q else design_W(law, set_kind, R, n=60000)[:2]
-    tw = time.time() - t0
-    if W is None:
-        return {"c": 0.0, "limited_by": "without W", "fraction": 0.0}
-    regs, dm = regs_of(R, law), DomainE(cs.cfg, set_kind, W, cs)
-    rs = pieces(law, regs, dm, diagonal=R is None)
-    e = evaluate(law, regs, dm, pool, rs=rs)
-    e.update({"W": W, "t": t, "time_W_s": round(tw, 1), "time_total_s": round(time.time() - t0, 1), "eigval_min_W": float(np.linalg.eigvalsh(W).min())})
+    regs = regs_of(R, law)
+    for W, t, origin in proposals(f"m6|{pct:g}|{s}|{nb}|{r}", lambda: design_W(law, set_kind, R, n=60000)):
+        tw = time.time() - t0
+        if W is None:
+            return {"c": 0.0, "limited_by": "without W", "fraction": 0.0}
+        dm = DomainE(cs.cfg, set_kind, W, cs)
+        rs = pieces(law, regs, dm, diagonal=R is None)
+        e = evaluate(law, regs, dm, pool, rs=rs)
+        if e["c"] > 0:
+            break
+    e.update({"W": W, "t": t, "W_from": origin, "time_W_s": round(tw, 1), "time_total_s": round(time.time() - t0, 1), "eigval_min_W": float(np.linalg.eigvalsh(W).min())})
     e["fraction"] = fraction(law, e["c_cert"], W)[0] if e["c"] > 0 else 0.0
     if e["c"] > 0:
         e["true_plant"] = true_plant(cs.cfg, law, R, W, e["c_cert"])
@@ -86,7 +88,7 @@ def run(name, cases, check):
 if __name__ == "__main__":
     if sys.argv[1] == "one":
         run("m6_one", [(float(sys.argv[2]), int(sys.argv[3]), sys.argv[4], int(sys.argv[5]))], False)
-    elif DESIGN:
+    elif sys.argv[1] == "design":
         run("m6_design", [(float(v.split(":")[0]), s, nb, r) for v in sys.argv[2:] for s in ([int(v.split(":")[1])] if ":" in v else [401, 402, 403]) for nb, _, r in LAWS], False)
     elif sys.argv[1] == "base":
         ss = [int(x) for x in sys.argv[2:]] or [401, 402, 403]
