@@ -303,8 +303,6 @@ def nets():
                     for q in C.NET_SEEDS:
                         R = net2(cfg, s, nb, q)
                         e = measure(p, cfg, cs, law, tb, Fv, R, "full", "vertices", M, a0 if v == 0.004 else None)
-                        if v > 0.004:                               # W proposed also from the samples with V <= 40; the larger certified set is kept
-                            e = max(e, measure(p, cfg, cs, law, tb, Fv, R, "full", "vertices", M, c_max=40.0), key=lambda x: x["area"])
                         if e["c"] > 0:
                             w = e["W"]
                             e["true_plant"] = simulate_certified(cfg, samples_Sc(law, e["c_cert"], w, 10000), law_of(R, law), U_fun(law, w), e["c_cert"])
