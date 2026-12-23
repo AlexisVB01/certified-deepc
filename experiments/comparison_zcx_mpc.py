@@ -1,13 +1,13 @@
 """Comparisons: (a) piecewise-quadratic V with the predictor set, (b) Theorem 1 of Zhang-Coulson-Xu (minimum trace and maximum area) with and without bounds,
-(c) our certificate without bounds, violations on the true plant, and (d) MPC with the estimated model.
-Usage: python comparison_zcx_mpc.py [quadratic] [zcx] [nobounds] [mpc]   (CERTDEEPC_MARGIN_ZCX sets the margin, default 1e-7)
+(c) our certificate without bounds, violations on the true plant, (d) MPC with the estimated model and (e) quadratic and piecewise-quadratic functions synthesized with our tests on the laws of (b).
+Usage: python comparison_zcx_mpc.py [quadratic] [zcx] [nobounds] [mpc] [pwq]   (CERTDEEPC_MARGIN_ZCX sets the margin, default 1e-7)
 """
 import os
 import sys
 
 from common import ORDER2, C, case, short, save, np, pool, prepare_all, net, predictor_set_of
 from certdeepc import comparison as co
-from certdeepc.deepc import U_fun, area_X0, explicit_law, mesh, samples
+from certdeepc.deepc import U_fun, area_X0, explicit_law, mesh, samples, state_area
 from certdeepc.optim import cheb, row_norm
 from certdeepc.laws import law_of, regions_of
 from certdeepc.verification import Domain, bound_QP, evaluate
@@ -81,6 +81,23 @@ def mpc(p, cfg, a0):
     return result
 
 
+def synthesized(p, cfg, a0):
+    """Exact data, the three laws of zcx: one quadratic function and a piecewise-quadratic one over the parts of the law, with our tests (Y), (I) and cells."""
+    from certdeepc import pwq
+    result, (cs, law) = {}, case(cfg)
+    dm, Z = Domain(cfg, cs.f, np.zeros((cfg.D, cfg.D)), cs=cs), samples(law, 200000, np.random.default_rng(7))
+    b, d0 = np.floor(Z @ cfg.S_x.T / 0.1).astype(int), state_area(cs, 1e9)[0] / a0
+    n0 = len(np.unique(b, axis=0))
+    for s in C.NET_SEEDS:
+        for mode in ("common", "law"):
+            q = pwq.Synthesis(regions_of(net(cfg, rng_seed=s), law), dm, law["hk"], law["dk"], mode == "common")
+            r = q.solve(samples(law, 1500, np.random.default_rng(3)))
+            m = [pwq.t_validate(x) for x in q.tasks(r["P"])]
+            result[f"s{s}|{mode}"] = e = {"certified": pwq.accepted(m), "margin_min": float(min(m)), "over_X0": d0 * len(np.unique(b[q.value(Z, r["P"]) <= 1], axis=0)) / n0, "P": r["P"]}
+            print(s, mode, {k: x for k, x in e.items() if k != "P"}, flush=True)
+    return result
+
+
 MARGIN = float(os.environ.get("CERTDEEPC_MARGIN_ZCX", co.MARGIN_ZCX))
 
 if __name__ == "__main__":
@@ -90,4 +107,4 @@ if __name__ == "__main__":
     a0 = area_X0(cfg)[0]
     with pool() as p:
         for q in which:
-            save("comparison_" + q + (f"_m{MARGIN:g}" if q == "zcx" else ""), {"area_X0": a0, "res": {"quadratic": quadratic, "zcx": zcx, "nobounds": without_bounds, "mpc": mpc}[q](p, cfg, a0)})
+            save("comparison_" + q + (f"_m{MARGIN:g}" if q == "zcx" else ""), {"area_X0": a0, "res": {"quadratic": quadratic, "zcx": zcx, "nobounds": without_bounds, "mpc": mpc, "pwq": synthesized}[q](p, cfg, a0)})
