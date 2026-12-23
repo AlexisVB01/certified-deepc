@@ -358,7 +358,7 @@ def section_window():
     """Choice of the window length T (Sec. III; App. V)."""
     d, src = load("single_output/lag_selection.json"), "single_output/lag_selection.json"
     ok = [x["T"] == x["ell"] for x in d.values()]
-    check("Sec. III, cases in which the LPs return T = lag", "79 of 79", f"{sum(ok)} of {len(ok)}", src)
+    check("Sec. III, cases in which the LPs return T = lag", "76 of 79", f"{sum(ok)} of {len(ok)}", src)
     top = lambda n: max(float(k.split("|")[1]) for k in d if k.startswith(n))
     check("Sec. III, largest noise tested, order 2 (%)", "20", f"{top('order 2'):g}", src)
     check("Sec. III, largest noise tested, order 3 and two outputs (%)", "10", ",".join(sorted({f"{top(n):g}" for n in ("order 3", "two outputs, m = 1", "two outputs, m = 2")})), src)
@@ -400,6 +400,8 @@ def section_tanks():
     """Quadruple tank at its minimum-phase point (Sec. V, Table II; App. IX)."""
     k = "two_outputs/tanks_minus_Ts30_N10_0.1"
     b, nl, w = load(k + ".json"), load(k + "_nonlinear.json"), load(k + "_pwq.json")
+    r = [e["max_pct_with_T2"] for e in load("two_outputs/tanks_minus_Ts30_rank.json").values()]
+    check("Sec. III, tank, largest noise with the correct T in the rank test (%)", "0.5", rng(min(r), max(r), 1), "two_outputs/tanks_minus_Ts30_rank.json")
     laws = [e for i, e in b.items() if not i.startswith("data")]
     data = [e for i, e in b.items() if i.startswith("data")]
     check("Sec. V, tank, fraction of D certified with U (%)", "40--42", rng(100 * min(e["fraction"] for e in laws), 100 * max(e["fraction"] for e in laws), 0), k + ".json")

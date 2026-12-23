@@ -5,6 +5,7 @@ Usage: python four_tanks.py law <point> <pct> <seed>            explicit law and
        python four_tanks.py base <point> <pct> [seeds]          certificates with U = V + xi'W xi and checks
        python four_tanks.py pwq <point> <pct> <limit in s> [seeds]   synthesized piecewise-quadratic function
        python four_tanks.py nonlinear <point> <pct> [seeds]     closed loop on the nonlinear plant from windows of the certified sets
+       python four_tanks.py rank <point>                        largest noise at which the rank test returns T = 2
 """
 import json
 import multiprocessing as mp
@@ -211,6 +212,21 @@ def nonlinear(point, pct, seeds, n=10000, steps=300):
     m3.save(f"tanks_{'minus' if point == 'P-' else 'plus'}_Ts{TS:g}_N{HORIZON}_{pct:g}_nonlinear", out)
 
 
+def rank_limit(point, seeds=SEEDS):
+    """Largest noise (% of the output bounds) at which the rank test returns the lag, by bisection."""
+    out = {}
+    for s in seeds:
+        lo, hi = 0.1, 1.0
+        for _ in range(12):
+            m = 0.5 * (lo + hi)
+            cfg = config(point, m)
+            U, Y = experiments(cfg)
+            lo, hi = (m, hi) if rank_test(cfg, U, noise(cfg, Y, s))[0] == 2 else (lo, m)
+        out[str(s)] = {"max_pct_with_T2": lo}
+        print(point, s, out[str(s)], flush=True)
+    m3.save(f"tanks_{'minus' if point == 'P-' else 'plus'}_Ts{TS:g}_rank", out)
+
+
 def m3_read(f):
     """Stored result (results of this run first, then the published ones)."""
     from certdeepc.config import ROOT
@@ -222,8 +238,10 @@ def m3_read(f):
 
 
 if __name__ == "__main__":
-    mode, point, pct, rest = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4:]
-    if mode == "law":
+    mode, point, pct, rest = sys.argv[1], sys.argv[2], float((sys.argv[3:] or [0.1])[0]), sys.argv[4:]
+    if mode == "rank":
+        rank_limit(point)
+    elif mode == "law":
         cs, law, sets = case(point, pct, int(rest[0]))
         print(name(point, pct, int(rest[0])), len(law["regions"]), "regions,", len(law["hk"]), "facets,", law["closure"], [(q["vertices"], q["L"], q["f0_inside"]) for q in sets])
     elif mode == "base":

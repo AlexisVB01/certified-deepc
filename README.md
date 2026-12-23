@@ -94,7 +94,7 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | Table II | `audit_checks.py regions`, `law_size.py nets`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
 | Two outputs, m = 1 (App. IX) | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |
 | Two outputs, m = 2 (App. IX) | `mimo_two_inputs.py base`, `mimo_two_inputs.py ceiling <pct ...>` | `two_outputs/m6_*.json` |
-| Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
+| Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`, `four_tanks.py rank P-`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
 | ReLU networks | `memory_matrix.py nets`, `network_deviation.py` | `single_output/w1_nets.json`, `siso_deviation_Sc.json` |
 | Other proposals of W (App. IV) | `memory_matrix.py nets design`, `mimo_two_inputs.py design 0.6:401 1.1`, every script with `CERTDEEPC_DESIGN=1`, `sensitivity_W.py` | `redesign.json`, `single_output/w_sensitivity.json`, `w1_nets_design.json`, `two_outputs/m6_design.json` |
 | What the law decides, nine plants, scaled gains (Sec. V; App. X), cost (App. VI) | `law_sweep.py`, `closed_loop_cost.py`, `audit_checks.py rho` | `single_output/law_sweep.json`, `cost_loop.json`, `gaps_rho_2.json` |
