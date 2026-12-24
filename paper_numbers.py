@@ -387,7 +387,7 @@ def section_candidates():
     check("Sec. V, parts of the DeePC law, m=2, 0.1 %", "240--708", rng(min(e["parts"] for e in d[:3]), max(e["parts"] for e in d[:3]), 0), src.format("two_outputs_2", "pwq"))
     check("Sec. V, PWQ function, DeePC law, m=2, syntheses that end within the limit", "0", str(sum(e["finished"] for e in d)), src.format("two_outputs_2", "pwq"))
     v = [e["ellipsoid"]["time_verification_s"] for e in get("two_outputs_2", "U", "0.10", "DeePC")]
-    check("Sec. V, U, DeePC law, m=2, CPU time of the verification (s)", "366--677", rng(min(v), max(v), 0), src.format("two_outputs_2", "U"))
+    check("Sec. V, U, DeePC law, m=2, CPU time of the verification (s)", "382--719", rng(min(v), max(v), 0), src.format("two_outputs_2", "U"))
     x, q = load("single_output/pwq_exact_maximum_two_outputs.json"), "single_output/pwq_exact_maximum_two_outputs.json"
     c = [f"{e_}|{k}" for e_ in ("two_outputs_2",) for k, e in load(src.format(e_, "pwq")).items() if e["certified"]]
     done = {f"{k.split('|')[0]}|{float(k.split('|')[1]):.2f}|{k.split('|')[2]}|{k.split('|')[3]}" for k in x}
