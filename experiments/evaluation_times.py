@@ -1,6 +1,6 @@
 """Evaluation of the explicit DeePC law (search over the regions and binary search tree) against the saturated linear law and the 4x4 network: time per step (one thread, same CPU), operations and stored numbers.
-Order 2 and order 3 at 0.1 % (realization 401), two inputs and two outputs at 0.1 % (realization 401).
-Usage: python evaluation_times.py [order2] [order3] [two_outputs]
+Order 2 and order 3 at 0.1 % (realization 401), two inputs and two outputs and quadruple tank (without network) at 0.1 % (realization 401).
+Usage: python evaluation_times.py [order2] [order3] [two_outputs] [tank]
 """
 import os
 import sys
@@ -18,12 +18,14 @@ ROUNDS, N_X = 5, 4000
 
 def pieces(n=20000):
     """Regions, affine pieces and distance to the saturated gain of the region of the origin, for every realization at 0.1 % (order 2 also with exact data)."""
+    import four_tanks
     from certdeepc.mimo import two_inputs as t2
     o3, r = {"use_hull": False}, {}
     laws = {"order2|exact": lambda: case(ORDER2(), 0.0, None)[1]}
     laws.update({f"order2|{s}": lambda s=s: case(ORDER2(), 0.004, s)[1] for s in C.REALIZATIONS})
     laws.update({f"order3|{s}": lambda s=s: case(ORDER3(), 0.005, s, **o3)[1] for s in (401, 402, 403)})
     laws.update({f"two_outputs|{s}": lambda s=s: t2.case2(0.1, s)[1] for s in (401, 402, 403)})
+    laws.update({f"tank|{s}": lambda s=s: four_tanks.case("P-", 0.1, s)[1] for s in (401, 402, 403)})
     for k, f in laws.items():
         law = f()
         cap, X = law["cfg"].cap, samples(law, n, np.random.default_rng(31))
@@ -45,6 +47,9 @@ def problem(which):
         from certdeepc.mimo import two_inputs as t2
         _, law, _ = t2.case2(0.1, 401)
         return law, {"sat_linear": t2.net2((401, "linear", (), 1)), "4x4": t2.net2((401, "4x4", (4, 4), 1))}
+    if which == "tank":
+        import four_tanks
+        return four_tanks.case("P-", 0.1, 401)[1], {"sat_linear": four_tanks.linear("P-", 401)}
     cfg, v, o = (ORDER2(), 0.004, {}) if which == "order2" else (ORDER3(), 0.005, {"use_hull": False})
     _, law = case(cfg, v, 401, **o)
     return law, {"sat_linear": net(cfg, v, 401, (), 1, **o), "4x4": net(cfg, v, 401, (4, 4), 1, **o)}
@@ -134,7 +139,7 @@ def measure(which):
 
 
 if __name__ == "__main__":
-    result = {q: measure(q) for q in (sys.argv[1:] or ["order2", "order3", "two_outputs"])}
+    result = {q: measure(q) for q in (sys.argv[1:] or ["order2", "order3", "two_outputs", "tank"])}
     if not sys.argv[1:]:
         result["pieces"] = pieces()
     save("evaluation_times", result)

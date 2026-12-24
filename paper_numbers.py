@@ -404,18 +404,24 @@ def section_tanks():
     check("Sec. III, tank, largest noise with the correct T in the rank test (%)", "0.5", rng(min(r), max(r), 1), "two_outputs/tanks_minus_Ts30_rank.json")
     laws = [e for i, e in b.items() if not i.startswith("data")]
     data = [e for i, e in b.items() if i.startswith("data")]
-    check("Sec. V, tank, fraction of D certified with U (%)", "40--42", rng(100 * min(e["fraction"] for e in laws), 100 * max(e["fraction"] for e in laws), 0), k + ".json")
+    check("Sec. V, tank, fraction of D certified with U (%)", "39--47", rng(100 * min(e["fraction"] for e in laws), 100 * max(e["fraction"] for e in laws), 0), k + ".json")
     p = [e for i, e in w.items() if i.endswith("|linear")]
-    check("Sec. V, tank, saturated linear law, fraction of D certified with a PWQ function (%)", "95", rng(100 * min(e["window_fraction"] for e in p), 100 * max(e["window_fraction"] for e in p), 0), k + "_pwq.json")
+    check("Sec. V, tank, saturated linear law, fraction of D certified with a PWQ function (%)", "94--95", rng(100 * min(e["window_fraction"] for e in p), 100 * max(e["window_fraction"] for e in p), 0), k + "_pwq.json")
     check("Sec. V, tank, nonlinear model, violations", "0", sum(e["violate"] for e in nl.values()), k + "_nonlinear.json")
     check("Sec. V, tank, nonlinear model, largest equation error (% of y_max)", "8.5", fmt(100 * max(e["equation_error_max"] for e in nl.values()), 1), k + "_nonlinear.json")
     bound("Sec. V, tank, nonlinear model, trajectories per law", "10^4", min(e["trajectories"] for e in nl.values()), min(e["trajectories"] for e in nl.values()) == 10000 and len(nl) == 6, k + "_nonlinear.json")
     check("Table II, tank, regions of V", "81--93", rng(min(e["regions_V"] for e in data), max(e["regions_V"] for e in data), 0), k + ".json")
     n = [e["outputs"][0]["vertices"] * e["outputs"][1]["vertices"] for e in data]
-    check("Table II, tank, vertices n_q (10^9)", "1.2", rng(min(n) / 1e9, max(n) / 1e9, 1), k + ".json")
-    check("Table II, tank, cells (10^3)", "0.10--0.16", rng(min(e["cells"] for e in laws) / 1e3, max(e["cells"] for e in laws) / 1e3, 2), k + ".json")
-    check("Table II, tank, time per law (s)", "29", rng(min(e["time_total_s"] for e in laws), max(e["time_total_s"] for e in laws), 0), k + ".json")
-    check("Table II, tank, affine pieces of the DeePC law", "0", rng(min(e["parts"] for i, e in w.items() if i.endswith("|DeePC")), max(e["parts"] for i, e in w.items() if i.endswith("|DeePC")), 0), k + "_pwq.json")
+    check("Table II, tank, vertices n_q (10^9)", "1.3--3.1", rng(min(n) / 1e9, max(n) / 1e9, 1), k + ".json")
+    check("Table II, tank, cells (10^3)", "0.08--0.17", rng(min(e["cells"] for e in laws) / 1e3, max(e["cells"] for e in laws) / 1e3, 2), k + ".json")
+    check("Table II, tank, time per law (s)", "14--15", rng(min(e["time_total_s"] for e in laws), max(e["time_total_s"] for e in laws), 0), k + ".json")
+    q = [e for i, e in w.items() if i.endswith("|DeePC")]
+    check("Sec. V, tank, parts of the DeePC law", "158--223", rng(min(e["parts"] for e in q), max(e["parts"] for e in q), 0), k + "_pwq.json")
+    check("Sec. V, tank, DeePC law, realizations certified with a PWQ function (of 3)", "2", str(sum(e["certified"] for e in q)), k + "_pwq.json")
+    q = [100 * e["window_fraction"] for e in q if e["certified"]]
+    check("Sec. V, tank, DeePC law, fraction of D certified with a PWQ function (%)", "83--84", rng(min(q), max(q), 0), k + "_pwq.json")
+    q = [e["affine_pieces"] for i, e in load("single_output/evaluation_times.json")["pieces"].items() if i.startswith("tank|")]
+    check("Table II, tank, affine pieces of the DeePC law", "67--77", rng(min(q), max(q), 0), "single_output/evaluation_times.json")
 
 
 def rows_of(name):
