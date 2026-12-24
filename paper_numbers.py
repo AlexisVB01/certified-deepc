@@ -232,7 +232,6 @@ def section_proposals():
     check("App. IV, networks at 3.52 % with a new design of W, certified", "44", str(len(ok)), "single_output/w1_nets_design.json", ARX)
     check("App. IV, their area (% of D)", "66--83", rng(100 * min(ok), 100 * max(ok), 0), "single_output/w1_nets_design.json", ARX)
     check("App. IV, m=2 at 1.1 % with a new design of W, smallest fraction", "0.295", fmt(min(e["fraction"] for k, e in load("two_outputs/m6_design.json").items() if k.startswith("1.1|")), 3), "two_outputs/m6_design.json", ARX)
-    check("App. IV, DeePC online with the diagonal W, certified (of 5)", "3", str(sum(e["certified"] for k, e in load("single_output/online_noise.json").items() if "DeePC" in k)), "single_output/online_noise.json", ARX)
 
 
 def section_true_plant():

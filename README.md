@@ -25,10 +25,10 @@ There are three levels, from seconds to days.
 **Level 1: numbers of the paper from the stored results (seconds).**
 
 ```
-python paper_numbers.py            # all the numbers; "python paper_numbers.py L-CSS" or "arXiv" for one version
+python paper_numbers.py L-CSS      # the letter; "arXiv" for the extended version, no argument for both
 ```
 
-Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.321"); they are checked as bounds.
+Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both`, `L-CSS` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.321"); they are checked as bounds.
 
 **Level 2: certificates re-run from the stored laws (minutes).**
 
@@ -37,6 +37,7 @@ cd experiments
 python reverify.py two_outputs     # one realization, three laws, about 1 min
 python reverify.py order3          # one realization, ten certificates, about 7 min
 python reverify.py order2          # all 60 certificates of Table I at 0.1 %, about 4 min
+python reverify.py tanks           # quadruple tank, one realization, two laws, about 1 min
 ```
 
 The explicit laws, data and predictor sets are loaded from `results/laws` (npz files; networks as JSON) and every certificate is computed again. The script compares the certified level, the certified area or fraction of the domain and the lower bound kappa' with the stored results and fails if a relative difference exceeds 1e-3.
@@ -53,7 +54,7 @@ The certificates rest on LPs, SDPs and a QP solved in floating point, and the no
 
 **Which W is used.** W is proposed offline by an SDP; the certificate is the verification with W fixed; all the W used are in the repository. `design_W` solves the SDP with the windows of the whole domain and, if it is infeasible, with those with V <= c_v for c_v = 60, 40, 25, 15, 10, 6, 3; the first W found is kept, without looking at the set that it certifies. One rule holds for every certificate (`certdeepc.storage.proposals`): a certificate published in the first version of the results (commit aa418ff) with its W, now in `results/W_published.json`, keeps this W while it is still valid with the complete explicit laws; W is designed again only if none was stored or if the stored one gives no certificate. With `CERTDEEPC_DESIGN=1` every W is designed again.
 
-New designs under this rule: the ceilings of order 2 with an optimized diagonal W (same figures) and with the full W and the ellipsoid (2.90 %; 3.15 % in the first version, whose W had not been stored), DeePC with online noise in order 2 (now with the full W, as the other laws: 5 of 5 realizations; with the standard diagonal W, 3 of 5, `online_noise.json`), and the experiments that were not in the first version.
+New designs under this rule: the ceilings of order 2 with an optimized diagonal W (same figures) and with the full W and the ellipsoid (2.90 %; 3.15 % in the first version, whose W had not been stored), DeePC with online noise in order 2 (now with the full W, as the other laws: 5 of 5 realizations; the first version used the standard diagonal W and the incomplete laws, 3 of 5; with the complete laws the diagonal W also gives 5 of 5, `online_noise.json`), and the experiments that were not in the first version.
 
 **How many W were tried.** No W was chosen by the size of the set that it certifies, but the rule was fixed after every W had been designed again with the complete laws, so it was adopted knowing both results. `results/redesign.json` has the new designs, with their W, and `sensitivity_W.py` compares them with the ones in force:
 
@@ -69,7 +70,7 @@ The number of sampled windows also changes W: 4e4 in Table I, 6e4 in the amount 
 
 **Certified fractions.** The total is always the whole domain, computed with the complete laws. Areas in percent of the domain are counted on a grid of side 0.1 of the state plane with 2e5 sampled windows; `area_exact` in `w1_nets.json` is the same ratio computed by SOCPs. Areas relative to X_0 are exact (SOCPs), except in `candidate_costs.py`, where both candidates are measured on the grid.
 
-The two-output laws for noise levels other than 0.1 % (373 MB) are not in this repository. They are archived on Zenodo (DOI: to be added); unpack them into `zenodo/laws/two_outputs` to skip their recomputation.
+`results/laws` has the laws of order 2 with exact data and at 0.1 % (at other noise levels they are computed in seconds), those of order 3, the two-output laws with m = 1 at 0.1 % and the quadruple tank at 0.1 % (realization 401). The other two-output laws (m = 2, m = 1 at other noise levels, and realizations 402 and 403 of the tank; 406 MB) are not in this repository. They are archived on Zenodo (DOI: to be added); unpack them into `zenodo/laws/two_outputs` to skip their recomputation.
 
 ## Environment of the paper
 

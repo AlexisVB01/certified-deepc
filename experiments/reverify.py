@@ -1,7 +1,7 @@
 """Level-2 reproduction: re-run the certificates from the stored laws (results/laws) and the stored W (results/W_published.json) and compare them with the stored results.
 
-Usage: python reverify.py order2|order3|two_outputs
-The two-output part runs with one BLAS thread, as in the paper.
+Usage: python reverify.py order2|order3|two_outputs|tanks
+The parts with two outputs run with one BLAS thread, as in the paper.
 """
 import json
 import multiprocessing as mp
@@ -9,7 +9,7 @@ import os
 import sys
 import time
 
-if sys.argv[1:] == ["two_outputs"]:
+if sys.argv[1:] in (["two_outputs"], ["tanks"]):
     for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[_v] = "1"
 from common import C, ORDER2, ORDER3, case, net, pool, predictor_set_of
@@ -81,11 +81,20 @@ def two_outputs(report, s=401):
             compare(f"two_outputs {s}|{nb}|{r}", e, ref[f"{s}|{nb}|{r}"], report)
 
 
+def tanks(report, s=401):
+    """Quadruple tank at its minimum-phase point, one realization at 0.1 % noise: DeePC and saturated linear law."""
+    import four_tanks as ft
+    ref = stored("two_outputs", f"tanks_minus_Ts{ft.TS:g}_N{ft.HORIZON}_0.1.json")
+    with mp.Pool(8) as p:
+        for nb in ft.LAWS_T:
+            compare(f"tanks {s}|{nb}", ft.certified("P-", 0.1, s, nb, p), ref[f"{s}|{nb}"], report)
+
+
 if __name__ == "__main__":
     if not os.path.isdir(os.path.join(C.ROOT, "results", "laws")) or os.environ.get("CERTDEEPC_RECOMPUTE") == "1":
         sys.exit("reverify.py needs the stored laws in results/laws (and CERTDEEPC_RECOMPUTE unset)")
     report, t0 = [], time.time()
-    {"order2": order2, "order3": order3, "two_outputs": two_outputs}[sys.argv[1]](report)
+    {"order2": order2, "order3": order3, "two_outputs": two_outputs, "tanks": tanks}[sys.argv[1]](report)
     bad = [r for r in report if not r["ok"]]
     print(f"{len(report)} certificates, {len(bad)} mismatches, max rel_diff {max(r['rel_diff'] for r in report):.2e}, {time.time() - t0:.0f} s")
     sys.exit(1 if bad else 0)
