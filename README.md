@@ -7,7 +7,7 @@ There are two versions of the paper, with the same results and proofs:
 - letter: submitted to the IEEE Control Systems Letters (link: to be added);
 - extended version, with additional experiments and implementation details in the appendices: arXiv (link: to be added).
 
-Release v1.0.0 has all the results of the letter. A few results that appear only in the appendices of the extended version (`realizations_area.json`, `curve_order2.json`, `curve_order3.json`, `laws_fresh.json`, `coverage_laws.json`, `pwq_maximum.json`, `redesign.json`, `w_sensitivity.json`, `w1_nets_design.json`, `m6_design.json` and `paper_tables_arxiv.json`) are added in the next release; the scripts that produce them are already here.
+Release v1.0.0 has all the results of the letter. A few results that appear only in the appendices of the extended version (`realizations_area.json`, `curve_order2.json`, `curve_order3.json`, `laws_fresh.json`, `coverage_laws.json`, `pwq_maximum.json`, `w_sensitivity.json`, `w1_nets_design.json`, `m6_design.json` and `paper_tables_arxiv.json`) are added in the next release; the scripts that produce them are already here.
 
 ## Install
 
