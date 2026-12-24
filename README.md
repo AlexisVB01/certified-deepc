@@ -91,7 +91,7 @@ The two-output laws for noise levels other than 0.1 % (373 MB) are not in this r
 | Table I, noise ceilings | `memory_matrix.py ceiling2 <kappa\|diag\|full> <ellipsoid\|vertices>`, `vertex_checks.py ceiling2 <seed> full`, `memory_matrix.py table3 <v> ...` | `single_output/w1_ceiling2_*.json`, `vertices_ceiling2_*.json`, `w1_table3_*.json` |
 | Table I, summary | `memory_matrix.py summary` | `single_output/w1_summary_3.json` |
 | kappa' and lambda_min(W) | `memory_matrix.py eigval`, `memory_matrix.py nets` | `single_output/w1_eigvals.json`, `w1_nets.json` |
-| Table II | `audit_checks.py regions`, `law_size.py nets`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
+| Table II | `audit_checks.py regions`, `law_size.py nets 2n5 2n10 2n20 2n30 3n7 3n10 3n20 3n30` with `CERTDEEPC_NOISE=1`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
 | Two outputs, m = 1 (App. IX) | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |
 | Two outputs, m = 2 (App. IX) | `mimo_two_inputs.py base`, `mimo_two_inputs.py ceiling <pct ...>` | `two_outputs/m6_*.json` |
 | Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`, `four_tanks.py rank P-`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
