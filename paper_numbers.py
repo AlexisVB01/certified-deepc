@@ -195,7 +195,7 @@ def section_table2():
     t2s, t3s, t6s = [e["time_s"] for e in e2], [e["time_s"] / 60 for e in e3], [e["time_total_s"] for e in e6]
     check("Table II, time per law, order 2 (s)", "2--3", rng(min(t2s), max(t2s), 0), "single_output/w1_table2.json")
     check("Table II, time per law, order 3 (min)", "2--4", rng(min(t3s), max(t3s), 0), "single_output/w1_table3_v0.005_*.json")
-    check("Table II, time per law, two outputs (s)", "57--97", rng(min(t6s), max(t6s), 0), "two_outputs/m6_base.json")
+    check("Table II, time per law, two outputs (s)", "58--100", rng(min(t6s), max(t6s), 0), "two_outputs/m6_base.json")
 
 
 def section_laws():
