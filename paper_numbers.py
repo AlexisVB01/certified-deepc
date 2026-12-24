@@ -15,8 +15,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SEEDS2, SEEDS3 = (401, 402, 403, 404, 405), (401, 402, 403)
 ROWS = []
 ARX = "arXiv"
-with open(os.path.join(ROOT, "results", "paper_tables_arxiv.json"), encoding="utf-8") as _f:
-    TABLES = json.load(_f)                                          # rows of the tables of the extended version, as printed there
 
 
 def load(name):
@@ -48,7 +46,7 @@ def check(where, paper, value, source, version="both"):
 
 def bound(where, paper, value, ok, source, version="both"):
     """Record a bound stated in the paper (ok: the stored value satisfies it)."""
-    ROWS.append((where, paper, value, source, bool(ok), version))
+    ROWS.append((where, paper, str(value), source, bool(ok), version))
 
 
 def mimo_ceiling(files, prefix_ok=lambda k: True):
@@ -342,16 +340,21 @@ def section_synthesized():
     us = [e["area"] for k, e in load("single_output/w1_plant.json").items() if k.startswith("2|") and k.endswith("|sat")]
     check("Sec. V, U for the same law, order 2, 3.52 %, area (% of D)", "76--79", rng(100 * min(us), 100 * max(us), 0), "single_output/w1_plant.json", ARX)
     check("Sec. V, PWQ function, order 3, 0.1 %, fraction of D (%)", "83", rng(100 * min(e["window_fraction"] for e in w3), 100 * max(e["window_fraction"] for e in w3), 0), s3)
+    w4 = get(p3c, 0.025, "sat", "law")
+    check("Sec. V, PWQ function, order 3, realizations certified at 0.5 %", "3", str(sum(e["certified"] for e in w4)), s3)
+    check("Sec. V, PWQ function, order 3, 0.5 %, fraction of D (%)", "57--62", rng(100 * min(e["window_fraction"] for e in w4), 100 * max(e["window_fraction"] for e in w4), 0), s3, ARX)
+
+
+def section_maximum():
+    """Synthesized functions with one output: maximum over the whole interval of the next output (App. VIII)."""
+    files = [load(f"single_output/{f}.json") for f in ("pwq_order2", "pwq_order3", "pwq_ceiling3")]
     mx, src = load("single_output/pwq_maximum.json"), "single_output/pwq_maximum.json"
-    n = sum(e["certified"] for d in (p2, p3, p3c) for k, e in d.items() if not k.startswith("0|"))
+    n = sum(e["certified"] for d in files for k, e in d.items() if not k.startswith("0|"))
     pq = [e for k, e in mx.items() if not k.endswith("|common")]
     inner = [e for e in pq if e["interior_maximum"] > 0]
     check("App. VIII, certificates with noise maximized over the whole interval of y", str(n), str(len(mx)), src, ARX)
     check("App. VIII, increases of the synthesized functions at the exact maximum over y", "0", str(sum(e["increases"] for e in mx.values())), src, ARX)
     bound("App. VIII, PWQ functions whose maximum over y is not at an end", "> 0", f"{len(inner)} of {len(pq)}", len(inner) > 0, src, ARX)
-    w4 = get(p3c, 0.025, "sat", "law")
-    check("Sec. V, PWQ function, order 3, realizations certified at 0.5 %", "3", str(sum(e["certified"] for e in w4)), s3)
-    check("Sec. V, PWQ function, order 3, 0.5 %, fraction of D (%)", "57--62", rng(100 * min(e["window_fraction"] for e in w4), 100 * max(e["window_fraction"] for e in w4), 0), s3, ARX)
 
 
 def section_window():
@@ -430,7 +433,7 @@ def section_tanks():
 
 def rows_of(name):
     """Rows of a table of the extended version as printed there: {row label: cells}."""
-    return TABLES[name]
+    return load("paper_tables_arxiv.json")[name]
 
 
 def table(where, name, computed, source):
@@ -516,9 +519,16 @@ def section_tables_arxiv():
 
 
 def main():
-    for f in (section_method, section_nominal, section_table1, section_two_outputs, section_table2, section_laws, section_proposals, section_true_plant, section_comparisons, section_coverage, section_synthesized, section_window, section_candidates, section_tanks, section_tables_arxiv):
+    version = sys.argv[1] if len(sys.argv) > 1 else None
+    if version not in (None, "L-CSS", ARX):
+        sys.exit("usage: python paper_numbers.py [L-CSS | arXiv]")
+    for f in (section_method, section_nominal, section_table1, section_two_outputs, section_table2, section_laws, section_true_plant, section_comparisons, section_coverage, section_synthesized, section_window, section_candidates, section_tanks):
         f()
-    rows = [r for r in ROWS if len(sys.argv) < 2 or r[5] in ("both", sys.argv[1])]
+    if version != "L-CSS":
+        section_proposals()
+        section_maximum()
+        section_tables_arxiv()
+    rows = [r for r in ROWS if version is None or r[5] in ("both", version)]
     w = max(len(r[0]) for r in rows)
     for where, paper, value, source, ok, version in rows:
         print(f"{'ok ' if ok else 'BAD'} {version:5s} {where:{w}s}  paper {paper:>18s}  results {value:>18s}  {source}")
