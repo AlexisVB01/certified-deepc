@@ -88,6 +88,9 @@ def section_method():
 
 
 def section_nominal():
+    k = load("single_output/w1_leak.json")
+    k = [k[o] for o in ("order2", "order3")]
+    check("Sec. V, plant matrices set to NaN: largest change of W, of the gain and of c", "0", f"{max(max(e['diff_W'], e['diff_k'], e['diff_c']) for e in k):g}", "single_output/w1_leak.json")
     n = load("single_output/nominal.json")
     check("Sec. V, area of X_0", "38.20", fmt(n["area_X0"], 2), "single_output/nominal.json")
     check("Sec. V, D over X_0, exact data", "0.698", fmt(n["domain_over_X0"], 3), "single_output/nominal.json")
@@ -362,6 +365,10 @@ def section_window():
     ok = [x["T"] == x["ell"] for x in d.values()]
     check("Sec. III, cases in which the LPs return T = lag", "76 of 79", f"{sum(ok)} of {len(ok)}", src)
     top = lambda n: max(float(k.split("|")[1]) for k in d if k.startswith(n))
+    low = {n: max(float(k.split("|")[1]) for k, x in d.items() if k.startswith(n) and x["T"] == x["ell"]) for n in ("order 2", "order 3", "two outputs, m = 1", "two outputs, m = 2", "quadruple tank")}
+    check("Sec. III, largest tested noise with T = lag, tank (%)", "5", f"{low['quadruple tank']:g}", src)
+    bound("Sec. III, largest tested noise with T = lag, other examples (%), at least", "10", f"{min(x for n, x in low.items() if n != 'quadruple tank'):g}", min(x for n, x in low.items() if n != "quadruple tank") >= 10, src)
+    check("Sec. III, values of T different from the lag returned (none returned counts as no answer)", "0", str(sum(x["T"] not in (0, None, x["ell"]) for x in d.values())), src)
     check("Sec. III, largest noise tested, order 2 (%)", "20", f"{top('order 2'):g}", src)
     check("Sec. III, largest noise tested, order 3 and two outputs (%)", "10", ",".join(sorted({f"{top(n):g}" for n in ("order 3", "two outputs, m = 1", "two outputs, m = 2")})), src)
     a, src = load("single_output/lag_too_short.json"), "single_output/lag_too_short.json, lag_too_short_two_outputs.json"
