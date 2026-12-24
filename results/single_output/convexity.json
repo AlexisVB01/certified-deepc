@@ -3,108 +3,108 @@
  "res": {
   "401": {
    "V": {
-    "pairs": 99998,
-    "without_V": 2,
-    "max_excess": -1.575095609496202e-11,
-    "max_excess_rel": -1.0493130776487921e-12,
+    "pairs": 100000,
+    "without_V": 0,
+    "max_excess": -1.5779377804392425e-11,
+    "max_excess_rel": -1.0511080074454616e-12,
     "violate_1e-6": 0
    },
    "U": {
-    "pairs": 99998,
-    "without_V": 2,
-    "max_excess": -2.2311041902867146e-11,
-    "max_excess_rel": -1.2723583282307388e-12,
+    "pairs": 100000,
+    "without_V": 0,
+    "max_excess": -2.233591089861875e-11,
+    "max_excess_rel": -1.2736683598604715e-12,
     "violate_1e-6": 0
    },
    "QP": {
     "pairs": 2000,
-    "max_excess_rel": -2.0507256706090546e-11
+    "max_excess_rel": -2.050781425133404e-11
    },
-   "H_min_eigval": 0.004603357925286449
+   "H_min_eigval": 0.004602940045982228
   },
   "402": {
    "V": {
-    "pairs": 99998,
-    "without_V": 2,
-    "max_excess": -1.55981894067736e-11,
-    "max_excess_rel": -1.0396121606045759e-12,
+    "pairs": 100000,
+    "without_V": 0,
+    "max_excess": -1.56017421204524e-11,
+    "max_excess_rel": -1.0398033088596556e-12,
     "violate_1e-6": 0
    },
    "U": {
-    "pairs": 99998,
-    "without_V": 2,
-    "max_excess": -2.2154722500999924e-11,
-    "max_excess_rel": -1.2637437329773177e-12,
+    "pairs": 100000,
+    "without_V": 0,
+    "max_excess": -2.2161827928357525e-11,
+    "max_excess_rel": -1.264102527950625e-12,
     "violate_1e-6": 0
    },
    "QP": {
     "pairs": 2000,
-    "max_excess_rel": -2.044625595481439e-11
+    "max_excess_rel": -2.0446291318098378e-11
    },
-   "H_min_eigval": 0.004599073371722887
+   "H_min_eigval": 0.004603137954689188
   },
   "403": {
    "V": {
-    "pairs": 99999,
-    "without_V": 1,
-    "max_excess": -1.5630163829882804e-11,
-    "max_excess_rel": -1.041385057095479e-12,
+    "pairs": 100000,
+    "without_V": 0,
+    "max_excess": -1.55981894067736e-11,
+    "max_excess_rel": -1.0392547135219773e-12,
     "violate_1e-6": 0
    },
    "U": {
-    "pairs": 99999,
-    "without_V": 1,
-    "max_excess": -2.2186696924109128e-11,
-    "max_excess_rel": -1.2652900663254163e-12,
+    "pairs": 100000,
+    "without_V": 0,
+    "max_excess": -2.2154722500999924e-11,
+    "max_excess_rel": -1.263466592824222e-12,
     "violate_1e-6": 0
    },
    "QP": {
     "pairs": 2000,
-    "max_excess_rel": -2.0502799371514165e-11
+    "max_excess_rel": -2.0501650810671014e-11
    },
-   "H_min_eigval": 0.004603284595552528
+   "H_min_eigval": 0.0045051550089036385
   },
   "404": {
    "V": {
     "pairs": 100000,
     "without_V": 0,
-    "max_excess": -1.5834444866413833e-11,
-    "max_excess_rel": -1.0550483456179094e-12,
+    "max_excess": -1.575273245180142e-11,
+    "max_excess_rel": -1.0496040167769688e-12,
     "violate_1e-6": 0
    },
    "U": {
     "pairs": 100000,
     "without_V": 0,
-    "max_excess": -2.2392754317479557e-11,
-    "max_excess_rel": -1.2772208676201119e-12,
+    "max_excess": -2.2311041902867146e-11,
+    "max_excess_rel": -1.2725602411736845e-12,
     "violate_1e-6": 0
    },
    "QP": {
     "pairs": 2000,
-    "max_excess_rel": -2.0470260229289195e-11
+    "max_excess_rel": -2.0471022808212712e-11
    },
-   "H_min_eigval": 0.0045952626586077934
+   "H_min_eigval": -0.004481528780139147
   },
   "405": {
    "V": {
     "pairs": 100000,
     "without_V": 0,
-    "max_excess": -1.560884754781e-11,
-    "max_excess_rel": -1.0395055398413106e-12,
+    "max_excess": -1.56017421204524e-11,
+    "max_excess_rel": -1.0390292726955904e-12,
     "violate_1e-6": 0
    },
    "U": {
     "pairs": 100000,
     "without_V": 0,
-    "max_excess": -2.2168933355715126e-11,
-    "max_excess_rel": -1.2638356277299681e-12,
+    "max_excess": -2.2161827928357525e-11,
+    "max_excess_rel": -1.2634275184803096e-12,
     "violate_1e-6": 0
    },
    "QP": {
     "pairs": 2000,
-    "max_excess_rel": -2.0443305358626278e-11
+    "max_excess_rel": -2.044390221843969e-11
    },
-   "H_min_eigval": 0.004603646586404901
+   "H_min_eigval": 0.004538280001575371
   }
  },
  "holds": true

@@ -10,7 +10,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2748,
-   "time_s": 42.0,
+   "time_s": 25.0,
    "hausdorff_qhull": 1.3000676776235366e-12,
    "f0_inside": true
   },
@@ -22,7 +22,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2699,
-   "time_s": 39.3,
+   "time_s": 23.8,
    "hausdorff_qhull": 1.713420909688927e-12,
    "f0_inside": true
   },
@@ -39,7 +39,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 3080,
-   "time_s": 78.5,
+   "time_s": 26.0,
    "hausdorff_qhull": 1.2429218273915223e-12,
    "f0_inside": true
   },
@@ -51,7 +51,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 3061,
-   "time_s": 66.9,
+   "time_s": 25.4,
    "hausdorff_qhull": 1.0379318118624328e-12,
    "f0_inside": true
   },
@@ -68,7 +68,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2047,
-   "time_s": 30.3,
+   "time_s": 14.7,
    "hausdorff_qhull": 1.0834325846025378e-12,
    "f0_inside": true
   },
@@ -80,7 +80,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2004,
-   "time_s": 31.3,
+   "time_s": 14.0,
    "hausdorff_qhull": 1.0924761201513078e-12,
    "f0_inside": true
   },
@@ -97,7 +97,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2842,
-   "time_s": 65.3,
+   "time_s": 25.8,
    "hausdorff_qhull": 1.1454928812354333e-12,
    "f0_inside": true
   },
@@ -109,7 +109,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2694,
-   "time_s": 68.6,
+   "time_s": 23.7,
    "hausdorff_qhull": 1.1022847225139169e-12,
    "f0_inside": true
   },
@@ -126,7 +126,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 3225,
-   "time_s": 66.2,
+   "time_s": 26.6,
    "hausdorff_qhull": 1.1738982670876817e-12,
    "f0_inside": true
   },
@@ -138,7 +138,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 3057,
-   "time_s": 60.0,
+   "time_s": 25.1,
    "hausdorff_qhull": 1.0680260657029348e-12,
    "f0_inside": true
   },
@@ -155,7 +155,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2164,
-   "time_s": 38.5,
+   "time_s": 16.2,
    "hausdorff_qhull": 1.1243552222667308e-12,
    "f0_inside": true
   },
@@ -167,7 +167,7 @@
    "iterations": 1,
    "rows_violated_at_final": 0,
    "vertices_qhull": 2002,
-   "time_s": 33.7,
+   "time_s": 13.9,
    "hausdorff_qhull": 1.0610388404028945e-12,
    "f0_inside": true
   },

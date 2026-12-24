@@ -7,7 +7,7 @@ There are two versions of the paper, with the same results and proofs:
 - letter: submitted to the IEEE Control Systems Letters (link: to be added);
 - extended version, with additional experiments and implementation details in the appendices: arXiv (link: to be added).
 
-Release v1.0.0 has all the results of the letter. A few results that appear only in the appendices of the extended version (`realizations_area.json`, `curve_order2.json`, `curve_order3.json`, `laws_fresh.json`, `coverage_laws.json`, `pwq_maximum.json`, `w_sensitivity.json`, `w1_nets_design.json`, `m6_design.json` and `paper_tables_arxiv.json`) are added in the next release; the scripts that produce them are already here.
+Release v1.0.0 has all the results of the letter. A few results that appear only in the appendices of the extended version (`realizations_area.json`, `curve_order2.json`, `curve_order3.json`, `laws_fresh.json`, `coverage_laws.json`, `pwq_maximum.json`, `w_sensitivity.json`, `w1_nets_design.json`, `m6_design.json`, `paper_tables_arxiv.json`, the ceilings of the realizations 406 to 410 and `figures/curves.pdf`) are added in the next release; the scripts that produce them are already here.
 
 ## Install
 
@@ -93,7 +93,7 @@ The number of sampled windows also changes W: 4e4 in Table I, 6e4 in the amount 
 | Table I, area and fraction at 0.1 % | `memory_matrix.py table2`, `memory_matrix.py table3 0.005 ...` | `single_output/w1_table2.json`, `w1_table3_*.json` |
 | Table I, noise ceilings | `memory_matrix.py ceiling2 <kappa\|diag\|full> <ellipsoid\|vertices>`, `vertex_checks.py ceiling2 <seed> full`, `memory_matrix.py table3 <v> ...` | `single_output/w1_ceiling2_*.json`, `vertices_ceiling2_*.json`, `w1_table3_*.json` |
 | The chain does not read the plant: same W and c with its matrices set to NaN (Sec. V) | `memory_matrix.py leak` | `single_output/w1_leak.json` |
-| Table I, summary | `memory_matrix.py summary` | `single_output/w1_summary_3.json` |
+| Table I, summary | `memory_matrix.py summary` | `single_output/w1_summary.json` |
 | kappa' and lambda_min(W) | `memory_matrix.py eigval`, `memory_matrix.py nets` | `single_output/w1_eigvals.json`, `w1_nets.json` |
 | Table II | `audit_checks.py regions`, `law_size.py nets 2n5 2n10 2n20 2n30 3n7 3n10 3n20 3n30` with `CERTDEEPC_NOISE=1`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
 | Two outputs, m = 1 (App. IX) | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |
@@ -101,7 +101,7 @@ The number of sampled windows also changes W: 4e4 in Table I, 6e4 in the amount 
 | Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`, `four_tanks.py rank P-`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
 | ReLU networks | `memory_matrix.py nets`, `network_deviation.py` | `single_output/w1_nets.json`, `siso_deviation_Sc.json` |
 | Other proposals of W (App. IV) | `memory_matrix.py nets design`, `mimo_two_inputs.py design 0.6:401 1.1`, every script with `CERTDEEPC_DESIGN=1`, `sensitivity_W.py` | `redesign.json`, `single_output/w_sensitivity.json`, `w1_nets_design.json`, `two_outputs/m6_design.json` |
-| What the law decides, nine plants, scaled gains (Sec. V; App. X), cost (App. VI) | `law_sweep.py`, `closed_loop_cost.py`, `audit_checks.py rho` | `single_output/law_sweep.json`, `cost_loop.json`, `gaps_rho_2.json` |
+| What the law decides, nine plants, scaled gains (Sec. V; App. X), cost (App. VI) | `law_sweep.py`, `closed_loop_cost.py`, `audit_checks.py rho` | `single_output/law_sweep.json`, `cost_loop.json`, `gaps_rho.json` |
 | True plant and online noise (Sec. V; App. IX and X) | `memory_matrix.py plant`, `memory_matrix.py online`, `online_noise_dpc.py`, `mimo_online.py <m>` | `single_output/w1_plant.json`, `w1_online.json`, `online_noise.json`, `two_outputs/m7_online_m*.json` |
 | Comparison of formulations with exact data | `comparison_zcx_mpc.py zcx` (margin set by `CERTDEEPC_MARGIN_ZCX`, default 1e-7), `comparison_zcx_mpc.py pwq` | `single_output/comparison_zcx_m1e-07.json`, `comparison_pwq.json` |
 | Least-squares MPC, timings | `comparison_zcx_mpc.py mpc`, `timing.py` | `single_output/comparison_mpc.json`, `cost.json` |

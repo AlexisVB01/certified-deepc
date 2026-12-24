@@ -1,0 +1,182 @@
+{
+ "1.10|402|DeePC": {
+  "law_regions": 277,
+  "regions_V": 277,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 21.02,
+   "time_verification_s": 519.23,
+   "unknowns": 36,
+   "c": 46.413516370679,
+   "cells": 2229,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.36146666666666666
+  }
+ },
+ "1.10|403|DeePC": {
+  "law_regions": 325,
+  "regions_V": 325,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 22.55,
+   "time_verification_s": 758.36,
+   "unknowns": 36,
+   "c": 46.171079400604626,
+   "cells": 3083,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.37261666666666665
+  }
+ },
+ "1.10|402|sat": {
+  "law_regions": 9,
+  "regions_V": 277,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 19.02,
+   "time_verification_s": 821.05,
+   "unknowns": 36,
+   "c": 44.334649867207844,
+   "cells": 3541,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.3388
+  }
+ },
+ "0.10|402|DeePC": {
+  "law_regions": 273,
+  "regions_V": 273,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 12.28,
+   "time_verification_s": 381.64,
+   "unknowns": 36,
+   "c": 52.20217612187331,
+   "cells": 1467,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.46786666666666665
+  }
+ },
+ "1.10|403|sat": {
+  "law_regions": 9,
+  "regions_V": 325,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 19.86,
+   "time_verification_s": 1245.58,
+   "unknowns": 36,
+   "c": 44.364273180641405,
+   "cells": 5797,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.31161666666666665
+  }
+ },
+ "0.10|401|DeePC": {
+  "law_regions": 469,
+  "regions_V": 469,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 18.91,
+   "time_verification_s": 718.67,
+   "unknowns": 36,
+   "c": 53.8704023834822,
+   "cells": 2497,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.47136666666666666
+  }
+ },
+ "0.10|403|DeePC": {
+  "law_regions": 321,
+  "regions_V": 321,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 14.16,
+   "time_verification_s": 511.47,
+   "unknowns": 36,
+   "c": 50.90766860247258,
+   "cells": 2001,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.4557833333333333
+  }
+ },
+ "1.10|401|DeePC": {
+  "law_regions": 487,
+  "regions_V": 487,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 27.47,
+   "time_verification_s": 1496.88,
+   "unknowns": 36,
+   "c": 45.446880187179865,
+   "cells": 4835,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.37651666666666667
+  }
+ },
+ "0.10|402|sat": {
+  "law_regions": 9,
+  "regions_V": 273,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 10.67,
+   "time_verification_s": 552.31,
+   "unknowns": 36,
+   "c": 56.36029387210654,
+   "cells": 2523,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.4933666666666667
+  }
+ },
+ "0.10|403|sat": {
+  "law_regions": 9,
+  "regions_V": 321,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 12.17,
+   "time_verification_s": 711.56,
+   "unknowns": 36,
+   "c": 53.341171031120325,
+   "cells": 3967,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.4759
+  }
+ },
+ "1.10|401|sat": {
+  "law_regions": 9,
+  "regions_V": 487,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 24.72,
+   "time_verification_s": 2086.28,
+   "unknowns": 36,
+   "c": 45.006883932197866,
+   "cells": 8447,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.3537
+  }
+ },
+ "0.10|401|sat": {
+  "law_regions": 9,
+  "regions_V": 469,
+  "ellipsoid": {
+   "certified": true,
+   "time_design_s": 15.86,
+   "time_verification_s": 947.11,
+   "unknowns": 36,
+   "c": 52.61169190919429,
+   "cells": 4533,
+   "limited_by": "Y",
+   "discarded_radius_max": 0.0,
+   "window_fraction": 0.45986666666666665
+  }
+ }
+}

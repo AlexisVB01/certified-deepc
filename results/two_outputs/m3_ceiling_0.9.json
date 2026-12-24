@@ -2,7 +2,7 @@
  "0.9|401": {
   "T_estimated": 2,
   "rank": 16,
-  "regions_V": 17,
+  "regions_V": 21,
   "bounded": true,
   "f0_inside": [
    true,
@@ -12,16 +12,15 @@
    7830,
    7796
   ],
-  "gaps": 0,
   "DeePC": {
-   "c": 53.199689449027446,
-   "c_cert": 52.93369100178231,
+   "c": 53.199689451582664,
+   "c_cert": 52.93369100432475,
    "limited_by": "Y",
-   "fraction": 0.3227,
-   "cells": 119,
+   "fraction": 0.32285,
+   "cells": 131,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 5.3,
+   "time_s": 3.4,
    "eigval_min_W": 0.7080961714668935,
    "W": [
     [
@@ -73,6 +72,8 @@
      7.819985484387688
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -83,14 +84,14 @@
    }
   },
   "linear": {
-   "c": 53.107803283266165,
-   "c_cert": 52.84226426684983,
+   "c": 53.10780328494324,
+   "c_cert": 52.84226426851852,
    "limited_by": "Y",
-   "fraction": 0.3232833333333333,
-   "cells": 135,
+   "fraction": 0.32353333333333334,
+   "cells": 147,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 5.3,
+   "time_s": 3.4,
    "eigval_min_W": 0.7048770936879192,
    "W": [
     [
@@ -142,6 +143,8 @@
      7.704451992332063
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -152,14 +155,14 @@
    }
   },
   "4x4": {
-   "c": 53.221153330381775,
-   "c_cert": 52.95504756372986,
+   "c": 53.2211533288395,
+   "c_cert": 52.955047562195304,
    "limited_by": "Y",
-   "fraction": 0.32276666666666665,
-   "cells": 264,
+   "fraction": 0.3229,
+   "cells": 279,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 9.5,
+   "time_s": 6.5,
    "eigval_min_W": 0.7082569719715935,
    "W": [
     [
@@ -211,6 +214,8 @@
      7.817283399709988
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -224,7 +229,7 @@
  "0.9|402": {
   "T_estimated": 2,
   "rank": 16,
-  "regions_V": 21,
+  "regions_V": 23,
   "bounded": true,
   "f0_inside": [
    true,
@@ -234,16 +239,15 @@
    5477,
    6780
   ],
-  "gaps": 0,
   "DeePC": {
-   "c": 54.94378592001417,
-   "c_cert": 54.6690669904141,
+   "c": 54.94378591842869,
+   "c_cert": 54.66906698883655,
    "limited_by": "Y",
-   "fraction": 0.36501666666666666,
-   "cells": 119,
+   "fraction": 0.3653,
+   "cells": 125,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 5.7,
+   "time_s": 3.5,
    "eigval_min_W": 0.723575380580284,
    "W": [
     [
@@ -295,6 +299,8 @@
      6.985574600481058
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -305,14 +311,14 @@
    }
   },
   "linear": {
-   "c": 54.653696962715294,
-   "c_cert": 54.38042847790172,
+   "c": 54.65369681119484,
+   "c_cert": 54.380428327138866,
    "limited_by": "Y",
-   "fraction": 0.36466666666666664,
-   "cells": 135,
+   "fraction": 0.36496666666666666,
+   "cells": 141,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 5.9,
+   "time_s": 3.7,
    "eigval_min_W": 0.717010904937144,
    "W": [
     [
@@ -364,6 +370,8 @@
      6.914232637192561
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -374,14 +382,14 @@
    }
   },
   "4x4": {
-   "c": 54.923684765429336,
-   "c_cert": 54.649066341602186,
+   "c": 54.92368493711232,
+   "c_cert": 54.64906651242676,
    "limited_by": "Y",
-   "fraction": 0.36418333333333336,
-   "cells": 261,
+   "fraction": 0.36451666666666666,
+   "cells": 273,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 9.9,
+   "time_s": 6.5,
    "eigval_min_W": 0.7224276877852364,
    "W": [
     [
@@ -433,6 +441,8 @@
      6.985640197446167
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -446,7 +456,7 @@
  "0.9|403": {
   "T_estimated": 2,
   "rank": 16,
-  "regions_V": 21,
+  "regions_V": 23,
   "bounded": true,
   "f0_inside": [
    true,
@@ -456,16 +466,15 @@
    4616,
    6805
   ],
-  "gaps": 0,
   "DeePC": {
-   "c": 55.87472310592147,
-   "c_cert": 55.59534949039186,
+   "c": 55.87472310990756,
+   "c_cert": 55.595349494358025,
    "limited_by": "Y",
-   "fraction": 0.37055,
-   "cells": 121,
+   "fraction": 0.37048333333333333,
+   "cells": 133,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 5.6,
+   "time_s": 3.7,
    "eigval_min_W": 0.7504118634865626,
    "W": [
     [
@@ -517,6 +526,8 @@
      7.165206326027665
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -527,14 +538,14 @@
    }
   },
   "linear": {
-   "c": 55.79129071658725,
-   "c_cert": 55.51233426300431,
+   "c": 55.7912907647543,
+   "c_cert": 55.51233431093053,
    "limited_by": "Y",
-   "fraction": 0.36993333333333334,
-   "cells": 137,
+   "fraction": 0.3698,
+   "cells": 149,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 5.9,
+   "time_s": 3.6,
    "eigval_min_W": 0.7470803654158308,
    "W": [
     [
@@ -586,6 +597,8 @@
      7.132060143429664
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,
@@ -596,14 +609,14 @@
    }
   },
   "4x4": {
-   "c": 55.82807094571107,
-   "c_cert": 55.548930590982515,
+   "c": 55.82807094535702,
+   "c_cert": 55.548930590630235,
    "limited_by": "Y",
-   "fraction": 0.3701833333333333,
-   "cells": 551,
+   "fraction": 0.3701333333333333,
+   "cells": 563,
    "fail_without_level": 0,
    "fail_saturated": 0,
-   "time_s": 19.3,
+   "time_s": 13.6,
    "eigval_min_W": 0.7478790672257655,
    "W": [
     [
@@ -655,6 +668,8 @@
      7.121679454309053
     ]
    ],
+   "W_from": "published",
+   "discarded_radius_max": 0.0,
    "true_plant": {
     "trajectories": 10000,
     "U_no_decrease": 0,

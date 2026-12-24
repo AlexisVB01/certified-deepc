@@ -1,0 +1,4793 @@
+{
+ "order 2|0.1|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.023991109154375877
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.017481145345164453
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.01096853527463881
+    ]
+   }
+  },
+  "time_s": 2.9
+ },
+ "order 2|0.1|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.02399527485470347
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.01747752291944063
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.01096741323126968
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|0.1|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.02399519768931028
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.01747985333138895
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.010969983723906777
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|0.1|404": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.023990975997601097
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.01747736732286731
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.010969071308857319
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|0.1|405": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.023998116202631814
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.017473299088882517
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.010968247351761962
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|3.52|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.8638922153732134
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.6364019454668521
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.3965484591513016
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|3.52|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.8693244371210938
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.6317580287631654
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.39513517366436546
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|3.52|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.8690380125093042
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.6346292372773132
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.3984077540767835
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|3.52|404": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.863763886791618
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.6316817256298771
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.3972856836599439
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|3.52|405": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.8730079827421315
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     0.6263785241860547
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.3961710886679002
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|9|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     2.2910271204004538
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     1.7181148466628473
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.0587010903533622
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|9|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     2.3294513468469633
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     1.6852473002674728
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.0492080279016571
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|9|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     2.325542201232584
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     1.7045762462283784
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.0715827632759107
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|9|404": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     2.2906040184650522
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     1.6857242416791391
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.0643597214983662
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|9|405": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     2.354643954707279
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     1.6492254765649803
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.0560000373676082
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|12|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     3.1166826411529884
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     2.360677255854651
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.445751251825281
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|12|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     3.1879406730859445
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     2.299564059798712
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.4286148847707947
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|12|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     3.1789320202654965
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     2.3345596409374925
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.4689531028539724
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|12|404": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     3.1163669738730633
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     2.301498280529092
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.4567035662131957
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|12|405": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     3.2328892539900522
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     2.234730053737551
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.440703373628669
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|20|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     5.482040065766955
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     4.265847921992148
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     2.570480772636425
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|20|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     5.703452568193674
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     4.075541715847091
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     2.5208212747216168
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|20|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     5.661930461821967
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     4.177719724783651
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     2.629739882225738
+    ]
+   }
+  },
+  "time_s": 1.2
+ },
+ "order 2|20|404": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     5.484284838477348
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     4.089677257403268
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     2.6083577679318033
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 2|20|405": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     5.829775741031693
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     3.889290738416304
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 4,
+    "solved": [
+     4
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     2.554439224507882
+    ]
+   }
+  },
+  "time_s": 1.3
+ },
+ "order 3|0.1|401": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     0.05779217082846403
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.03919011832566833
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.021271407118892277
+    ]
+   }
+  },
+  "time_s": 1.6
+ },
+ "order 3|0.1|402": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     0.05777252020663037
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.03916744693849521
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.02123567308269058
+    ]
+   }
+  },
+  "time_s": 1.7
+ },
+ "order 3|0.1|403": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     0.05775641591822884
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.03915341504678231
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.02126774158897333
+    ]
+   }
+  },
+  "time_s": 1.7
+ },
+ "order 3|0.3|401": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     0.17473023928105852
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.11852108706809464
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.06437544761155273
+    ]
+   }
+  },
+  "time_s": 1.6
+ },
+ "order 3|0.3|402": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     0.17454251707979113
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.11831335082378767
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.06404552557421651
+    ]
+   }
+  },
+  "time_s": 1.6
+ },
+ "order 3|0.3|403": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     0.17439779327701121
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     0.118181582548981
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.06433936309346047
+    ]
+   }
+  },
+  "time_s": 1.6
+ },
+ "order 3|2.6|401": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     56.24922656692637
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     1.1352370665838651
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.6245199685460896
+    ]
+   }
+  },
+  "time_s": 1.7
+ },
+ "order 3|2.6|402": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     4.247492833084864
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     1.1158643402248165
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.5930237991198444
+    ]
+   }
+  },
+  "time_s": 1.9
+ },
+ "order 3|2.6|403": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 3,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     6
+    ],
+    "L": [
+     3.768161938257858
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     1.100415817417098
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     0.6197338685921597
+    ]
+   }
+  },
+  "time_s": 1.9
+ },
+ "order 3|5|401": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 2,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     5
+    ],
+    "L": [
+     10.421119626653434
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     4
+    ],
+    "L": [
+     5.370506890051781
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.380494411658051
+    ]
+   }
+  },
+  "time_s": 1.9
+ },
+ "order 3|5|402": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 2,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     5
+    ],
+    "L": [
+     8.673936251094156
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     4
+    ],
+    "L": [
+     4.497308919993561
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.2362984628078522
+    ]
+   }
+  },
+  "time_s": 1.7
+ },
+ "order 3|5|403": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 2,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     5
+    ],
+    "L": [
+     5.704137880069704
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     4
+    ],
+    "L": [
+     2.287259828435201
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     1.3481594383503286
+    ]
+   }
+  },
+  "time_s": 1.7
+ },
+ "order 3|10|401": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 1,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     9.86444624520071
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     4
+    ],
+    "L": [
+     6.8192590969576585
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     3.9200519376788736
+    ]
+   }
+  },
+  "time_s": 1.9
+ },
+ "order 3|10|402": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 1,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     8.653228302801574
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     4
+    ],
+    "L": [
+     6.395331189599859
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     2
+    ],
+    "L": [
+     3.1163196531098825
+    ]
+   }
+  },
+  "time_s": 1.9
+ },
+ "order 3|10|403": {
+  "ell_bar": 5,
+  "ell": 3,
+  "T": 3,
+  "rank_test": 1,
+  "trace": {
+   "5": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 32,
+    "solved": [
+     20
+    ],
+    "nonempty": [
+     3
+    ],
+    "L": [
+     8.351118382924408
+    ]
+   },
+   "4": {
+    "S": [
+     "unbounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16
+    ],
+    "nonempty": [
+     5
+    ],
+    "L": [
+     13.152927812484293
+    ]
+   },
+   "3": {
+    "S": [
+     "bounded"
+    ],
+    "orthants": 8,
+    "solved": [
+     8
+    ],
+    "nonempty": [
+     1
+    ],
+    "L": [
+     3.5552211994814407
+    ]
+   }
+  },
+  "time_s": 1.9
+ },
+ "two outputs, m = 1|0.1|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.012361652030065702,
+     0.005379853720632248
+    ]
+   }
+  },
+  "time_s": 2.8
+ },
+ "two outputs, m = 1|0.1|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.01235183707464375,
+     0.005375841223549826
+    ]
+   }
+  },
+  "time_s": 2.7
+ },
+ "two outputs, m = 1|0.1|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.01234641666945902,
+     0.0053748655868288055
+    ]
+   }
+  },
+  "time_s": 2.6
+ },
+ "two outputs, m = 1|0.9|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.14930715943064848,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.11436476237222332,
+     0.04994957313408261
+    ]
+   }
+  },
+  "time_s": 2.8
+ },
+ "two outputs, m = 1|0.9|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.8521401818046133,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.148824293868543,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.11355356669729055,
+     0.04958514683167299
+    ]
+   }
+  },
+  "time_s": 2.8
+ },
+ "two outputs, m = 1|0.9|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     13.890126241414091,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.15542143130403652,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.11306749700586098,
+     0.049449880761389224
+    ]
+   }
+  },
+  "time_s": 3.0
+ },
+ "two outputs, m = 1|2.2|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.7589213883712806,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.2932309810347196,
+     0.12923085482955393
+    ]
+   }
+  },
+  "time_s": 3.0
+ },
+ "two outputs, m = 1|2.2|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     5.112777079115244,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.6099180099561703,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.2879993760920426,
+     0.1266696085640961
+    ]
+   }
+  },
+  "time_s": 2.8
+ },
+ "two outputs, m = 1|2.2|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.7711574469652642,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.2846557469393101,
+     0.12522983065982932
+    ]
+   }
+  },
+  "time_s": 2.9
+ },
+ "two outputs, m = 1|5|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     19.580408260321665,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     3,
+     2
+    ],
+    "L": [
+     0.7462121745397668,
+     0.34071121424853845
+    ]
+   }
+  },
+  "time_s": 3.3
+ },
+ "two outputs, m = 1|5|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     890.3058787947588,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     10.572737990204324,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     2
+    ],
+    "L": [
+     0.7159453027759122,
+     0.32516560109730486
+    ]
+   }
+  },
+  "time_s": 3.1
+ },
+ "two outputs, m = 1|5|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     21.05531689868429,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     39.38284441934549,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     2
+    ],
+    "L": [
+     0.6929292873513442,
+     0.30774296712646887
+    ]
+   }
+  },
+  "time_s": 3.0
+ },
+ "two outputs, m = 1|10|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     31.32066558523397,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     2
+    ],
+    "L": [
+     2.3484040761516005,
+     0.9781434704307483
+    ]
+   }
+  },
+  "time_s": 3.5
+ },
+ "two outputs, m = 1|10|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     6.1483945177517505,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     3,
+     3
+    ],
+    "L": [
+     2.3227975137241783,
+     0.9007022170124594
+    ]
+   }
+  },
+  "time_s": 3.2
+ },
+ "two outputs, m = 1|10|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     6.072740198393202,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     3
+    ],
+    "L": [
+     2.545291301796114,
+     0.7991117631081651
+    ]
+   }
+  },
+  "time_s": 3.5
+ },
+ "two outputs, m = 2|0.1|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.012356613424630252,
+     0.005375227846664657
+    ]
+   }
+  },
+  "time_s": 3.6
+ },
+ "two outputs, m = 2|0.1|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.012351553179018123,
+     0.0053763704374052874
+    ]
+   }
+  },
+  "time_s": 3.7
+ },
+ "two outputs, m = 2|0.1|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.012351988045817563,
+     0.005377617169401923
+    ]
+   }
+  },
+  "time_s": 3.9
+ },
+ "two outputs, m = 2|1.1|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.376110539399711,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.15164805123593605,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.14016880796551642,
+     0.06085656991933819
+    ]
+   }
+  },
+  "time_s": 3.7
+ },
+ "two outputs, m = 2|1.1|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.28136814040546587,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.15561841118439007,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.13947994674679837,
+     0.06103496089366356
+    ]
+   }
+  },
+  "time_s": 3.8
+ },
+ "two outputs, m = 2|1.1|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.4145333057148409,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.1549264872459906,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.13949300543608276,
+     0.0611707431836823
+    ]
+   }
+  },
+  "time_s": 3.8
+ },
+ "two outputs, m = 2|5|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     16.284673917723936,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     1.1327694750767052,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     1
+    ],
+    "L": [
+     0.731069063438807,
+     0.3137261147518007
+    ]
+   }
+  },
+  "time_s": 4.0
+ },
+ "two outputs, m = 2|5|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     12.095143403677906,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     1.3273984023330794,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     2
+    ],
+    "L": [
+     0.7117861691213161,
+     0.32291744061481054
+    ]
+   }
+  },
+  "time_s": 4.0
+ },
+ "two outputs, m = 2|5|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     11.51553149049834,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     1.4500098659675,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     1,
+     2
+    ],
+    "L": [
+     0.7070979983628296,
+     0.3216062302735162
+    ]
+   }
+  },
+  "time_s": 4.3
+ },
+ "two outputs, m = 2|10|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     9.809224076772043,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     9.458121730666742,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     2,
+     2
+    ],
+    "L": [
+     1.7918372621620775,
+     0.780636545209535
+    ]
+   }
+  },
+  "time_s": 4.6
+ },
+ "two outputs, m = 2|10|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     10.052873315363609,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     13.203917236421443,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     2,
+     2
+    ],
+    "L": [
+     1.7504287279402277,
+     0.8619589886125884
+    ]
+   }
+  },
+  "time_s": 4.8
+ },
+ "two outputs, m = 2|10|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     10.316625370192963,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     13.227381047067771,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     2,
+     2
+    ],
+    "L": [
+     1.6556594661794115,
+     0.8107649426799419
+    ]
+   }
+  },
+  "time_s": 4.9
+ },
+ "quadruple tank|0.1|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     4
+    ],
+    "L": [
+     0.0010977239218590046,
+     0.0013668407030337647
+    ]
+   }
+  },
+  "time_s": 4.3
+ },
+ "quadruple tank|0.1|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     4
+    ],
+    "L": [
+     0.0010960632994367694,
+     0.001371254700432191
+    ]
+   }
+  },
+  "time_s": 4.5
+ },
+ "quadruple tank|0.1|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 2,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     4
+    ],
+    "L": [
+     0.0011000140177650102,
+     0.0013736493480307095
+    ]
+   }
+  },
+  "time_s": 4.7
+ },
+ "quadruple tank|1|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     3,
+     0
+    ],
+    "L": [
+     0.0973199552871099,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.010660342579709428,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     4
+    ],
+    "L": [
+     0.013007092440081818,
+     0.01557383094584619
+    ]
+   }
+  },
+  "time_s": 57.3
+ },
+ "quadruple tank|1|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     4,
+     0
+    ],
+    "L": [
+     0.5322803235508508,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.01099976941522357,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     4
+    ],
+    "L": [
+     0.01299806652144132,
+     0.016665191139470816
+    ]
+   }
+  },
+  "time_s": 5.0
+ },
+ "quadruple tank|1|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     4,
+     0
+    ],
+    "L": [
+     0.5326030479390971,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.013160544773008723,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     4,
+     4
+    ],
+    "L": [
+     0.013705514038170078,
+     0.0170924587858723
+    ]
+   }
+  },
+  "time_s": 4.9
+ },
+ "quadruple tank|5|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     4.254935051177588,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     5,
+     0
+    ],
+    "L": [
+     2.639608593646325,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     6,
+     5
+    ],
+    "L": [
+     0.32433172874235966,
+     0.35438437385512495
+    ]
+   }
+  },
+  "time_s": 5.5
+ },
+ "quadruple tank|5|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     5.372608289199093,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     6,
+     0
+    ],
+    "L": [
+     0.8740469926138896,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     5,
+     5
+    ],
+    "L": [
+     0.4288657320504872,
+     0.6070865512992202
+    ]
+   }
+  },
+  "time_s": 6.0
+ },
+ "quadruple tank|5|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 2,
+  "rank_test": 1,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.035127735576950175,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     6,
+     0
+    ],
+    "L": [
+     2.1514622858018657,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "bounded",
+     "bounded"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     16
+    ],
+    "nonempty": [
+     5,
+     4
+    ],
+    "L": [
+     0.6493467847277666,
+     0.6522514407482881
+    ]
+   }
+  },
+  "time_s": 5.8
+ },
+ "quadruple tank|10|401": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 0,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.1028333371893101,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     1.329903228123291,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     0
+    ],
+    "nonempty": [
+     8,
+     0
+    ],
+    "L": [
+     13.05008365959404,
+     null
+    ]
+   },
+   "1": {
+    "S": [
+     "empty",
+     "not solved"
+    ],
+    "orthants": 4,
+    "solved": [
+     4,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   }
+  },
+  "time_s": 5.7
+ },
+ "quadruple tank|10|402": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 0,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.11429929849371358,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     2.000918669072194,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     0
+    ],
+    "nonempty": [
+     6,
+     0
+    ],
+    "L": [
+     0.8175051630304213,
+     null
+    ]
+   },
+   "1": {
+    "S": [
+     "empty",
+     "not solved"
+    ],
+    "orthants": 4,
+    "solved": [
+     4,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   }
+  },
+  "time_s": 5.9
+ },
+ "quadruple tank|10|403": {
+  "ell_bar": 4,
+  "ell": 2,
+  "T": 0,
+  "rank_test": 0,
+  "trace": {
+   "4": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 256,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     1,
+     0
+    ],
+    "L": [
+     0.08513995430879477,
+     null
+    ]
+   },
+   "3": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 64,
+    "solved": [
+     20,
+     0
+    ],
+    "nonempty": [
+     2,
+     0
+    ],
+    "L": [
+     1.4903507141788102,
+     null
+    ]
+   },
+   "2": {
+    "S": [
+     "unbounded",
+     "not solved"
+    ],
+    "orthants": 16,
+    "solved": [
+     16,
+     0
+    ],
+    "nonempty": [
+     7,
+     0
+    ],
+    "L": [
+     21.59434249296251,
+     null
+    ]
+   },
+   "1": {
+    "S": [
+     "empty",
+     "not solved"
+    ],
+    "orthants": 4,
+    "solved": [
+     4,
+     0
+    ],
+    "nonempty": [
+     0,
+     0
+    ],
+    "L": [
+     null,
+     null
+    ]
+   }
+  },
+  "time_s": 5.6
+ }
+}

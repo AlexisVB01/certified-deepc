@@ -582,16 +582,16 @@
  "T3|m1|401": [
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
   },
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
@@ -600,16 +600,16 @@
  "T3|m1|402": [
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
   },
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
@@ -618,16 +618,16 @@
  "T3|m1|403": [
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
   },
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
@@ -976,16 +976,16 @@
  "T3|m2|401": [
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
   },
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
@@ -994,16 +994,16 @@
  "T3|m2|402": [
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
   },
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
@@ -1012,16 +1012,16 @@
  "T3|m2|403": [
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false
   },
   {
    "status": {
-    "optimal": 10,
     "unbounded": 12,
+    "optimal": 10,
     "empty": 42
    },
    "bounded": false

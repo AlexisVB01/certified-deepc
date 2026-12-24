@@ -2,37 +2,37 @@
  "order2|401": {
   "v": 0.004,
   "cache": "o2_y-4_4_u1_q768_v0.004_s401.npz",
-  "regions_V": 31,
+  "regions_V": 41,
   "rank_hankel": 14
  },
  "order2|402": {
   "v": 0.004,
   "cache": "o2_y-4_4_u1_q768_v0.004_s402.npz",
-  "regions_V": 31,
+  "regions_V": 37,
   "rank_hankel": 14
  },
  "order2|403": {
   "v": 0.004,
   "cache": "o2_y-4_4_u1_q768_v0.004_s403.npz",
-  "regions_V": 35,
+  "regions_V": 39,
   "rank_hankel": 14
  },
  "order2|404": {
   "v": 0.004,
   "cache": "o2_y-4_4_u1_q768_v0.004_s404.npz",
-  "regions_V": 33,
+  "regions_V": 43,
   "rank_hankel": 14
  },
  "order2|405": {
   "v": 0.004,
   "cache": "o2_y-4_4_u1_q768_v0.004_s405.npz",
-  "regions_V": 29,
+  "regions_V": 37,
   "rank_hankel": 14
  },
  "order3|401": {
   "v": 0.005,
   "cache": "o3_y-5_5_u1_q768_v0.005_s401_sc.npz",
-  "regions_V": 36,
+  "regions_V": 39,
   "rank_hankel": 16
  },
  "order3|402": {
@@ -48,11 +48,11 @@
   "rank_hankel": 16
  },
  "order2|rank": [
-  29,
-  35
+  37,
+  43
  ],
  "order3|rank": [
-  36,
+  39,
   41
  ]
 }

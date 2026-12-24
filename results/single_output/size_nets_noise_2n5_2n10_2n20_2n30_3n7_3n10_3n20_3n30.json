@@ -4,358 +4,358 @@
   "regions_net": 18,
   "flops": 37,
   "loss_val": 1.6626820264849465,
-  "error_sampled": 0.22677977944488958,
+  "error_sampled": 0.2267797801330742,
   "pairs": 54,
-  "error_max": 0.2291952459452744
+  "error_max": 0.2291952459452733
  },
  "2|5|2x2|2": {
   "numbers": 23,
   "regions_net": 11,
   "flops": 37,
   "loss_val": 1.6233435688517848,
-  "error_sampled": 0.0033217492440834606,
+  "error_sampled": 0.003321749932268081,
   "pairs": 33,
-  "error_max": 0.0057372157444682825
+  "error_max": 0.0057372157444671446
  },
  "2|5|2x2|3": {
   "numbers": 23,
   "regions_net": 10,
   "flops": 37,
   "loss_val": 1.6233435688517848,
-  "error_sampled": 0.006534211960303238,
+  "error_sampled": 0.006534212648487858,
   "pairs": 30,
-  "error_max": 0.008489061551929855
+  "error_max": 0.0084890615519293
  },
  "2|5|4x4|1": {
   "numbers": 49,
   "regions_net": 44,
   "flops": 81,
   "loss_val": 1.6233435688517848,
-  "error_sampled": 0.0072417512429231445,
+  "error_sampled": 0.00724175121047399,
   "pairs": 132,
-  "error_max": 0.011170285830825133
+  "error_max": 0.01117028583082355
  },
  "2|5|4x4|2": {
   "numbers": 49,
-  "regions_net": 23,
+  "regions_net": 27,
   "flops": 81,
   "loss_val": 1.6233435688517848,
-  "error_sampled": 0.012099796533490137,
-  "pairs": 69,
-  "error_max": 0.034514687456811605
+  "error_sampled": 0.01209979941760353,
+  "pairs": 81,
+  "error_max": 0.03451468745681263
  },
  "2|5|4x4|3": {
   "numbers": 49,
   "regions_net": 31,
   "flops": 81,
   "loss_val": 1.6233435690634075,
-  "error_sampled": 0.009737039161333505,
+  "error_sampled": 0.009737040045932677,
   "pairs": 93,
-  "error_max": 0.01834431145129567
+  "error_max": 0.018344311451295225
  },
  "2|5|8x8|1": {
   "numbers": 125,
-  "regions_net": 262,
+  "regions_net": 308,
   "flops": 217,
   "loss_val": 1.6233435688517848,
-  "error_sampled": 0.007241010349663846,
-  "pairs": 786,
-  "error_max": 0.01700017083212091
+  "error_sampled": 0.0072410095252917195,
+  "pairs": 924,
+  "error_max": 0.017000170832121353
  },
  "2|5|8x8|2": {
   "numbers": 125,
   "regions_net": 544,
   "flops": 217,
   "loss_val": 1.6233440757699547,
-  "error_sampled": 0.006747298407660418,
+  "error_sampled": 0.006747298327357432,
   "pairs": 1632,
-  "error_max": 0.008654013865392989
+  "error_max": 0.008654013865393433
  },
  "2|5|8x8|3": {
   "numbers": 125,
   "regions_net": 519,
   "flops": 217,
   "loss_val": 1.6233435696528515,
-  "error_sampled": 0.0015081228458895257,
+  "error_sampled": 0.0015081225396245124,
   "pairs": 1557,
-  "error_max": 0.004437898403246043
+  "error_max": 0.004437898403245599
  },
  "2|10|2x2|1": {
   "numbers": 23,
   "regions_net": 8,
   "flops": 37,
   "loss_val": 9.234815342274517,
-  "error_sampled": 0.3686324015840412,
-  "pairs": 248,
-  "error_max": 0.3849896965935319
+  "error_sampled": 0.36863204078026035,
+  "pairs": 328,
+  "error_max": 0.38498969659351717
  },
  "2|10|2x2|2": {
   "numbers": 23,
   "regions_net": 10,
   "flops": 37,
   "loss_val": 9.222627069681929,
-  "error_sampled": 0.3527707220370615,
-  "pairs": 310,
-  "error_max": 0.4029338947824137
+  "error_sampled": 0.3527666065336539,
+  "pairs": 410,
+  "error_max": 0.4029338947824005
  },
  "2|10|2x2|3": {
   "numbers": 23,
   "regions_net": 9,
   "flops": 37,
   "loss_val": 9.307774745777229,
-  "error_sampled": 0.325217284407222,
-  "pairs": 279,
-  "error_max": 0.3394757616387327
+  "error_sampled": 0.3252170030013629,
+  "pairs": 369,
+  "error_max": 0.3394757616387192
  },
  "2|10|4x4|1": {
   "numbers": 49,
   "regions_net": 13,
   "flops": 81,
   "loss_val": 8.562493662669283,
-  "error_sampled": 0.013069245735160218,
-  "pairs": 403,
-  "error_max": 0.01424755669140573
+  "error_sampled": 0.013069463428890371,
+  "pairs": 533,
+  "error_max": 0.014247556691394866
  },
  "2|10|4x4|2": {
   "numbers": 49,
   "regions_net": 11,
   "flops": 81,
   "loss_val": 8.548099271226711,
-  "error_sampled": 0.013663642938844145,
-  "pairs": 341,
-  "error_max": 0.014222705108070333
+  "error_sampled": 0.013664584189684525,
+  "pairs": 451,
+  "error_max": 0.014222705108095743
  },
  "2|10|4x4|3": {
   "numbers": 49,
   "regions_net": 16,
   "flops": 81,
   "loss_val": 8.520984336900602,
-  "error_sampled": 0.03921394292785085,
-  "pairs": 496,
-  "error_max": 0.043364020144990745
+  "error_sampled": 0.039213761556304405,
+  "pairs": 656,
+  "error_max": 0.0433640201449782
  },
  "2|10|8x8|1": {
   "numbers": 125,
   "regions_net": 71,
   "flops": 217,
   "loss_val": 8.526900351132085,
-  "error_sampled": 0.1565356403731334,
-  "pairs": 2201,
-  "error_max": 0.175192426184114
+  "error_sampled": 0.15654333512997654,
+  "pairs": 2911,
+  "error_max": 0.17519242618409905
  },
  "2|10|8x8|2": {
   "numbers": 125,
   "regions_net": 110,
   "flops": 217,
   "loss_val": 8.481734735346384,
-  "error_sampled": 0.006846938862611784,
-  "pairs": 3410,
-  "error_max": 0.007522010009199727
+  "error_sampled": 0.006847489823577746,
+  "pairs": 4510,
+  "error_max": 0.007522010009188881
  },
  "2|10|8x8|3": {
   "numbers": 125,
   "regions_net": 72,
   "flops": 217,
   "loss_val": 8.50944871069597,
-  "error_sampled": 0.04044435105276234,
-  "pairs": 2232,
-  "error_max": 0.04269568773058591
+  "error_sampled": 0.04044428130000233,
+  "pairs": 2952,
+  "error_max": 0.04269568773057275
  },
  "2|20|2x2|1": {
   "numbers": 23,
   "regions_net": 10,
   "flops": 37,
   "loss_val": 9.313819057277545,
-  "error_sampled": 0.3378224789207114,
-  "pairs": 1630,
-  "error_max": 0.3559167384744154
+  "error_sampled": 0.3378332671663543,
+  "pairs": 1990,
+  "error_max": 0.3559167384744135
  },
  "2|20|2x2|2": {
   "numbers": 23,
   "regions_net": 10,
   "flops": 37,
   "loss_val": 9.241401651971648,
-  "error_sampled": 0.043787985297626175,
-  "pairs": 1630,
-  "error_max": 0.047378818951382184
+  "error_sampled": 0.0437790734075465,
+  "pairs": 1990,
+  "error_max": 0.04737881895137863
  },
  "2|20|2x2|3": {
   "numbers": 23,
   "regions_net": 7,
   "flops": 37,
   "loss_val": 9.239795816170775,
-  "error_sampled": 0.37031634587471773,
-  "pairs": 1141,
-  "error_max": 0.38682215957568206
+  "error_sampled": 0.370315775842588,
+  "pairs": 1393,
+  "error_max": 0.38682215957568
  },
  "2|20|4x4|1": {
   "numbers": 49,
   "regions_net": 12,
   "flops": 81,
   "loss_val": 8.492860048270225,
-  "error_sampled": 0.011917177145685187,
-  "pairs": 1956,
-  "error_max": 0.012421315395330756
+  "error_sampled": 0.011919025441042841,
+  "pairs": 2388,
+  "error_max": 0.012421315395329868
  },
  "2|20|4x4|2": {
   "numbers": 49,
   "regions_net": 12,
   "flops": 81,
   "loss_val": 8.551749562315141,
-  "error_sampled": 0.014252635820741322,
-  "pairs": 1956,
-  "error_max": 0.014782880692888467
+  "error_sampled": 0.014252580271606696,
+  "pairs": 2388,
+  "error_max": 0.014782880692888939
  },
  "2|20|4x4|3": {
   "numbers": 49,
   "regions_net": 25,
   "flops": 81,
   "loss_val": 9.214367114581309,
-  "error_sampled": 0.45379575764401014,
-  "pairs": 4075,
-  "error_max": 0.49895437430622724
+  "error_sampled": 0.45379119716876914,
+  "pairs": 4975,
+  "error_max": 0.4989543743062246
  },
  "2|20|8x8|1": {
   "numbers": 125,
   "regions_net": 107,
   "flops": 217,
   "loss_val": 8.544281713989003,
-  "error_sampled": 0.03360407119409281,
-  "pairs": 17441,
-  "error_max": 0.0386198698412972
+  "error_sampled": 0.03213316410200351,
+  "pairs": 21293,
+  "error_max": 0.038619869841300725
  },
  "2|20|8x8|2": {
   "numbers": 125,
   "regions_net": 31,
   "flops": 217,
   "loss_val": 8.487191932420796,
-  "error_sampled": 0.014209760846546349,
-  "pairs": 5053,
-  "error_max": 0.01637079013202558
+  "error_sampled": 0.014207117468295394,
+  "pairs": 6169,
+  "error_max": 0.01637079013202647
  },
  "2|20|8x8|3": {
   "numbers": 125,
   "regions_net": 54,
   "flops": 217,
   "loss_val": 8.486908126732386,
-  "error_sampled": 0.0680900358141101,
-  "pairs": 8802,
-  "error_max": 0.07575486353395233
+  "error_sampled": 0.06808963605388385,
+  "pairs": 10746,
+  "error_max": 0.07575486353395111
  },
  "2|30|2x2|1": {
   "numbers": 23,
   "regions_net": 8,
   "flops": 37,
   "loss_val": 9.24387787728923,
-  "error_sampled": 0.368674266754654,
-  "pairs": 2632,
-  "error_max": 0.3851401905329207
+  "error_sampled": 0.36867426196948494,
+  "pairs": 3608,
+  "error_max": 0.3851401905329215
  },
  "2|30|2x2|2": {
   "numbers": 23,
   "regions_net": 10,
   "flops": 37,
   "loss_val": 9.245453914800565,
-  "error_sampled": 0.043808535321330666,
-  "pairs": 3290,
-  "error_max": 0.04735053610430806
+  "error_sampled": 0.04380846616011769,
+  "pairs": 4510,
+  "error_max": 0.04735053610430848
  },
  "2|30|2x2|3": {
   "numbers": 23,
   "regions_net": 8,
   "flops": 37,
   "loss_val": 9.243930994407888,
-  "error_sampled": 0.37015902325201366,
-  "pairs": 2632,
-  "error_max": 0.38673049852254904
+  "error_sampled": 0.3701590184566207,
+  "pairs": 3608,
+  "error_max": 0.38673049852255015
  },
  "2|30|4x4|1": {
   "numbers": 49,
   "regions_net": 20,
   "flops": 81,
   "loss_val": 8.563614579736173,
-  "error_sampled": 0.2570887762091951,
-  "pairs": 6580,
-  "error_max": 0.3172872536777678
+  "error_sampled": 0.2570896657447421,
+  "pairs": 9020,
+  "error_max": 0.31728725367776933
  },
  "2|30|4x4|2": {
   "numbers": 49,
   "regions_net": 13,
   "flops": 81,
   "loss_val": 8.55646278288974,
-  "error_sampled": 0.023033048070583817,
-  "pairs": 4277,
-  "error_max": 0.023794132084447583
+  "error_sampled": 0.023033061565739477,
+  "pairs": 5863,
+  "error_max": 0.023794132084444808
  },
  "2|30|4x4|3": {
   "numbers": 49,
   "regions_net": 37,
   "flops": 81,
   "loss_val": 9.231221678934432,
-  "error_sampled": 0.4355298147828146,
-  "pairs": 12173,
-  "error_max": 0.4775714111765963
+  "error_sampled": 0.4355270089411296,
+  "pairs": 16687,
+  "error_max": 0.47757141117659696
  },
  "2|30|8x8|1": {
   "numbers": 125,
   "regions_net": 37,
   "flops": 217,
   "loss_val": 8.488065699912955,
-  "error_sampled": 0.010574554660362834,
-  "pairs": 12173,
-  "error_max": 0.010991536002956132
+  "error_sampled": 0.010574554443425921,
+  "pairs": 16687,
+  "error_max": 0.010991536002956714
  },
  "2|30|8x8|2": {
   "numbers": 125,
   "regions_net": 35,
   "flops": 217,
   "loss_val": 8.48586051388148,
-  "error_sampled": 0.00891559480880122,
-  "pairs": 11515,
-  "error_max": 0.009774098508946949
+  "error_sampled": 0.008909476046662923,
+  "pairs": 15785,
+  "error_max": 0.009774098508946283
  },
  "2|30|8x8|3": {
   "numbers": 125,
   "regions_net": 155,
   "flops": 217,
   "loss_val": 8.526657645247829,
-  "error_sampled": 0.09453096507897185,
-  "pairs": 50995,
-  "error_max": 0.14087459946877223
+  "error_sampled": 0.09453106555482038,
+  "pairs": 69905,
+  "error_max": 0.14087459946877057
  },
  "3|7|2x2|1": {
   "numbers": 29,
   "regions_net": 12,
   "flops": 49,
   "loss_val": 2.3728374180969607,
-  "error_sampled": 0.12326716304465957,
+  "error_sampled": 0.12326716304436824,
   "pairs": 60,
-  "error_max": 0.15071934571015844
+  "error_max": 0.150719345710158
  },
  "3|7|2x2|2": {
   "numbers": 29,
   "regions_net": 15,
   "flops": 49,
   "loss_val": 2.372846858268279,
-  "error_sampled": 0.12269529738430729,
+  "error_sampled": 0.12269529738401597,
   "pairs": 75,
-  "error_max": 0.15014748004980616
+  "error_max": 0.15014748004980571
  },
  "3|7|2x2|3": {
   "numbers": 29,
   "regions_net": 11,
   "flops": 49,
   "loss_val": 2.3744554383407577,
-  "error_sampled": 0.15468128857701702,
+  "error_sampled": 0.15468128857676477,
   "pairs": 55,
-  "error_max": 0.17694063140051974
+  "error_max": 0.1769406314005193
  },
  "3|7|4x4|1": {
   "numbers": 59,
   "regions_net": 26,
   "flops": 101,
   "loss_val": 2.3727305230745017,
-  "error_sampled": 0.06673135964203825,
+  "error_sampled": 0.0667313596418031,
   "pairs": 130,
   "error_max": 0.09231075922931353
  },
@@ -364,215 +364,215 @@
   "regions_net": 55,
   "flops": 101,
   "loss_val": 2.372730558409598,
-  "error_sampled": 0.06862327287749626,
+  "error_sampled": 0.0686230918161459,
   "pairs": 275,
-  "error_max": 0.08198612879560516
+  "error_max": 0.08198612879560493
  },
  "3|7|4x4|3": {
   "numbers": 59,
   "regions_net": 52,
   "flops": 101,
   "loss_val": 2.3727307200113845,
-  "error_sampled": 0.0871665819198919,
+  "error_sampled": 0.08716658191920978,
   "pairs": 260,
-  "error_max": 0.1053331224063856
+  "error_max": 0.10533312240638515
  },
  "3|7|8x8|1": {
   "numbers": 143,
   "regions_net": 547,
   "flops": 253,
   "loss_val": 2.3727305279399973,
-  "error_sampled": 0.07530431991651998,
+  "error_sampled": 0.07530431991651798,
   "pairs": 2735,
-  "error_max": 0.10134013881238857
+  "error_max": 0.10134013881238813
  },
  "3|7|8x8|2": {
   "numbers": 143,
   "regions_net": 502,
   "flops": 253,
   "loss_val": 2.3727342161135923,
-  "error_sampled": 0.07228394163253515,
+  "error_sampled": 0.07228394901240476,
   "pairs": 2510,
-  "error_max": 0.08838978472858988
+  "error_max": 0.08838978472858955
  },
  "3|7|8x8|3": {
   "numbers": 143,
   "regions_net": 447,
   "flops": 253,
   "loss_val": 2.372730528994047,
-  "error_sampled": 0.07523125363587152,
+  "error_sampled": 0.07523125363596889,
   "pairs": 2235,
-  "error_max": 0.10007706836240651
+  "error_max": 0.10007706836240585
  },
  "3|10|2x2|1": {
   "numbers": 29,
   "regions_net": 6,
   "flops": 49,
   "loss_val": 13.7928156476093,
-  "error_sampled": 0.36722619157959857,
-  "pairs": 216,
-  "error_max": 0.38335614593319217
+  "error_sampled": 0.35496253282918,
+  "pairs": 234,
+  "error_max": 0.38335614593318035
  },
  "3|10|2x2|2": {
   "numbers": 29,
   "regions_net": 12,
   "flops": 49,
   "loss_val": 13.775557991700706,
-  "error_sampled": 0.44775497253039176,
-  "pairs": 432,
-  "error_max": 0.4770709358389724
+  "error_sampled": 0.44843234911516194,
+  "pairs": 468,
+  "error_max": 0.47707093583889626
  },
  "3|10|2x2|3": {
   "numbers": 29,
   "regions_net": 7,
   "flops": 49,
   "loss_val": 13.793157848844622,
-  "error_sampled": 0.36199670784627447,
-  "pairs": 252,
-  "error_max": 0.37581142103885923
+  "error_sampled": 0.34850518528701824,
+  "pairs": 273,
+  "error_max": 0.3758114210388409
  },
  "3|10|4x4|1": {
   "numbers": 59,
   "regions_net": 21,
   "flops": 101,
   "loss_val": 13.020336653739536,
-  "error_sampled": 0.18569384713467407,
-  "pairs": 756,
-  "error_max": 0.24869915078426863
+  "error_sampled": 0.16999666690783877,
+  "pairs": 819,
+  "error_max": 0.2486991507843449
  },
  "3|10|4x4|2": {
   "numbers": 59,
   "regions_net": 20,
   "flops": 101,
   "loss_val": 13.019409560963801,
-  "error_sampled": 0.1669765758171573,
-  "pairs": 720,
-  "error_max": 0.21808233081720374
+  "error_sampled": 0.16451925050087202,
+  "pairs": 780,
+  "error_max": 0.21808233081726747
  },
  "3|10|4x4|3": {
   "numbers": 59,
   "regions_net": 27,
   "flops": 101,
   "loss_val": 13.016421293432874,
-  "error_sampled": 0.18375933887966034,
-  "pairs": 972,
-  "error_max": 0.2487713463458303
+  "error_sampled": 0.16340630542483148,
+  "pairs": 1053,
+  "error_max": 0.24877134634590592
  },
  "3|10|8x8|1": {
   "numbers": 143,
   "regions_net": 88,
   "flops": 253,
   "loss_val": 12.983853326047365,
-  "error_sampled": 0.18827368288862,
-  "pairs": 3168,
-  "error_max": 0.2499258807746978
+  "error_sampled": 0.16635696518637066,
+  "pairs": 3432,
+  "error_max": 0.24992588077477473
  },
  "3|10|8x8|2": {
   "numbers": 143,
   "regions_net": 109,
   "flops": 253,
   "loss_val": 12.944656917941975,
-  "error_sampled": 0.18404174019293995,
-  "pairs": 3924,
-  "error_max": 0.2405518870599812
+  "error_sampled": 0.17898573909678162,
+  "pairs": 4251,
+  "error_max": 0.24055188706004282
  },
  "3|10|8x8|3": {
   "numbers": 143,
   "regions_net": 680,
   "flops": 253,
   "loss_val": 13.707394387756956,
-  "error_sampled": 0.14549387154032112,
-  "pairs": 24480,
-  "error_max": 0.19129122535780296
+  "error_sampled": 0.14309659193861246,
+  "pairs": 26520,
+  "error_max": 0.19129122535786325
  },
  "3|20|2x2|1": {
   "numbers": 29,
   "regions_net": 7,
   "flops": 49,
   "loss_val": 14.482762354249976,
-  "error_sampled": 0.38149849598209684,
-  "pairs": 2142,
-  "error_max": 0.4095651018200246
+  "error_sampled": 0.3814027418300846,
+  "pairs": 3073,
+  "error_max": 0.40956510182001926
  },
  "3|20|2x2|2": {
   "numbers": 29,
   "regions_net": 7,
   "flops": 49,
   "loss_val": 14.319122584474199,
-  "error_sampled": 0.3626045576947059,
-  "pairs": 2142,
-  "error_max": 0.38726694173958043
+  "error_sampled": 0.3625953340807053,
+  "pairs": 3073,
+  "error_max": 0.3872669417395762
  },
  "3|20|2x2|3": {
   "numbers": 29,
   "regions_net": 7,
   "flops": 49,
   "loss_val": 14.483149229249777,
-  "error_sampled": 0.39582884190046397,
-  "pairs": 2142,
-  "error_max": 0.42238861820959883
+  "error_sampled": 0.3957361110597505,
+  "pairs": 3073,
+  "error_max": 0.4223886182095933
  },
  "3|20|4x4|1": {
   "numbers": 59,
   "regions_net": 22,
   "flops": 101,
   "loss_val": 13.581472722501614,
-  "error_sampled": 0.20547667902896993,
-  "pairs": 6732,
-  "error_max": 0.2638843537244695
+  "error_sampled": 0.21164769791761118,
+  "pairs": 9658,
+  "error_max": 0.2638843537244637
  },
  "3|20|4x4|2": {
   "numbers": 59,
   "regions_net": 19,
   "flops": 101,
   "loss_val": 13.57407339871721,
-  "error_sampled": 0.17787231402614334,
-  "pairs": 5814,
-  "error_max": 0.23916256864972768
+  "error_sampled": 0.16413042877642536,
+  "pairs": 8341,
+  "error_max": 0.2391625686497294
  },
  "3|20|4x4|3": {
   "numbers": 59,
   "regions_net": 21,
   "flops": 101,
   "loss_val": 13.528929994339162,
-  "error_sampled": 0.1585852168489683,
-  "pairs": 6426,
-  "error_max": 0.21830006933810142
+  "error_sampled": 0.17163803339747696,
+  "pairs": 9219,
+  "error_max": 0.2183000693381032
  },
  "3|20|8x8|1": {
   "numbers": 143,
   "regions_net": 130,
   "flops": 253,
   "loss_val": 13.464371020366238,
-  "error_sampled": 0.18092813304039135,
-  "pairs": 39780,
-  "error_max": 0.2316527520858951
+  "error_sampled": 0.19399429709887195,
+  "pairs": 57070,
+  "error_max": 0.23165275208589686
  },
  "3|20|8x8|2": {
   "numbers": 143,
   "regions_net": 123,
   "flops": 253,
   "loss_val": 13.463803173822019,
-  "error_sampled": 0.16920403549405272,
-  "pairs": 37638,
-  "error_max": 0.22600142011382363
+  "error_sampled": 0.18076949585533342,
+  "pairs": 53997,
+  "error_max": 0.2260014201138254
  },
  "3|20|8x8|3": {
   "numbers": 143,
   "regions_net": 120,
   "flops": 253,
   "loss_val": 13.465612818182098,
-  "error_sampled": 0.17664332555092077,
-  "pairs": 36720,
-  "error_max": 0.23221103458752412
+  "error_sampled": 0.19112556667491276,
+  "pairs": 52680,
+  "error_max": 0.2322110345875259
  },
  "3|30|2x2|1": {
   "numbers": 29,
   "regions_net": 10,
   "flops": 49,
   "loss_val": 14.509415772895029,
-  "error_sampled": 0.3919212859342007,
-  "pairs": 5440,
+  "error_sampled": 0.3882090471910311,
+  "pairs": 7670,
   "error_max": 0.4117453007789649
  },
  "3|30|2x2|2": {
@@ -580,71 +580,71 @@
   "regions_net": 8,
   "flops": 49,
   "loss_val": 14.347349054813135,
-  "error_sampled": 0.3732498494088652,
-  "pairs": 4352,
-  "error_max": 0.38450873492632687
+  "error_sampled": 0.3573226114312016,
+  "pairs": 6136,
+  "error_max": 0.38450873492632875
  },
  "3|30|2x2|3": {
   "numbers": 29,
   "regions_net": 7,
   "flops": 49,
   "loss_val": 14.511189813473742,
-  "error_sampled": 0.3732498494088652,
-  "pairs": 3808,
-  "error_max": 0.3950939214772453
+  "error_sampled": 0.37008146795128205,
+  "pairs": 5369,
+  "error_max": 0.39509392147724487
  },
  "3|30|4x4|1": {
   "numbers": 59,
   "regions_net": 21,
   "flops": 101,
   "loss_val": 13.613308140138784,
-  "error_sampled": 0.18842646094569337,
-  "pairs": 11424,
-  "error_max": 0.236987714584886
+  "error_sampled": 0.17639528667920024,
+  "pairs": 16107,
+  "error_max": 0.23698771458488577
  },
  "3|30|4x4|2": {
   "numbers": 59,
   "regions_net": 23,
   "flops": 101,
   "loss_val": 13.6305791938766,
-  "error_sampled": 0.32353952824918575,
-  "pairs": 12512,
-  "error_max": 0.3754678618604761
+  "error_sampled": 0.32609198587290467,
+  "pairs": 17641,
+  "error_max": 0.3754678618604721
  },
  "3|30|4x4|3": {
   "numbers": 59,
   "regions_net": 20,
   "flops": 101,
   "loss_val": 13.557590257636168,
-  "error_sampled": 0.16023081086795243,
-  "pairs": 10880,
-  "error_max": 0.20795721066648437
+  "error_sampled": 0.16573823268865195,
+  "pairs": 15340,
+  "error_max": 0.20795721066648343
  },
  "3|30|8x8|1": {
   "numbers": 143,
   "regions_net": 36,
   "flops": 253,
   "loss_val": 13.508867108673602,
-  "error_sampled": 0.1750845663462608,
-  "pairs": 19584,
-  "error_max": 0.2177828571557205
+  "error_sampled": 0.1749144789287359,
+  "pairs": 27612,
+  "error_max": 0.21778285715571888
  },
  "3|30|8x8|2": {
   "numbers": 143,
   "regions_net": 139,
   "flops": 253,
   "loss_val": 13.493083783847814,
-  "error_sampled": 0.1919049084623945,
-  "pairs": 75616,
-  "error_max": 0.24571976154471242
+  "error_sampled": 0.18866765396672347,
+  "pairs": 106613,
+  "error_max": 0.24571976154470898
  },
  "3|30|8x8|3": {
   "numbers": 143,
   "regions_net": 66,
   "flops": 253,
   "loss_val": 13.493257480705974,
-  "error_sampled": 0.13013008494485834,
-  "pairs": 35904,
-  "error_max": 0.16836009049779932
+  "error_sampled": 0.12422007886268716,
+  "pairs": 50622,
+  "error_max": 0.1683600904978021
  }
 }

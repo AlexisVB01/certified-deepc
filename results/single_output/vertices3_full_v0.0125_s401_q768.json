@@ -14,9 +14,8 @@
   "vertices": 2968
  },
  "vertices_S": 2691,
- "regions": 36,
- "facets": 26,
- "V_min_gaps": Infinity,
+ "regions": 39,
+ "facets": 14,
  "complete": true,
  "DeePC": {
   "W": [
@@ -70,21 +69,23 @@
    ]
   ],
   "t": 0.19677907853723087,
-  "c_V_design": Infinity,
+  "W_from": "published",
   "vertices": 2691,
-  "cells": 464845,
-  "multipliers_reused": 448008,
-  "fail_without_level": 702,
-  "c_Y": 62.58603487208503,
-  "c_I": 62.58603487208503,
-  "alpha_origin": 0.19677907840602588,
-  "margin_LMI_min_without_level": 1.000630018092002e-06,
-  "c": 35.67972011108901,
-  "c_cert": 35.501321510533565,
+  "cells": 499287,
+  "multipliers_reused": 481662,
+  "fail_without_level": 928,
+  "c_Y": 62.58603487208831,
+  "c_I": 70.75125582972304,
+  "alpha_origin": 0.19677907840601427,
+  "margin_LMI_min_without_level": 1.0012863392846333e-06,
+  "discarded_radius_sum": 0.0,
+  "discarded_radius_max": 0.0,
+  "c": 35.67972011108864,
+  "c_cert": 35.501321510533195,
   "limited_by": "D'",
-  "margin_LMI_min": 1.000630018092002e-06,
-  "time_s": 153.2,
-  "window_fraction": 0.42696666666666666,
+  "margin_LMI_min": 1.0012863392846333e-06,
+  "time_s": 161.3,
+  "window_fraction": 0.4260333333333333,
   "simulation": {
    "trajectories": 4000,
    "U_no_decrease": 0,
@@ -95,19 +96,19 @@
    "no_converge_1e-4": 0
   },
   "control": {
-   "pairs": 235886,
+   "pairs": 235573,
    "U_increases": 0,
    "exits_of_S_c": 0,
    "y_outside": 0,
-   "max_dU_over_xi2": -0.21703917744344847
+   "max_dU_over_xi2": -0.20982619424953095
   },
   "ellipsoid": {
-   "c": 18.958921923998226,
+   "c": 18.95892192395688,
    "limited_by": "D'",
-   "fail_without_level": 19,
-   "cells": 358,
-   "alpha_origin": 0.13636482102183897,
-   "window_fraction": 0.2008
+   "fail_without_level": 24,
+   "cells": 387,
+   "alpha_origin": 0.13636482102183806,
+   "window_fraction": 0.20136666666666667
   }
  },
  "s1": {
@@ -162,21 +163,23 @@
    ]
   ],
   "t": 0.1989680935260828,
-  "c_V_design": Infinity,
+  "W_from": "published",
   "vertices": 2691,
-  "cells": 510072,
-  "multipliers_reused": 493448,
-  "fail_without_level": 708,
-  "c_Y": 62.89450573252994,
-  "c_I": 62.89450573252994,
-  "alpha_origin": 0.1989680935270204,
-  "margin_LMI_min_without_level": 1.0023278485985115e-06,
-  "c": 35.39203118806957,
-  "c_cert": 35.215071032129224,
+  "cells": 544523,
+  "multipliers_reused": 527076,
+  "fail_without_level": 938,
+  "c_Y": 62.89450573260138,
+  "c_I": 70.8276687176506,
+  "alpha_origin": 0.19896809352702755,
+  "margin_LMI_min_without_level": 1.0007468771587894e-06,
+  "discarded_radius_sum": 0.0,
+  "discarded_radius_max": 0.0,
+  "c": 35.39203118807325,
+  "c_cert": 35.21507103213288,
   "limited_by": "D'",
-  "margin_LMI_min": 1.0023278485985115e-06,
-  "time_s": 165.3,
-  "window_fraction": 0.4244,
+  "margin_LMI_min": 1.0007468771587894e-06,
+  "time_s": 174.4,
+  "window_fraction": 0.4234,
   "simulation": {
    "trajectories": 4000,
    "U_no_decrease": 0,
@@ -187,20 +190,20 @@
    "no_converge_1e-4": 0
   },
   "control": {
-   "pairs": 234793,
+   "pairs": 234823,
    "U_increases": 0,
    "exits_of_S_c": 0,
    "y_outside": 0,
-   "max_dU_over_xi2": -0.21081478305306833
+   "max_dU_over_xi2": -0.21417215472585205
   },
   "ellipsoid": {
-   "c": 19.302082791574932,
+   "c": 19.302082799935288,
    "limited_by": "D'",
-   "fail_without_level": 17,
-   "cells": 423,
-   "alpha_origin": 0.13882215043827228,
-   "window_fraction": 0.2068
+   "fail_without_level": 22,
+   "cells": 455,
+   "alpha_origin": 0.13882215043827034,
+   "window_fraction": 0.20713333333333334
   }
  },
- "time_s": 436.7
+ "time_s": 391.3
 }
