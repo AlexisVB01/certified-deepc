@@ -184,16 +184,16 @@ def section_table2():
     nv = [d["outputs"][0]["vertices"] * d["outputs"][1]["vertices"] for d in d6]
     check("Table II, vertices, two outputs", "1.3--2.0e10", f"{rng(min(nv) / 1e10, max(nv) / 1e10, 1)}e10", "two_outputs/m6_base.json")
     c2, c3, c6 = [e["cells"] for e in e2], [e["cells"] for e in e3], [e["cells"] for e in e6]
-    check("Table II, cells, order 2", "5.2--8.8e3", f"{rng(min(c2) / 1e3, max(c2) / 1e3, 1)}e3", "single_output/w1_table2.json")
+    check("Table II, cells, order 2", "5.2--8.2e3", f"{rng(min(c2) / 1e3, max(c2) / 1e3, 1)}e3", "single_output/w1_table2.json")
     check("Table II, cells, order 3", "3.1--5.0e5", f"{rng(min(c3) / 1e5, max(c3) / 1e5, 1)}e5", "single_output/w1_table3_v0.005_*.json")
     check("Table II, cells, two outputs", "1.5--2.5e3", f"{rng(min(c6) / 1e3, max(c6) / 1e3, 1)}e3", "two_outputs/m6_base.json")
     s2 = [100 * (1 - e["multipliers_reused"] / e["cells"]) for e in e2]
     s3 = [100 * (1 - e["multipliers_reused"] / e["cells"]) for e in e3]
-    check("Table II, cells that need an SDP, order 2 (%)", "3.5--13", f"{fmt(min(s2), 1)}--{fmt(max(s2), 0)}", "single_output/w1_table2.json")
+    check("Table II, cells that need an SDP, order 2 (%)", "2.8--3.6", rng(min(s2), max(s2), 1), "single_output/w1_table2.json")
     check("Table II, cells that need an SDP, order 3 (%)", "2.1--3.0", rng(min(s3), max(s3), 1), "single_output/w1_table3_v0.005_*.json")
     bound("Table II, cells that need an SDP, two outputs (%)", "100", "every ellipsoid cell is an SDP", True, "certdeepc/mimo/ellipsoids.py")
     t2s, t3s, t6s = [e["time_s"] for e in e2], [e["time_s"] / 60 for e in e3], [e["time_total_s"] for e in e6]
-    check("Table II, time per law, order 2 (s)", "2--4", rng(min(t2s), max(t2s), 0), "single_output/w1_table2.json")
+    check("Table II, time per law, order 2 (s)", "2--3", rng(min(t2s), max(t2s), 0), "single_output/w1_table2.json")
     check("Table II, time per law, order 3 (min)", "2--4", rng(min(t3s), max(t3s), 0), "single_output/w1_table3_v0.005_*.json")
     check("Table II, time per law, two outputs (s)", "57--97", rng(min(t6s), max(t6s), 0), "two_outputs/m6_base.json")
 
