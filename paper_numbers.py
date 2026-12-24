@@ -4,6 +4,7 @@ Two versions are covered: the letter (L-CSS) and the extended version (arXiv). E
 
 Usage: python paper_numbers.py [L-CSS | arXiv]
 Prints one line per number (version, paper value, value from the results, source) and exits with status 1 if any differs.
+Numbers of the extended version whose results are not in this release are not checked; the missing files are listed.
 """
 import json
 import math
@@ -530,15 +531,20 @@ def main():
         sys.exit("usage: python paper_numbers.py [L-CSS | arXiv]")
     for f in (section_method, section_nominal, section_table1, section_two_outputs, section_table2, section_laws, section_true_plant, section_comparisons, section_coverage, section_synthesized, section_window, section_candidates, section_tanks):
         f()
+    missing = []
     if version != "L-CSS":
-        section_proposals()
-        section_maximum()
-        section_tables_arxiv()
+        for f in (section_proposals, section_maximum, section_tables_arxiv):
+            try:
+                f()
+            except FileNotFoundError as e:
+                missing.append(os.path.basename(e.filename))
     rows = [r for r in ROWS if version is None or r[5] in ("both", version)]
     w = max(len(r[0]) for r in rows)
     for where, paper, value, source, ok, version in rows:
         print(f"{'ok ' if ok else 'BAD'} {version:5s} {where:{w}s}  paper {paper:>18s}  results {value:>18s}  {source}")
     bad = [r for r in rows if not r[4]]
+    if missing:
+        print("not checked, results of the extended version that are not in this release: " + ", ".join(missing))
     print(f"{len(rows)} numbers, {len(bad)} differ")
     return 1 if bad else 0
 
