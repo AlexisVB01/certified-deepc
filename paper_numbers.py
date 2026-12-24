@@ -172,7 +172,7 @@ def section_table2():
     for n, q, a in (("order 2", "order2", "3"), ("order 3", "order3", "7"), ("two outputs", "two_outputs", "29--75")):
         x = [e["affine_pieces"] for k, e in ev["pieces"].items() if k.startswith(q)]
         check(f"Table II, affine pieces of the DeePC law, {n}", a, ir(x) if min(x) < max(x) else str(min(x)), src)
-    for n, q, a in (("order 2", "order2", ("5.8/29", "10/50", "3.2/5")), ("order 3", "order3", ("9.7/139", "12/60", "3.7/7")), ("two outputs", "two_outputs", ("17/3228", "10/83", "3.1/17"))):
+    for n, q, a in (("order 2", "order2", ("4.3/29", "8.7/50", "2.6/5")), ("order 3", "order3", ("6.8/139", "8.5/60", "2.6/7")), ("two outputs", "two_outputs", ("14/3228", "8.6/83", "2.6/17"))):
         for nb, t in zip(("binary_tree", "4x4", "sat_linear"), a):
             x = ev[q][nb]
             check(f"Table II, evaluation time (us) and stored numbers, {nb}, {n}", t, f"{x['median_us']:.{0 if x['median_us'] >= 9.95 else 1}f}/{x['numbers']}", src)
@@ -298,7 +298,7 @@ def section_comparisons():
     mp = [e["MPC"]["over_X0"] for e in m.values()]
     check("Sec. V, least-squares MPC as V, area/X_0", "0.613", rng(min(mp), max(mp), 3), "single_output/comparison_mpc.json", ARX)
     c = load("single_output/cost.json")
-    check("Sec. V, DeePC QP (us)", "120", fmt(c["DeePC_QP_tol1e-9"]["mean_us"], 0), "single_output/cost.json")
+    check("Sec. V, DeePC QP, median (us)", "112", fmt(c["DeePC_QP_tol1e-9"]["median_us"], 0), "single_output/cost.json")
 
 
 def section_coverage():
@@ -420,7 +420,11 @@ def section_tanks():
     check("Sec. V, tank, DeePC law, realizations certified with a PWQ function (of 3)", "2", str(sum(e["certified"] for e in q)), k + "_pwq.json")
     q = [100 * e["window_fraction"] for e in q if e["certified"]]
     check("Sec. V, tank, DeePC law, fraction of D certified with a PWQ function (%)", "83--84", rng(min(q), max(q), 0), k + "_pwq.json")
-    q = [e["affine_pieces"] for i, e in load("single_output/evaluation_times.json")["pieces"].items() if i.startswith("tank|")]
+    ev = load("single_output/evaluation_times.json")
+    for nb, t in (("binary_tree", "13/3123"), ("sat_linear", "2.6/17")):
+        x = ev["tank"][nb]
+        check(f"Table II, evaluation time (us) and stored numbers, {nb}, tank", t, f"{x['median_us']:.{0 if x['median_us'] >= 9.95 else 1}f}/{x['numbers']}", "single_output/evaluation_times.json")
+    q = [e["affine_pieces"] for i, e in ev["pieces"].items() if i.startswith("tank|")]
     check("Table II, tank, affine pieces of the DeePC law", "67--77", rng(min(q), max(q), 0), "single_output/evaluation_times.json")
 
 
