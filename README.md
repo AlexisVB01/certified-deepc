@@ -85,7 +85,7 @@ The number of sampled windows also changes W: 4e4 in Table I, 6e4 in the amount 
 | Paper | Script (in `experiments/`) | Results (in `results/`) |
 |---|---|---|
 | Rank test (Sec. II; App. X) | `audit_checks.py rank`, `mimo_audit_checks.py` | `single_output/gaps_rank.json`, `two_outputs/m8_gaps.json` |
-| Orthants, width of the predictor set (Sec. III) | `audit_checks.py orthants`, `vertex_checks.py exact2`, `vertex_checks.py exact3` | `single_output/gaps_orthants.json`, `exact_vertices2.json`, `exact_vertices3.json` |
+| Orthants, width of the predictor set (Sec. III) | `audit_checks.py orthants`, `vertex_checks.py exact2`, `vertex_checks.py exact3 0.0025,0.0075` | `single_output/gaps_orthants.json`, `exact_vertices2.json`, `exact_vertices3.json` |
 | Nominal case (Sec. V) | `nominal.py`, `order3.py nominal` | `single_output/nominal.json`, `order3_nominal.json` |
 | Predictor set with noise (Sec. V) | `noise_chain.py`, `audit_checks.py volume` | `single_output/chain_noise.json`, `gaps_volume.json` |
 | Table I, area and fraction at 0.1 % | `memory_matrix.py table2`, `memory_matrix.py table3 0.005 ...` | `single_output/w1_table2.json`, `w1_table3_*.json` |
