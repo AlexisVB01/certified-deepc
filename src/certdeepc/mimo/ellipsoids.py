@@ -16,7 +16,8 @@ from certdeepc.deepc import U_fun, V_law, samples, weight
 from certdeepc.memory_design import origin_region
 from certdeepc.optim import LPO, max_eigval, cell_scale, cheb_solid, join_thin, lin, no_net, row_norm, normalize, prod, sdp, thin, wider
 from certdeepc.laws import law_of
-from certdeepc.verification import bound_U, form, light, origin_margin
+from certdeepc.forms import corner, form, form_U, local
+from certdeepc.verification import bound_U, light, origin_margin
 
 SLACK = 1e-4
 
@@ -82,10 +83,9 @@ def _margin(dm, M0, F, b, level):
     Tm = cell_scale(F, b)
     if Tm is None:
         return -np.inf, True
-    M0t = Tm.T @ M0 @ Tm
-    M0t, best = 0.5 * (M0t + M0t.T) / max(np.abs(M0t).max(), 1e-300), -np.inf
+    M0t, best = normalize(local(M0, Tm)), -np.inf
     for pairs in (False, True):
-        Mt = [normalize(Tm.T @ M @ Tm) for M in dm.mults(F, b, pairs) + ([level] if level is not None else [])]
+        Mt = [normalize(local(M, Tm)) for M in dm.mults(F, b, pairs) + ([level] if level is not None else [])]
         r = sdp(M0t, Mt, np.eye(len(M0t)), 1.0)
         if r is not None:
             best = max(best, -max_eigval(M0t + sum(x * M for x, M in zip(r[1], Mt))))
@@ -135,8 +135,7 @@ def task(a):
     r = dm.radii(E)
     nd = n - D - p
     db = np.zeros(cfg.m) if nd == 0 else dm.dbar
-    U = form(Ci, np.hstack([np.eye(D), np.zeros((D, n - D + 1))]), n + 1)
-    U[:D, :D] += dm.DW
+    U = form_U(Ci, dm.DW, n)
     A = np.zeros((D, n))
     A[:, :D] = cfg.SH + cfg.EU @ k + cfg.EY @ dm.f
     A[:, D:D + p] = cfg.EY * dm.wbar
@@ -173,9 +172,9 @@ def task(a):
             out.append(rad)
             continue
         F, b = no_net(F, b)
-        M0 = form(Cj, Wp, n + 1) + Wp.T @ dm.DW @ Wp - U
-        cell_list.append({"M0": 0.5 * (M0 + M0.T), "F": F, "b": b, "U": U, "rad": rad, "ir": ir, "i": i, "j": j, "sat": bool(np.linalg.norm(k) < 1e-9),
-                    "orig": bool(np.all(b >= -1e-10)) and np.abs(M0[-1]).max() < 1e-9 and nd == 0})
+        M0 = form(Cj, Wp) + Wp.T @ dm.DW @ Wp - U
+        cell_list.append({"M0": M0, "F": F, "b": b, "U": U, "rad": rad, "ir": ir, "i": i, "j": j, "sat": bool(np.linalg.norm(k) < 1e-9),
+                    "orig": bool(np.all(b >= -1e-10)) and np.abs(M0.matrix()[-1]).max() < 1e-9 and nd == 0})
     return {"cell_list": cell_list, "c_Y": c_Y, "c_I": c_I, "piece": 1, "without_extremes": without, "failures_Y": nY, "failures_I": nI, "t": time.time() - t0, "thin": thin(out)}
 
 
@@ -189,11 +188,7 @@ def t_margin(a):
     c, dm, nv = a
     if c["orig"]:
         return origin_margin(dm, c["M0"]), False
-    E = None
-    if nv is not None:
-        E = -c["U"].copy()
-        E[-1, -1] += nv
-    return margin(dm, c["M0"], c["F"], c["b"], E)
+    return margin(dm, c["M0"], c["F"], c["b"], None if nv is None else -c["U"] + corner(dm.n + 1, nv))
 
 
 def t_bound(a):

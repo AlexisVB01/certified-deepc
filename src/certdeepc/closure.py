@@ -193,6 +193,12 @@ class Regions:
         lab = [("c", i) for i in no] + [("l", i) for i in a]
         return np.vstack([[F[k] / n[k] for k in ok], self.Fb]), np.r_[np.array([b[k] / n[k] for k in ok], dtype=object), self.bb], [lab[k] for k in ok] + [("b", j) for j in range(len(self.bb))], Kz, kz
 
+    def forms(self, Kz, kz):
+        """V = xi'H xi + h'xi + c on the region with maps (Kz, kz), 60 digits: (H, h, c)."""
+        Gx, g0 = self.M + self.N.dot(Kz), self.N.dot(kz)
+        Cg = self.C.dot(g0)
+        return Gx.T.dot(self.C.dot(Gx)), 2 * Gx.T.dot(Cg), g0.dot(Cg)
+
     def region(self, a, vertices=False):
         """Critical region of an active set, with the fields of Case.region plus the labels of its facets and its inradius; None if not full-dimensional."""
         a = list(a)
@@ -206,10 +212,10 @@ class Regions:
             return None
         k = facets(F, b)
         Gx, g0 = self.M + self.N.dot(Kz), self.N.dot(kz)
-        CG, Cg = self.C.dot(Gx), self.C.dot(g0)
-        Ku, ku, H = _flo(self.U0.dot(Gx)), _flo(self.U0.dot(g0)), _flo(Gx.T.dot(CG))
+        H, h, c = self.forms(Kz, kz)
+        Ku, ku, H = _flo(self.U0.dot(Gx)), _flo(self.U0.dot(g0)), _flo(H)
         one, F2, b2, own = len(ku) == 1, _flo(F[k]), _flo(b[k]), np.array([lab[i][0] != "b" for i in k])
-        reg = {"active": tuple(a), "F": F2[own], "b": b2[own], "Fall": F2, "ball": b2, "Ku": Ku.ravel() if one else Ku, "ku": float(ku[0]) if one else ku, "H": 0.5 * (H + H.T), "h": 2 * _flo(Gx.T.dot(Cg)), "c": float(g0.dot(Cg)), "center": _flo(x),
+        reg = {"active": tuple(a), "F": F2[own], "b": b2[own], "Fall": F2, "ball": b2, "Ku": Ku.ravel() if one else Ku, "ku": float(ku[0]) if one else ku, "H": 0.5 * (H + H.T), "h": _flo(h), "c": float(c), "center": _flo(x),
                "_labels": [lab[i] for i in k], "_radius": float(r), "_exact": (F[k], b[k])}
         if vertices:
             reg["vertices"], reg["volume"] = vertices_volume(F2, b2, reg["center"])
@@ -387,6 +393,7 @@ def _close(cs, law, vertices, limit):
     vX = volume(*X)[0]
     new = sorted((a for a in regs if a not in set(old)), key=lambda a: -regs[a]["_radius"])
     out = {k: x for k, x in law.items() if k not in ("volume", "volume_sum", "gaps", "V_min_gaps", "without_region", "active_tried", "complete")}
+    out["case"] = cs
     out.update({"regions": [{k: x for k, x in regs[a].items() if k[0] != "_"} for a in old_in + new], "hk": hk, "dk": dk, "complete": count["open"] == 0,
                 "closure": {**count, "regions_before": len(old), "regions": len(regs), "added": len(new), "dropped": len(old) - len(old_in), "smallest_radius": min(g["_radius"] for g in regs.values()), "largest_discarded_radius": R.discarded, "facets_X": len(hk), "facets_X_before": len(law["hk"]), "volume_error_rel": float(vol / vX - 1), "time_s": round(time.time() - t0, 1)},
                 "volume": float(vX), "volume_sum": float(vol)})

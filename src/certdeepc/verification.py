@@ -9,6 +9,7 @@ import scipy.sparse as sp
 
 from .config import MARGIN_MIN, TOL_LP, TOL_SDP
 from .deepc import state_area, area_fraction, weight
+from .forms import block, corner, exact_forms, form, form_U, local, matrix
 from .optim import AJ, SOLVED, max_eigval, cheb, cheb_solid, cell_scale, join_thin, lin, lp_max, no_net, row_norm, normalize, prod, sdp, thin, wider
 
 
@@ -51,15 +52,6 @@ class Domain:
         return [lin(f, x, NN) for f, x in zip(F, b)] + self.prod + self.Q + ([prod(F[i], b[i], F[j], b[j]) for i in range(len(F)) for j in range(i, len(F))] if pairs else [])
 
 
-def form(g, Tm, NN):
-    """Quadratic form of V_g(Tm [z; 1])."""
-    e = np.zeros(NN)
-    e[-1] = 1.0
-    q = np.outer(Tm.T @ g["h"], e)
-    M = Tm.T @ g["H"] @ Tm + 0.5 * (q + q.T) + g["c"] * np.outer(e, e)
-    return 0.5 * (M + M.T)
-
-
 def margin(dm, M0, F, b, level=None):
     """Normalized margin of the cell LMI (a posteriori eigenvalue); > 0: certified. A thin cell that fails is retried on larger cells that contain it."""
     best = _margin(dm, M0, F, b, level)
@@ -76,11 +68,10 @@ def _margin(dm, M0, F, b, level):
     Tm = cell_scale(F, b)
     if Tm is None:
         return -np.inf
-    M0t = Tm.T @ M0 @ Tm
-    M0t = 0.5 * (M0t + M0t.T) / max(np.abs(M0t).max(), 1e-300)
+    M0t = normalize(local(M0, Tm))
     best = -np.inf
     for pairs in (False, True):
-        Mt = [normalize(Tm.T @ M @ Tm) for M in dm.mults(F, b, pairs) + ([level] if level is not None else [])]
+        Mt = [normalize(local(M, Tm)) for M in dm.mults(F, b, pairs) + ([level] if level is not None else [])]
         r = sdp(M0t, Mt, np.eye(len(M0t)), 1.0)
         if r is not None:
             best = max(best, -max_eigval(M0t + sum(x * M for x, M in zip(r[1], Mt))))
@@ -91,7 +82,7 @@ def _margin(dm, M0, F, b, level):
 
 def origin_margin(dm, M0):
     """Origin cell (homogeneous form): largest alpha with M0 + alpha I <= 0."""
-    n = dm.n
+    n, M0 = dm.n, matrix(M0)
     Ms = [m[:n, :n] for m in dm.Q]
     r = sdp(M0[:n, :n], Ms, np.eye(n), 1e3) if Ms else (0.0, [])
     return -np.inf if r is None else -max_eigval(M0[:n, :n] + sum((x * M for x, M in zip(r[1], Ms)), np.zeros((n, n))))
@@ -129,9 +120,8 @@ def bound_sdp(dm, MU, F, b):
     if Tm is None:
         x, r = cheb(F, b)
         return np.inf if (x is None or r < -10 * TOL_LP) else 0.0
-    E = np.zeros_like(MU)
-    E[-1, -1] = 1.0
-    Ut, r = Tm.T @ MU @ Tm, None
+    Ut, r = local(MU, Tm), None
+    E = corner(len(Ut), 1.0)
     for pairs in (True, False):
         Ms = [normalize(Tm.T @ M @ Tm) for M in dm.mults(F, b, pairs)]
         r = sdp(-Ut, Ms, E, 1e4)
@@ -152,7 +142,7 @@ def bound_U(dm, MU, F, b):
 
 def light(law):
     """Law reduced to what the worker processes need."""
-    return {"hk": law["hk"], "dk": law["dk"], "regions": [{k: g[k] for k in ("F", "b", "H", "h", "c")} for g in law["regions"]]}
+    return {"hk": law["hk"], "dk": law["dk"], "regions": [{k: g[k] for k in ("F", "b", "V")} for g in exact_forms(law)["regions"]]}
 
 
 def next_regions(dm, reg):
@@ -171,7 +161,7 @@ def next_regions(dm, reg):
 def task(a):
     """One piece (law region x region C_i of V): cells of (D'), levels c_Y and c_I of the output tests and LP slacks."""
     ir, reg, i, law, dm = a
-    cfg, Ci, n, NN, D = dm.cfg, law["regions"][i], dm.n, dm.n + 1, dm.cfg.D
+    cfg, Ci, n, D = dm.cfg, law["regions"][i], dm.n, dm.cfg.D
     Fe, be = dm.extra()
     pad = lambda F: np.hstack([F, np.zeros((len(F), n - D))])
     F1, b1 = row_norm(np.vstack([pad(reg["F"]), pad(Ci["F"]), dm.Fb, Fe]), np.r_[reg["b"], Ci["b"], dm.bb, be])
@@ -179,8 +169,7 @@ def task(a):
     if rad <= 0:
         return {"cell_list": [], "c_Y": np.inf, "c_I": np.inf, "sl_Y": np.inf, "sl_I": np.inf, "thin": thin([rad])}
     F1, b1 = no_net(F1, b1)
-    U = form(Ci, np.hstack([np.eye(D), np.zeros((D, n - D + 1))]), NN)
-    U[:D, :D] += dm.DW
+    U = form_U(Ci, dm.DW, n)
     A, m = next_regions(dm, reg)
     c_Y = c_I = sl_Y = sl_I = np.inf
     for sg, lim in ((1, cfg.y_max), (-1, -cfg.y_inf)):
@@ -206,9 +195,9 @@ def task(a):
             out.append(rad)
             continue
         F, b = no_net(F, b)
-        M0 = form(Cj, Wp, NN) + Wp.T @ dm.DW @ Wp - U
-        cell_list.append({"M0": 0.5 * (M0 + M0.T), "F": F, "b": b, "U": U, "rad": rad, "ir": ir, "i": i, "j": j, "sat": bool(np.linalg.norm(reg["k"]) < 1e-9),
-                    "orig": bool(np.all(b >= -1e-10)) and np.abs(M0[-1]).max() < 1e-9 and not dm.hd})
+        M0 = form(Cj, Wp) + Wp.T @ dm.DW @ Wp - U
+        cell_list.append({"M0": M0, "F": F, "b": b, "U": U, "rad": rad, "ir": ir, "i": i, "j": j, "sat": bool(np.linalg.norm(reg["k"]) < 1e-9),
+                    "orig": bool(np.all(b >= -1e-10)) and np.abs(M0.matrix()[-1]).max() < 1e-9 and not dm.hd})
     return {"cell_list": cell_list, "c_Y": c_Y, "c_I": c_I, "sl_Y": sl_Y, "sl_I": sl_I, "thin": thin(out)}
 
 
@@ -217,11 +206,7 @@ def t_margin(a):
     c, dm, nv = a
     if c["orig"]:
         return origin_margin(dm, c["M0"])
-    E = None
-    if nv is not None:
-        E = -c["U"].copy()
-        E[-1, -1] += nv
-    return margin(dm, c["M0"], c["F"], c["b"], E)
+    return margin(dm, c["M0"], c["F"], c["b"], None if nv is None else -c["U"] + corner(dm.n + 1, nv))
 
 
 def t_alpha(a):
@@ -229,9 +214,7 @@ def t_alpha(a):
     c, dm = a
     if c["orig"]:
         return origin_margin(dm, c["M0"])
-    Id = np.zeros_like(c["M0"])
-    Id[:dm.cfg.D, :dm.cfg.D] = np.eye(dm.cfg.D)
-    r = sdp(c["M0"], dm.mults(c["F"], c["b"], True), Id, 1e3)
+    r = sdp(matrix(c["M0"]), dm.mults(c["F"], c["b"], True), block(dm.n + 1, np.eye(dm.cfg.D)), 1e3)
     return -np.inf if r is None else r[0]
 
 

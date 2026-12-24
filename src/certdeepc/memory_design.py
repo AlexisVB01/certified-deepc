@@ -7,7 +7,7 @@ import numpy as np
 from .deepc import V_law, samples, weight
 from .optim import max_eigval, cheb, cell_scale, lin, normalize, row_norm, prod, sdp
 from .laws import law_of, origin_gain
-from .verification import form
+from .forms import exact_forms, form_U, local, matrix
 
 
 def origin_region(law):
@@ -108,7 +108,7 @@ def _kappa_set(g, F, b, U, D, floor):
     Tm = cell_scale(F, b)
     if Tm is None:
         return floor
-    M0 = -Tm.T @ U @ Tm
+    M0 = -local(U, Tm)
     s = max(np.abs(M0).max(), 1e-300)
     Ms = [normalize(Tm.T @ M @ Tm) for M in [lin(f, x, D + 1) for f, x in zip(F, b)] + [prod(F[i], b[i], F[j], b[j]) for i in range(len(F)) for j in range(i, len(F))]]
     Id = Tm.T @ I0 @ Tm / s
@@ -132,10 +132,9 @@ def _kappa_region(a):
     D = cfg.D
     F, b = row_norm(np.vstack([g["F"], cfg.F_box]), np.r_[g["b"], cfg.b_box])
     rad = cheb(F, b)[1]
-    U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
-    U[:D, :D] += DW
-    if np.all(b >= -1e-10) and np.abs(U[-1]).max() < 1e-9:
-        return float(np.linalg.eigvalsh(U[:D, :D]).min())
+    U = form_U(g, DW, D)
+    if np.all(b >= -1e-10) and np.abs((Ud := matrix(U))[-1]).max() < 1e-9:
+        return float(np.linalg.eigvalsh(Ud[:D, :D]).min())
     return max(_kappa_set(g, F, b + q, U, D, floor) for q in ((0.0,) if rad > 1e-5 else (1e-6, 1e-5, 1e-4, 1e-3)))
 
 
@@ -143,6 +142,6 @@ def kappa_prime(law, w, pool=None):
     """{smallest eigenvalue of W, certified kappa' = min U / |xi|^2 over the regions (>= smallest eigenvalue, since V >= 0)}."""
     DW = weight(law["cfg"], w)
     lm = float(np.linalg.eigvalsh(DW).min())
-    tasks = [(g, law["cfg"], DW, lm) for g in law["regions"]]
+    tasks = [(g, law["cfg"], DW, lm) for g in exact_forms(law)["regions"]]
     k = list((pool.map if pool is not None else map)(_kappa_region, tasks))
     return {"eigval_min_W": lm, "eigval_max_W": float(np.linalg.eigvalsh(DW).max()), "kappa_prime": float(max(lm, min(k))), "eigval_min_U_origin": float(np.linalg.eigvalsh(origin_region(law)["H"] + DW).min())}

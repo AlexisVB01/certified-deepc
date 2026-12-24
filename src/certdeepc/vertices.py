@@ -11,7 +11,8 @@ from scipy.spatial import HalfspaceIntersection, QhullError
 from .config import EMPTY_RADIUS, MARGIN_MIN
 from .deepc import U_fun, state_area, area_fraction, samples
 from .optim import cheb, cheb_solid, cell_scale, join_thin, lp_max, no_net, row_norm, sdp, thin, wider
-from .verification import Domain, bound_QP, bound_sdp, form, light
+from .forms import corner, form, form_U, local
+from .verification import Domain, bound_QP, bound_sdp, light
 
 
 
@@ -120,28 +121,34 @@ def _piece(reg, Ci, cfg):
     return F1, b1, P
 
 
-def _L(E, Pr, mult, M0, level):
-    l, p, Lam, q = mult
-    n = M0.shape[0]
-    w = E.T @ l
-    S = M0.copy()
-    S[:, -1] += 0.5 * w
-    S[-1, :] += 0.5 * w
+def _L(E, Pr, mult, Tm):
+    """Tm' [sum of the multipliers of the cell {E [z; 1] >= 0}] Tm."""
+    l, p, Lam, _ = mult
+    a = np.outer(Tm.T @ (E.T @ l), Tm[-1])
+    S = 0.5 * (a + a.T)
     if p is not None:
-        S = S + np.tensordot(p, Pr, axes=1)
+        S = S + Tm.T @ np.tensordot(p, Pr, axes=1) @ Tm
     if Lam is not None:
-        K = E.T @ Lam @ E
+        K = E @ Tm
+        K = K.T @ Lam @ K
         S = S + 0.5 * (K + K.T)
-    if level is not None and q > 0:
-        S = S + q * level
     return S
+
+
+def _value(E, Pr, mult, M0, level, Tm):
+    """(largest eigenvalue of Tm' [M0 + multipliers] Tm, largest entry of Tm' M0 Tm)."""
+    A = local(M0, Tm)
+    S = A + _L(E, Pr, mult, Tm)
+    if level is not None and mult[3] > 0:
+        S = S + mult[3] * local(level, Tm)
+    return float(np.linalg.eigvalsh(0.5 * (S + S.T)).max()), max(np.abs(A).max(), 1e-300)
 
 
 def _margin(M0, F, b, dm, level, memo, cache_key, Pr, check_empty=False):
     E = np.hstack([-F, b[:, None]])
     for Tm, mult in memo.get(cache_key, []):
-        M0t = Tm.T @ M0 @ Tm
-        m = -float(np.linalg.eigvalsh(Tm.T @ _L(E, Pr, mult, M0, level) @ Tm).max()) / max(np.abs(M0t).max(), 1e-300)
+        x, s0 = _value(E, Pr, mult, M0, level, Tm)
+        m = -x / s0
         if m > 10 * MARGIN_MIN:
             return m, True
     if check_empty:
@@ -165,13 +172,13 @@ def _solve(M0, F, b, dm, level, Pr):
     E, Tm = np.hstack([-F, b[:, None]]), cell_scale(F, b)
     if Tm is None:
         return -np.inf, None
-    M0t = Tm.T @ M0 @ Tm
+    M0t = local(M0, Tm)
     s0 = max(np.abs(M0t).max(), 1e-300)
-    M0t = 0.5 * (M0t + M0t.T) / s0
+    M0t = M0t / s0
     best, nf = (-np.inf, None), len(F)
     for pairs in (False, True):
         Ms = dm.mults(F, b, pairs) + ([level] if level is not None else [])
-        Mt = [Tm.T @ M @ Tm for M in Ms]
+        Mt = [local(M, Tm) for M in Ms]
         es = np.array([max(np.abs(M).max(), 1e-300) for M in Mt])
         r = sdp(M0t, [M / e for M, e in zip(Mt, es)], np.eye(len(M0t)), 1.0)
         if r is not None:
@@ -182,7 +189,7 @@ def _solve(M0, F, b, dm, level, Pr):
                 iu = np.triu_indices(nf)
                 Lam[iu] = lam[k:k + len(iu[0])]
             mult = (lam[:nf], lam[nf:nf + dm.cfg.D], Lam, lam[-1] if level is not None else 0.0)
-            m = -float(np.linalg.eigvalsh(Tm.T @ _L(E, Pr, mult, M0, level) @ Tm).max()) / s0
+            m = -_value(E, Pr, mult, M0, level, Tm)[0] / s0
             if m > best[0]:
                 best = (m, (Tm, mult))
         if best[0] > 1e-2:
@@ -193,14 +200,13 @@ def _solve(M0, F, b, dm, level, Pr):
 def task(a):
     """One piece (region x C_i) at all vertices. Mode 'all': (Y), (I) and (D') without level; mode 'level': only the listed cells, with {U <= c}."""
     ir, reg, i, law, dm, Fv, mode, c, which = a
-    cfg, Ci, D, NN = dm.cfg, law["regions"][i], dm.cfg.D, dm.cfg.D + 1
+    cfg, Ci, D = dm.cfg, law["regions"][i], dm.cfg.D
     q = _piece(reg, Ci, cfg)
     nothing = {"ir": ir, "i": i, "fail": [], "c_Y": np.inf, "c_I": np.inf, "cells": 0, "reused": 0, "margin": np.inf, "origin": np.inf}
     if isinstance(q, float):
         return {**nothing, "thin": thin([q])}
     F1, b1, P = q
-    U = form(Ci, np.hstack([np.eye(D), np.zeros((D, 1))]), NN)
-    U[:D, :D] += dm.DW
+    U = form_U(Ci, dm.DW, D)
     A0 = cfg.SH + np.outer(np.eye(D)[cfg.IU], reg["k"])
     m = np.zeros(D)
     m[cfg.IU] = reg["c"]
@@ -233,10 +239,7 @@ def task(a):
                 pass
             for v in np.where((base[:, None] + h[cfg.IY] * Yv).max(0) > d + 1e-8)[0]:
                 c_I = min(c_I, boundU(np.vstack([F1, -(A0.T @ h + h[cfg.IY] * Fv[v])]), np.r_[b1, float(h @ m) - d]))
-    level = None
-    if c is not None:
-        level = -U.copy()
-        level[-1, -1] += c
+    level = None if c is None else -U + corner(D + 1, c)
     memo, out, result = {}, [], {**nothing, "c_Y": c_Y, "c_I": c_I}
     base_U = None
     for j, Cj in enumerate(law["regions"]):
@@ -259,11 +262,10 @@ def task(a):
             F, b = row_norm(np.vstack([F1, FA[keep] + np.outer(hy[keep], Fv[v])]), np.r_[b1, -r0[keep]])
             A = A0 + np.outer(ey, Fv[v])
             Wp = np.hstack([A, m[:, None]])
-            M0 = form(Cj, Wp, NN) + Wp.T @ dm.DW @ Wp - U
-            M0 = 0.5 * (M0 + M0.T)
-            if bool(np.all(b >= -1e-10)) and np.abs(M0[-1]).max() < 1e-9:
+            M0 = form(Cj, Wp) + Wp.T @ dm.DW @ Wp - U
+            if bool(np.all(b >= -1e-10)) and np.abs((Md := M0.matrix())[-1]).max() < 1e-9:
                 result["cells"] += 1
-                al = -float(np.linalg.eigvalsh(M0[:D, :D]).max())
+                al = -float(np.linalg.eigvalsh(Md[:D, :D]).max())
                 result["origin"] = min(result["origin"], al)
                 if al <= 0:
                     result["fail"].append((ir, i, j, int(v), True, 0.0))

@@ -19,7 +19,7 @@ def save_case(path, U, Y, v, rel, law, sets=None):
     out = {"U": np.asarray(U), "Y": np.asarray(Y), "v": np.float64(v), "rel": np.float64(rel)}
     meta = {"law": {}, "regions": [], "sets": []}
     for k, x in law.items():
-        if k in ("cfg", "regions"):
+        if k in ("cfg", "regions", "case"):
             continue
         if isinstance(x, np.ndarray):
             out["law_" + k] = x
@@ -28,6 +28,8 @@ def save_case(path, U, Y, v, rel, law, sets=None):
     for i, g in enumerate(law["regions"]):
         m = {}
         for k, x in g.items():
+            if k == "V":
+                continue
             if isinstance(x, np.ndarray):
                 out[f"region{i}_{k}"] = x
             else:
@@ -53,7 +55,7 @@ def load_case(path, cfg, build):
     d = np.load(path)
     meta = json.loads(str(d["meta_json"]))
     cs = build(d["U"], d["Y"], float(d["v"]), float(d["rel"]))
-    law = {"cfg": cfg, **meta["law"]}
+    law = {"cfg": cfg, **meta["law"], "case": cs}
     regs = [dict(m) for m in meta["regions"]]
     sets = [dict(m) for m in meta["sets"]]
     for k in d.files:

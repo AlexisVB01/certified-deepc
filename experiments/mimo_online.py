@@ -12,7 +12,8 @@ import multiprocessing as mp
 from certdeepc.deepc import U_fun, samples
 from certdeepc.optim import cheb_solid, row_norm
 from certdeepc.online_noise import _DomXi, t_mar, t_mu, t_last
-from certdeepc.verification import form, origin_margin
+from certdeepc.forms import exact_forms, form_U
+from certdeepc.verification import origin_margin
 from certdeepc.mimo.ellipsoids import MARGIN_MIN, DomainE, bound, design_W, fraction, pieces, t_bound
 from mimo_minimal import case
 from mimo_laws import save
@@ -30,14 +31,12 @@ def t_dom(a):
     _, rad, b = cheb_solid(F, b)
     if rad <= 0:
         return np.inf
-    U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
-    U[:D, :D] += DW
-    return bound(dx, U, F, b)
+    return bound(dx, form_U(g, DW, D), F, b)
 
 
 def certify(pool, cs, law, set_kind, R, W, von):
     """Certificate with online noise for one law."""
-    t0, cfg, regs = time.time(), cs.cfg, regs_of(R, law)
+    t0, cfg, regs = time.time(), cs.cfg, regs_of(R, exact_forms(law))
     om, nu = np.tile(von, cfg.T), cfg.nu
     dbar = np.max([np.abs(np.atleast_2d(g["k"])[:, nu:]) @ om for g in regs], axis=0)
     gains, dbar = dbar, np.minimum(dbar, 2 * np.array(cfg.ub))

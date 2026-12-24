@@ -10,15 +10,14 @@ from .deepc import U_fun, samples
 from .optim import cheb_solid, cell_scale, lin, row_norm, normalize, prod, sdp, wider
 from .plant import step_windows
 from .laws import law_of, regions_of
-from .verification import Domain, cells, bound_U, form, margin, origin_margin, t_bound
+from .forms import block, corner, exact_forms, form_U, local
+from .verification import Domain, cells, bound_U, margin, origin_margin, t_bound
 
 
 def with_alpha(M0, alpha, mu_d2, D):
     """Cell form shifted by alpha |xi|^2 and mu dbar^2."""
-    M = M0.copy()
-    M[:D, :D] += alpha * np.eye(D)
-    M[-1, -1] -= mu_d2
-    return M
+    n = len(M0.rest)
+    return M0 + block(n, alpha * np.eye(D)) + corner(n, -mu_d2)
 
 
 def t_mu(a):
@@ -36,21 +35,15 @@ def _mu(c, b, dm, nv, alpha):
     Tm = cell_scale(c["F"], b)
     if Tm is None:
         return np.inf
-    M0t = Tm.T @ with_alpha(c["M0"], alpha, 0.0, dm.cfg.D) @ Tm
-    E = np.zeros_like(M0t)
-    E[-1, -1] = 1.0
-    level = -c["U"].copy()
-    level[-1, -1] += nv
-    r = sdp(0.5 * (M0t + M0t.T), [normalize(Tm.T @ M @ Tm) for M in dm.mults(c["F"], b, True) + [level]], E, 0.0)
+    M0t, level = local(with_alpha(c["M0"], alpha, 0.0, dm.cfg.D), Tm), -c["U"] + corner(dm.n + 1, nv)
+    r = sdp(M0t, [normalize(local(M, Tm)) for M in dm.mults(c["F"], b, True) + [level]], corner(dm.n + 1, 1.0), 0.0)
     return np.inf if r is None else max(-r[0], 0.0)
 
 
 def t_mar(a):
     """Margin of one cell with online noise (worker)."""
     c, dm, nv, alpha, mu_d2 = a
-    level = -c["U"].copy()
-    level[-1, -1] += nv
-    return margin(dm, with_alpha(c["M0"], alpha, mu_d2, dm.cfg.D), c["F"], c["b"], level)
+    return margin(dm, with_alpha(c["M0"], alpha, mu_d2, dm.cfg.D), c["F"], c["b"], -c["U"] + corner(dm.n + 1, nv))
 
 
 def t_last(a):
@@ -61,14 +54,10 @@ def t_last(a):
     r2 = mu_d2 / alpha
     if max(0.0, -b.min()) > np.sqrt(r2):
         return -np.inf
-    U = form(Ci, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
-    U[:D, :D] += DW - alpha * np.eye(D)
-    U[-1, -1] += mu_d2
-    S = np.diag(np.r_[np.full(D, np.sqrt(r2)), 1.0])
-    E = np.zeros((D + 1, D + 1))
-    E[-1, -1] = 1.0
+    U = form_U(Ci, DW - alpha * np.eye(D), D) + corner(D + 1, mu_d2)
+    S, E = np.diag(np.r_[np.full(D, np.sqrt(r2)), 1.0]), corner(D + 1, 1.0)
     Ms = [np.diag(np.r_[-np.ones(D), 1.0])] + [normalize(S @ lin(f, x, D + 1) @ S) for f, x in zip(F, b)]
-    Ut = S @ U @ S
+    Ut = local(U, S)
     e = np.abs(Ut).max()
     r = sdp(Ut / e, Ms, E, 0.0)
     if r is None:
@@ -103,15 +92,14 @@ def domain_margin_c(law, dm, v_on):
             _, r, b = cheb_solid(F, b)
             if r <= 0:
                 continue
-            U = form(g, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
-            U[:D, :D] += dm.DW
+            U = form_U(g, dm.DW, D)
             c = min(c, next((x for x in (bound_U(dx, U, F, b + q) for q in (0.0, 1e-6, 1e-5, 1e-4)) if x > 0), 0.0))    # 0: the solver found no bound; a slightly larger set gives a valid one
     return c
 
 
 def certify(pool, cs, law, R, tb, v_on, alphas=(0.1, 0.25, 0.4, 0.55, 0.7, 0.85), w=None):
     """Certificate with online noise for a network R, or for the DeePC law if R is None (if its domain leaves no margin, the measured window is projected to X and dbar is doubled)."""
-    t0, cfg, regs = time.time(), cs.cfg, regions_of(R, law)
+    t0, cfg, regs = time.time(), cs.cfg, regions_of(R, exact_forms(law))
     kn = [float(np.abs(g["k"][cfg.T:]).sum()) for g in regs]
     fac, dm0, cd = 1.0, Domain(cfg, tb["f"], tb["P"], w, cs=cs), None
     if R is None:

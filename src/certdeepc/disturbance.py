@@ -18,8 +18,9 @@ from .laws import law_of
 from .online_noise import t_last
 from .optim import cell_scale, cheb_solid, join_thin, lp_max, row_norm, sdp, thin, wider
 from .plant import simulate_open_loop
-from .verification import bound_QP, bound_sdp, form, light
-from .vertices import _L, _margin, _piece
+from .forms import block, corner, form, form_U, local
+from .verification import bound_QP, bound_sdp, light
+from .vertices import _margin, _piece, _value
 
 ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 0.9)
 
@@ -66,8 +67,7 @@ def _cells(a, need=None):
                     keep = np.where(hi[:, v] + r0 > -1e-12)[0]
                     F, b = row_norm(np.vstack([F1, FA[keep] + np.outer(hy[keep], Fv[v])]), np.r_[b1, -r0[keep]])
                     W = np.hstack([A0 + np.outer(ey, Fv[v]), m[:, None]])
-                    M0 = form(Cj, W, D + 1) + W.T @ dm.DW @ W - U
-                    yield (j, tuple(keep)), F, b, 0.5 * (M0 + M0.T)
+                    yield (j, tuple(keep)), F, b, form(Cj, W) + W.T @ dm.DW @ W - U
 
 
 def _start(a):
@@ -80,8 +80,7 @@ def _start(a):
     if P is None:
         P = np.array(list(itertools.product(*[(-lp_max(-e, F1, b1), lp_max(e, F1, b1)) for e in np.eye(dm.cfg.D)])))       # corners of a box that contains the piece
     D, Ci = dm.cfg.D, law["regions"][i]
-    U = form(Ci, np.hstack([np.eye(D), np.zeros((D, 1))]), D + 1)
-    U[:D, :D] += dm.DW
+    U = form_U(Ci, dm.DW, D)
     return reg, Ci, law, dm, Fv, bars, F1, b1, P, U
 
 
@@ -110,10 +109,7 @@ def t_levels(a):
 
 
 def _shift(M0, alpha, gamma, D):
-    M = M0.copy()
-    M[:D, :D] += alpha * np.eye(D)
-    M[-1, -1] -= gamma
-    return M
+    return M0 + block(D + 1, alpha * np.eye(D)) + corner(D + 1, -gamma)
 
 
 def t_gamma(a):
@@ -123,15 +119,13 @@ def t_gamma(a):
     if isinstance(q, float):
         return 0.0
     dm, U = q[3], q[-1]
-    D, Pr, level, memo = dm.cfg.D, np.array(dm.prod), -U.copy(), {}
-    level[-1, -1] += c
-    E = np.zeros((D + 1, D + 1))
-    E[-1, -1] = 1.0
+    D, Pr, memo = dm.cfg.D, np.array(dm.prod), {}
+    level, E = -U + corner(D + 1, c), corner(D + 1, 1.0)
     for key, F, b, M0 in _cells(q):
         M = _shift(M0, alpha, gamma, D)
         E0, done = np.hstack([-F, b[:, None]]), False
         for Tm, mult in memo.get(key, []):
-            if np.linalg.eigvalsh(Tm.T @ _L(E0, Pr, mult, M, level) @ Tm).max() <= 0:
+            if _value(E0, Pr, mult, M, level, Tm)[0] <= 0:
                 done = True
                 break
         if done:
@@ -144,11 +138,11 @@ def t_gamma(a):
             Tm = cell_scale(F, b2)
             if Tm is None:
                 continue
-            nf, Mt = len(F), Tm.T @ _shift(M0, alpha, 0.0, D) @ Tm
+            nf, Mt = len(F), local(_shift(M0, alpha, 0.0, D), Tm)
             s0 = max(np.abs(Mt).max(), 1e-300)
-            Ms = [Tm.T @ x @ Tm for x in dm.mults(F, b2, True) + [level]]
+            Ms = [local(x, Tm) for x in dm.mults(F, b2, True) + [level]]
             es = np.array([max(np.abs(x).max(), 1e-300) for x in Ms])
-            r = sdp(0.5 * (Mt + Mt.T) / s0, [x / e for x, e in zip(Ms, es)], E, 0.0)
+            r = sdp(Mt / s0, [x / e for x, e in zip(Ms, es)], E, 0.0)
             if r is not None:
                 break
         if r is None:
@@ -171,8 +165,7 @@ def t_verify(a):
     if isinstance(q, float):
         return {"cells": 0, "margin": np.inf, "thin": thin([q])}
     dm, U = q[3], q[-1]
-    D, Pr, level, memo, n, mg, out = dm.cfg.D, np.array(dm.prod), -U.copy(), {}, 0, np.inf, []
-    level[-1, -1] += c
+    D, Pr, level, memo, n, mg, out = dm.cfg.D, np.array(dm.prod), -U + corner(dm.cfg.D + 1, c), {}, 0, np.inf, []
     for key, F, b, M0 in _cells(q):
         m, r = _margin(_shift(M0, alpha, gamma, D), F, b, dm, level, memo, key, Pr, True)
         if m is None:

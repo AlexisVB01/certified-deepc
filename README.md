@@ -54,6 +54,8 @@ The certificates rest on LPs, SDPs and a QP solved in floating point, and the no
 
 **Solver messages.** HiGHS may print "Solve error" and CVXPY "Solution may be inaccurate"; neither decides a certificate. The LPs with the first message remove redundant rows of a cell. They are solved again with bounds of 1e3 on the variables, and a row stays if its LP is still not solved, so the cell is unchanged. In the tests (Y) and (I), an LP without solution counts as a failed test. The second message comes from the design of W, which is only a proposal (with the stored W it is not solved). The SDP of a cell is accepted only if its normalized margin exceeds 1e-7.
 
+**Thin regions.** Where the active rows of the DeePC problem are nearly dependent, the regions of V are very thin and the coefficients of V reach 1e14 there, while V stays of the order of 100. Release v1.0.0 formed the matrices of the cell LMIs from these coefficients in double precision, and in a few cells the rounding error exceeded the threshold 1e-7 of the margin. The forms are now kept with 60 digits, and the matrix of a cell is computed in the coordinates of the cell, with 60 digits whenever the bound of its rounding error exceeds 1e-9 of its largest entry (`certdeepc.forms`). The laws, the W and the synthesized piecewise-quadratic functions do not change.
+
 **Which W is used.** W is proposed offline by an SDP; the certificate is the verification with W fixed; all the W used are in the repository. `design_W` solves the SDP with the windows of the whole domain and, if it is infeasible, with those with V <= c_v for c_v = 60, 40, 25, 15, 10, 6, 3; the first W found is kept, without looking at the set that it certifies. One rule holds for every certificate (`certdeepc.storage.proposals`): a certificate published in the first version of the results (commit aa418ff) with its W, now in `results/W_published.json`, keeps this W while it is still valid with the complete explicit laws; W is designed again only if none was stored or if the stored one gives no certificate. With `CERTDEEPC_DESIGN=1` every W is designed again.
 
 New designs under this rule: the ceilings of order 2 with an optimized diagonal W (same figures) and with the full W and the ellipsoid (2.90 %; 3.15 % in the first version, whose W had not been stored), DeePC with online noise in order 2 (now with the full W, as the other laws: 5 of 5 realizations; the first version used the standard diagonal W and the incomplete laws, 3 of 5; with the complete laws the diagonal W also gives 5 of 5, `online_noise.json`), and the experiments that were not in the first version.
@@ -125,7 +127,7 @@ The overview figure of the extended version is a diagram and has no data. Append
 pytest tests
 ```
 
-The smoke test builds the explicit DeePC law of order 2 from exact data, certifies it on the whole domain and compares the result with `results/single_output/nominal.json` (under a minute). `test_coverage.py` checks that the coverage test accepts a partition of a box and finds a missing region and a gap of width 1e-5.
+The smoke test builds the explicit DeePC law of order 2 from exact data, certifies it on the whole domain and compares the result with `results/single_output/nominal.json` (under a minute). `test_coverage.py` checks that the coverage test accepts a partition of a box and finds a missing region and a gap of width 1e-5. `test_forms.py` checks the forms of V in the thin regions of a stored law.
 
 ## How to cite
 
