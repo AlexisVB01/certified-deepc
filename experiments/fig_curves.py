@@ -49,7 +49,7 @@ def curves():
 
 if __name__ == "__main__":
     plt, r = plt_(), curves()
-    fig, ax = plt.subplots(figsize=(COL, 2.1), layout="constrained")
+    fig, ax = plt.subplots(figsize=(COL, 2.35), layout="constrained")
     for (n, d), c, m in zip(r.items(), (BLUE, ORANGE, AQUA, INK_2), "os^D"):
         x = sorted(d)
         lo, md, hi = ([100 * f(d[v]) for v in x] for f in (min, np.median, max))
@@ -64,5 +64,5 @@ if __name__ == "__main__":
     ax.set_ylabel(r"certified fraction (%)")
     ax.set_ylim(0, 100)
     add_grid(ax)
-    ax.legend(ncol=2, frameon=False, loc="upper right", handlelength=1.6, columnspacing=1.0)
+    fig.legend(ncol=2, frameon=False, loc="outside upper center", handlelength=1.6, columnspacing=1.6)
     save_figure(fig, "curves")

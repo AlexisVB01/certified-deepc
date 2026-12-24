@@ -54,7 +54,7 @@ if __name__ == "__main__":
     with pool() as p:
         if a[:1] == ["fresh"]:
             r = {}
-            for n, x in p.imap_unordered(t_fresh, a[1:] or [os.path.basename(f)[:-4] for f in files() if "m2p2" not in f], chunksize=1):
+            for n, x in p.imap_unordered(t_fresh, a[1:] or [os.path.basename(f)[:-4] for f in files() if "m2p2" not in f and "tanks" not in f], chunksize=1):
                 r[n] = x
                 print(n, x, flush=True)
             print("same regions in", sum(x["same_regions"] for x in r.values()), "of", len(r))

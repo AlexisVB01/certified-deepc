@@ -28,6 +28,11 @@ def config_of(name):
     if name.startswith("m2p2"):
         cfg = config2(float(re.search(r"_v([\d.]+)_s", name)[1]))
         return cfg, lambda U, Y, v, rel: CaseM2(cfg, U, Y)
+    if name.startswith("tanks"):
+        from four_tanks import config
+        point, Ts, pct = re.search(r"tanks_(minus|plus)_Ts([\d.]+)_N\d+_v([\d.]+)_s", name).groups()
+        cfg = config("P-" if point == "minus" else "P+", float(pct), float(Ts))
+        return cfg, lambda U, Y, v, rel: CaseM2(cfg, U, Y)
     lo, hi, u = (float(x) for x in re.search(r"_y(-?[\d.]+)_([\d.]+)_u([\d.]+)_", name).groups())
     k = {"y_max": hi, "u_max": u, "y_min": None if lo == -hi else lo}
     if (q := re.search(r"_N(\d+)", name)):
@@ -95,7 +100,7 @@ def networks(flt=""):
                 cfg = config_of(name)[0]
                 rg = regions(from_json(R), cfg)
             else:
-                cfg = config2(0.1) if name.startswith("m2") else ConfigM()
+                cfg = config_of(name)[0] if name.startswith("tanks") else config2(0.1) if name.startswith("m2") else ConfigM()
                 R = {**R, "layers": [(np.array(W), np.array(b)) for W, b in R["layers"]], **{k: np.array(R[k]) for k in ("w", "a", "c")}}
                 rg = regs_of(R, {"cfg": cfg})
             r = check([(g["F"], g["b"]) for g in rg], cfg.F_box, cfg.b_box, p)
