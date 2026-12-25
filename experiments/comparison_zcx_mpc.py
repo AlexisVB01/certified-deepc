@@ -74,9 +74,13 @@ def mpc(p, cfg, a0):
                 cs, law = case(cfg, cfg.v, seed)
             else:
                 cs = co.model_case(cfg, tb["f"])
-                law = explicit_law(cs)
+                law, e_vol = co.complete_domain(cs, explicit_law(cs))
+                if abs(e_vol) > 1e-9:
+                    raise RuntimeError(f"MPC, realization {seed}: the regions do not cover the domain ({e_vol:.1e})")
             row[met] = ev = evaluate(law, regions_of(R, law), Domain(cfg, tb["f"], tb["P"], cs=cs), p, mesh(law), cs, a0)
-            print(seed, met, short(ev, ("c", "limited_by", "area", "over_X0")), flush=True)
+            if met == "MPC":
+                ev.update({"facets_X": len(law["hk"]), "volume_error_rel": e_vol})
+            print(seed, met, short(ev, ("c", "c_I", "limited_by", "area", "over_X0", "facets_X", "volume_error_rel")), flush=True)
         result[str(seed)] = row
     return result
 

@@ -71,20 +71,20 @@
   "t": 0.17663857788280882,
   "W_from": "published",
   "vertices": 3075,
-  "cells": 693418,
-  "multipliers_reused": 667786,
+  "cells": 693422,
+  "multipliers_reused": 667645,
   "fail_without_level": 624,
   "c_Y": 62.258548671570495,
   "c_I": 70.02416107848869,
-  "alpha_origin": 0.1766385750545884,
-  "margin_LMI_min_without_level": 1.0001410725777106e-06,
+  "alpha_origin": 0.17663857505459568,
+  "margin_LMI_min_without_level": 1.0004008331466285e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 41.19869117998645,
   "c_cert": 40.99269772408651,
   "limited_by": "D'",
-  "margin_LMI_min": 1.0001410725777106e-06,
-  "time_s": 223.2,
+  "margin_LMI_min": 1.0004008331466285e-06,
+  "time_s": 229.4,
   "window_fraction": 0.49443333333333334,
   "simulation": {
    "trajectories": 4000,
@@ -103,11 +103,11 @@
    "max_dU_over_xi2": -0.19243698142205826
   },
   "ellipsoid": {
-   "c": 18.48170191555554,
+   "c": 18.481704422243318,
    "limited_by": "D'",
    "fail_without_level": 40,
    "cells": 473,
-   "alpha_origin": 0.10970168564391944,
+   "alpha_origin": 0.10970168564391797,
    "window_fraction": 0.19383333333333333
   }
  },
@@ -166,19 +166,19 @@
   "W_from": "published",
   "vertices": 3075,
   "cells": 680028,
-  "multipliers_reused": 655953,
+  "multipliers_reused": 656031,
   "fail_without_level": 634,
   "c_Y": 62.24053136153438,
   "c_I": 69.92061280083567,
-  "alpha_origin": 0.1783293113639727,
-  "margin_LMI_min_without_level": 1.0013194076817699e-06,
+  "alpha_origin": 0.17832931136397803,
+  "margin_LMI_min_without_level": 1.008575234766751e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 42.264851595415735,
   "c_cert": 42.05352733743866,
   "limited_by": "D'",
-  "margin_LMI_min": 1.0013194076817699e-06,
-  "time_s": 231.8,
+  "margin_LMI_min": 1.008575234766751e-06,
+  "time_s": 236.2,
   "window_fraction": 0.51,
   "simulation": {
    "trajectories": 4000,
@@ -197,13 +197,13 @@
    "max_dU_over_xi2": -0.19218238853806535
   },
   "ellipsoid": {
-   "c": 18.91916917321197,
+   "c": 18.919171760562424,
    "limited_by": "D'",
    "fail_without_level": 40,
    "cells": 505,
-   "alpha_origin": 0.1080852870175051,
+   "alpha_origin": 0.10808528701750422,
    "window_fraction": 0.20263333333333333
   }
  },
- "time_s": 520.8
+ "time_s": 518.0
 }

@@ -1,8 +1,8 @@
-"""Quadruple-tank process of Johansson (2000), two inputs and two outputs: explicit DeePC and saturated linear laws certified from noisy data of the linearized model, and simulated on the nonlinear one.
+"""Quadruple-tank process of Johansson (2000), two inputs and two outputs: explicit DeePC law, saturated linear law and 4x4 network certified from noisy data of the linearized model, and simulated on the nonlinear one.
 The model, its operating points and the bounds are those of quadruple_tank.py. Units of the certificate: u in 0.5 V and y in 2.5 V (5 cm of level), so both boxes are +-1; levels in 5 cm.
 Data as in the example with two inputs of mimo_two_inputs.py (experiments, samples, noise, weights and margins; the initial states cover the same part of the output range).
 Usage: python four_tanks.py law <point> <pct> <seed>            explicit law and predictor sets, stored in the local cache
-       python four_tanks.py base <point> <pct> [seeds]          certificates with U = V + xi'W xi and checks
+       python four_tanks.py base <point> <pct> [seeds]          certificates with U = V + xi'W xi and checks; the network only at the minimum-phase point with 0.1 % noise
        python four_tanks.py pwq <point> <pct> <limit in s> [seeds]   synthesized piecewise-quadratic function
        python four_tanks.py nonlinear <point> <pct> [seeds]     closed loop on the nonlinear plant from windows of the certified sets
        python four_tanks.py rank <point>                        largest noise at which the rank test returns T = 2
@@ -26,6 +26,7 @@ TS, HORIZON = float(os.environ.get("CERTDEEPC_TANKS_TS", "30")), int(os.environ.
 U_SCALE, H_SCALE = 0.5, 5.0                                       # V, cm; y = kc dh, so that y / (kc H_SCALE) = dh / H_SCALE
 SEEDS = (401, 402, 403)
 LAWS_T = ("DeePC", "linear")
+WIDTHS = {"linear": (), "4x4": (4, 4)}                             # hidden layers of the trained laws
 
 
 def config(point="P-", pct=0.1, Ts=TS, **kw):
@@ -63,26 +64,29 @@ class t2_serial:
         return [f(a) for a in x]
 
 
-def linear(point, s):
-    """Saturated linear law of realization s, trained at 0.1 % noise (cached)."""
-    f = name(point, 0.1, s) + "_linear.json"
+def laws_of(point, pct):
+    """Laws certified with U in one case."""
+    return LAWS_T + (("4x4",) if (point, pct) == ("P-", 0.1) else ())
+
+
+def net(point, s, nb):
+    """Saturated linear law or network of realization s, trained at 0.1 % noise as in the example with two inputs, first training seed (cached)."""
+    f = f"{name(point, 0.1, s)}_{nb}.json"
     p = os.path.join(LAWS[0], f)
     if RECOMPUTE or not os.path.exists(p):
+        os.makedirs(CACHE, exist_ok=True)
         p = os.path.join(CACHE, f)
     if not os.path.exists(p):
         cs, law, _ = case(point, 0.1, s)
         with open(p, "w", encoding="utf-8") as g:
-            json.dump(t2.train2(cs, law, (), 1), g, default=lambda o: o.tolist())
-    with open(p, encoding="utf-8") as g:
-        R = json.load(g)
-    R = {**R, "w": np.array(R["w"]), "a": np.array(R["a"]), "c": np.array(R["c"])}
-    return {**R, "k0": R["a"]}
+            json.dump(t2.train2(cs, law, WIDTHS[nb], 1), g, default=lambda o: o.tolist())
+    return t2.read_net(p)
 
 
 def certified(point, pct, s, nb, pool):
     """Certificate of one law, with the checks of the other example with two inputs."""
     cs, law, sets = case(point, pct, s, pool)
-    R, t0 = None if nb == "DeePC" else linear(point, s), time.time()
+    R, t0 = None if nb == "DeePC" else net(point, s, nb), time.time()
     regs = t2.regs_of(R, law)
     for W, t, origin in proposals(f"tanks|{point}|{TS:g}|{HORIZON}|{pct:g}|{s}|{nb}", lambda: design_W(law, sets, R, n=60000)):
         tw = time.time() - t0
@@ -108,7 +112,7 @@ def base(point, pct, seeds):
             U, Y = experiments(cs.cfg)
             out[f"data|{s}"] = {"T_estimated": rank_test(cs.cfg, U, noise(cs.cfg, Y, s))[0], "rank": cs.rank, "regions_V": len(law["regions"]), "facets": len(law["hk"]), "time_law_s": law["time_s"], "closure": law["closure"], "outputs": [{a: b for a, b in q.items() if a != "V"} for q in sets]}
             print(s, {a: out[f"data|{s}"][a] for a in ("T_estimated", "rank", "regions_V", "facets", "time_law_s")}, [(q["vertices"], q["L"], q["f0_inside"]) for q in sets], flush=True)
-            for nb in LAWS_T:
+            for nb in laws_of(point, pct):
                 out[f"{s}|{nb}"] = e = certified(point, pct, s, nb, p)
                 print(point, pct, s, nb, {a: e.get(a) for a in ("law_regions", "pieces", "cells", "with_level", "c", "c_Y", "c_I", "limited_by", "fraction", "margin_min", "discarded_radius_max", "time_W_s", "time_total_s", "true_plant", "control")}, flush=True)
     m3.save(f"tanks_{'minus' if point == 'P-' else 'plus'}_Ts{TS:g}_N{HORIZON}_{pct:g}", out)
@@ -117,7 +121,7 @@ def base(point, pct, seeds):
 def problem(point, pct, s, nb):
     """The same tuple as candidate_costs.problem."""
     cs, law, sets = case(point, pct, s)
-    R = None if nb == "DeePC" else linear(point, s)
+    R = None if nb == "DeePC" else net(point, s, nb)
     return cs.cfg, cs, law, R, t2.regs_of(R, law), sets
 
 
@@ -167,11 +171,11 @@ def nonlinear(point, pct, seeds, n=10000, steps=300):
         cs, law, sets = case(point, pct, s)
         cfg, D = cs.cfg, cs.cfg.D
         f, Ps = np.array([q["f"] for q in sets]), [q["P"] for q in sets]
-        for nb in LAWS_T:
+        for nb in laws_of(point, pct):
             e = ref[f"{s}|{nb}"]
             if e["c"] <= 0:
                 continue
-            U, pi, c = U_fun(law, np.array(e["W"])), t2.pi_of(None if nb == "DeePC" else linear(point, s), law), e["c_cert"]
+            U, pi, c = U_fun(law, np.array(e["W"])), t2.pi_of(None if nb == "DeePC" else net(point, s, nb), law), e["c_cert"]
             rng, X, H, tried = np.random.default_rng(31), [], [], 0
             lo, hi = np.maximum(he - H_SCALE, 0.0), np.minimum(he + H_SCALE, qt.H_TANK)
             while sum(map(len, X)) < n and tried < 4e6:

@@ -205,6 +205,14 @@
    "median_us": 2.6,
    "mean_us": 2.950435,
    "p99_us": 5.1
+  },
+  "4x4": {
+   "operations_mean": 158,
+   "operations_max": 158,
+   "numbers": 83,
+   "median_us": 8.8,
+   "mean_us": 8.917695,
+   "p99_us": 10.5
   }
  },
  "pieces": {

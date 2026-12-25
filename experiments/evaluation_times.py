@@ -1,5 +1,5 @@
 """Evaluation of the explicit DeePC law (search over the regions and binary search tree) against the saturated linear law and the 4x4 network: time per step (one thread, same CPU), operations and stored numbers.
-Order 2 and order 3 at 0.1 % (realization 401), two inputs and two outputs and quadruple tank (without network) at 0.1 % (realization 401).
+Order 2 and order 3 at 0.1 % (realization 401), two inputs and two outputs and quadruple tank at 0.1 % (realization 401).
 Usage: python evaluation_times.py [order2] [order3] [two_outputs] [tank]
 """
 import os
@@ -49,7 +49,7 @@ def problem(which):
         return law, {"sat_linear": t2.net2((401, "linear", (), 1)), "4x4": t2.net2((401, "4x4", (4, 4), 1))}
     if which == "tank":
         import four_tanks
-        return four_tanks.case("P-", 0.1, 401)[1], {"sat_linear": four_tanks.linear("P-", 401)}
+        return four_tanks.case("P-", 0.1, 401)[1], {"sat_linear": four_tanks.net("P-", 401, "linear"), "4x4": four_tanks.net("P-", 401, "4x4")}
     cfg, v, o = (ORDER2(), 0.004, {}) if which == "order2" else (ORDER3(), 0.005, {"use_hull": False})
     _, law = case(cfg, v, 401, **o)
     return law, {"sat_linear": net(cfg, v, 401, (), 1, **o), "4x4": net(cfg, v, 401, (4, 4), 1, **o)}

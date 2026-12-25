@@ -82,11 +82,11 @@ def two_outputs(report, s=401):
 
 
 def tanks(report, s=401):
-    """Quadruple tank at its minimum-phase point, one realization at 0.1 % noise: DeePC and saturated linear law."""
+    """Quadruple tank at its minimum-phase point, one realization at 0.1 % noise: DeePC, saturated linear law and 4x4 network."""
     import four_tanks as ft
     ref = stored("two_outputs", f"tanks_minus_Ts{ft.TS:g}_N{ft.HORIZON}_0.1.json")
     with mp.Pool(8) as p:
-        for nb in ft.LAWS_T:
+        for nb in ft.laws_of("P-", 0.1):
             compare(f"tanks {s}|{nb}", ft.certified("P-", 0.1, s, nb, p), ref[f"{s}|{nb}"], report)
 
 

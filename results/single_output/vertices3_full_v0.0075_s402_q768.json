@@ -71,20 +71,20 @@
   "t": 0.25942040863958,
   "W_from": "published",
   "vertices": 3057,
-  "cells": 543091,
-  "multipliers_reused": 531390,
+  "cells": 543092,
+  "multipliers_reused": 531403,
   "fail_without_level": 0,
   "c_Y": 62.170712467414255,
   "c_I": 71.67542395265745,
-  "alpha_origin": 0.25942040835239194,
-  "margin_LMI_min_without_level": 1.0136657295917237e-06,
+  "alpha_origin": 0.25942040835238467,
+  "margin_LMI_min_without_level": 1.0136573297010176e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 62.170712467414255,
   "c_cert": 61.85985890507718,
   "limited_by": "Y",
-  "margin_LMI_min": 1.0136657295917237e-06,
-  "time_s": 132.0,
+  "margin_LMI_min": 1.0136573297010176e-06,
+  "time_s": 136.4,
   "window_fraction": 0.7604666666666666,
   "simulation": {
    "trajectories": 4000,
@@ -103,11 +103,11 @@
    "max_dU_over_xi2": -0.26179609894011835
   },
   "ellipsoid": {
-   "c": 51.701515939239684,
+   "c": 51.7015159453937,
    "limited_by": "D'",
    "fail_without_level": 6,
    "cells": 291,
-   "alpha_origin": 0.1656306653033721,
+   "alpha_origin": 0.16563066530337564,
    "window_fraction": 0.6633
   }
  },
@@ -166,19 +166,19 @@
   "W_from": "published",
   "vertices": 3057,
   "cells": 602229,
-  "multipliers_reused": 590601,
+  "multipliers_reused": 590591,
   "fail_without_level": 0,
   "c_Y": 62.067807609327026,
   "c_I": 71.34297962982949,
-  "alpha_origin": 0.2610738157605444,
-  "margin_LMI_min_without_level": 1.011939964122881e-06,
+  "alpha_origin": 0.26107381576054844,
+  "margin_LMI_min_without_level": 1.0032443028256424e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 62.067807609327026,
   "c_cert": 61.75746857128039,
   "limited_by": "Y",
-  "margin_LMI_min": 1.011939964122881e-06,
-  "time_s": 151.4,
+  "margin_LMI_min": 1.0032443028256424e-06,
+  "time_s": 151.6,
   "window_fraction": 0.7601666666666667,
   "simulation": {
    "trajectories": 4000,
@@ -197,13 +197,13 @@
    "max_dU_over_xi2": -0.26289060699947286
   },
   "ellipsoid": {
-   "c": 55.41467462715913,
+   "c": 55.41467462822769,
    "limited_by": "D'",
    "fail_without_level": 4,
    "cells": 331,
-   "alpha_origin": 0.16491831360109366,
+   "alpha_origin": 0.16491831360108827,
    "window_fraction": 0.7014666666666667
   }
  },
- "time_s": 338.9
+ "time_s": 333.5
 }

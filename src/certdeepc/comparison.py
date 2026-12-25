@@ -3,9 +3,12 @@ Also the search for counterexamples and violation counts on the true plant.
 """
 import cvxpy as cp
 import numpy as np
+from scipy.optimize import linprog
 
+from .closure import vertices_volume
 from .data import experiments, windows
-from .deepc import Case, U_fun, samples
+from .deepc import Case, U_fun, V_law, samples
+from .optim import cheb, no_net, row_norm
 from .plant import step_windows
 from .laws import law_of, regions
 
@@ -247,6 +250,36 @@ def model_case(cfg, f):
         U.append(u)
         Y.append(y)
     return Case(cfg, np.array(U), np.array(Y))
+
+
+def complete_domain(cs, law, n=20000):
+    """Law with all the facets of its domain X, and the relative error of the sum of the volumes of its regions against the volume of X.
+    With exact trajectories some rows of A_z are linear combinations of others, several constraints meet in one facet and the closure by adjacency leaves some facets open.
+    A window without region gives, by Farkas' lemma, y >= 0 with y'A_z = 0 and the row (y'A_x, y'b) of X that excludes it. If the volumes of the regions add up to that of X, no region is missing."""
+    m, k = cs.Az.shape
+    A, cost = np.hstack([cs.Az, -np.ones((m, 1))]), np.r_[np.zeros(k), 1.0]
+    X = samples(law, n, np.random.default_rng(7))
+    hk, dk = law["hk"], law["dk"]
+    for x in X[~np.isfinite(V_law(X, law))]:
+        if np.any(hk @ x > dk):                                    # excluded by a row already found
+            continue
+        r = linprog(cost, A_ub=A, b_ub=cs.b - cs.Ax @ x, bounds=[(None, None)] * (k + 1), method="highs")
+        if r.status or r.fun <= 0:
+            raise RuntimeError("feasible window without region")
+        y = np.maximum(-r.ineqlin.marginals, 0.0)
+        h, d = y @ cs.Ax, y @ cs.b
+        hk, dk = np.vstack([hk, h / np.linalg.norm(h)]), np.r_[dk, d / np.linalg.norm(h)]
+    F, b, own = no_net(np.vstack([hk, cs.cfg.F_box]), np.r_[dk, cs.cfg.b_box], len(hk))
+    law = {**law, "hk": F[own], "dk": b[own]}
+    return law, volume_error(law)
+
+
+def volume_error(law):
+    """Relative error of the sum of the volumes of the regions against the volume of the domain."""
+    cfg = law["cfg"]
+    F, b = no_net(*row_norm(np.vstack([law["hk"], cfg.F_box]), np.r_[law["dk"], cfg.b_box]))
+    v = [vertices_volume(*row_norm(g["Fall"], g["ball"]), g["center"])[1] for g in law["regions"]]
+    return float(sum(v) / vertices_volume(F, b, cheb(F, b)[0])[1] - 1)
 
 
 

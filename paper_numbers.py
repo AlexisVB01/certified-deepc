@@ -191,13 +191,13 @@ def section_table2():
     check("Table II, cells, two outputs", "1.5--2.5e3", f"{rng(min(c6) / 1e3, max(c6) / 1e3, 1)}e3", "two_outputs/m6_base.json")
     s2 = [100 * (1 - e["multipliers_reused"] / e["cells"]) for e in e2]
     s3 = [100 * (1 - e["multipliers_reused"] / e["cells"]) for e in e3]
-    check("Table II, cells that need an SDP, order 2 (%)", "2.8--3.6", rng(min(s2), max(s2), 1), "single_output/w1_table2.json")
-    check("Table II, cells that need an SDP, order 3 (%)", "2.0--2.8", rng(min(s3), max(s3), 1), "single_output/w1_table3_v0.005_*.json")
+    check("Table II, cells that need an SDP, order 2 (%)", "2.8--3.9", rng(min(s2), max(s2), 1), "single_output/w1_table2.json")
+    check("Table II, cells that need an SDP, order 3 (%)", "2.1--2.7", rng(min(s3), max(s3), 1), "single_output/w1_table3_v0.005_*.json")
     bound("Table II, cells that need an SDP, two outputs (%)", "100", "every ellipsoid cell is an SDP", True, "certdeepc/mimo/ellipsoids.py")
     t2s, t3s, t6s = [e["time_s"] for e in e2], [e["time_s"] / 60 for e in e3], [e["time_total_s"] for e in e6]
-    check("Table II, time per law, order 2 (s)", "2--3", rng(min(t2s), max(t2s), 0), "single_output/w1_table2.json")
+    check("Table II, time per law, order 2 (s)", "3--5", rng(min(t2s), max(t2s), 0), "single_output/w1_table2.json")
     check("Table II, time per law, order 3 (min)", "1--2", rng(min(t3s), max(t3s), 0), "single_output/w1_table3_v0.005_*.json")
-    check("Table II, time per law, two outputs (s)", "58--100", rng(min(t6s), max(t6s), 0), "two_outputs/m6_base.json")
+    check("Table II, time per law, two outputs (s)", "52--92", rng(min(t6s), max(t6s), 0), "two_outputs/m6_base.json")
 
 
 def section_laws():
@@ -394,10 +394,10 @@ def section_candidates():
     t2 = [e["over_X0"] for k, e in load("single_output/w1_table2.json").items() if k.endswith("|sat|full|vertices")]
     check("Sec. V, U, order 2, saturated linear law, 0.1 %, area/X_0", "0.64", rng(min(t2), max(t2), 2), "single_output/w1_table2.json")
     d = get("two_outputs_2", "pwq", "0.10", "DeePC") + get("two_outputs_2", "pwq", "1.10", "DeePC")
-    check("Sec. V, parts of the DeePC law, m=2, 0.1 %", "240--708", rng(min(e["parts"] for e in d[:3]), max(e["parts"] for e in d[:3]), 0), src.format("two_outputs_2", "pwq"))
+    check("Sec. V, convex pieces of the DeePC law, m=2, 0.1 %", "240--708", rng(min(e["parts"] for e in d[:3]), max(e["parts"] for e in d[:3]), 0), src.format("two_outputs_2", "pwq"))
     check("Sec. V, PWQ function, DeePC law, m=2, syntheses that end within the limit", "0", str(sum(e["finished"] for e in d)), src.format("two_outputs_2", "pwq"))
     v = [e["ellipsoid"]["time_verification_s"] for e in get("two_outputs_2", "U", "0.10", "DeePC")]
-    check("Sec. V, U, DeePC law, m=2, CPU time of the verification (s)", "382--719", rng(min(v), max(v), 0), src.format("two_outputs_2", "U"))
+    check("Sec. V, U, DeePC law, m=2, CPU time of the verification (min)", "5--9", rng(min(v) / 60, max(v) / 60, 0), src.format("two_outputs_2", "U"))
     x, q = load("single_output/pwq_exact_maximum_two_outputs.json"), "single_output/pwq_exact_maximum_two_outputs.json"
     c = [f"{e_}|{k}" for e_ in ("two_outputs_2",) for k, e in load(src.format(e_, "pwq")).items() if e["certified"]]
     done = {f"{k.split('|')[0]}|{float(k.split('|')[1]):.2f}|{k.split('|')[2]}|{k.split('|')[3]}" for k in x}
@@ -419,19 +419,23 @@ def section_tanks():
     check("Sec. V, tank, saturated linear law, fraction of D certified with a PWQ function (%)", "94--95", rng(100 * min(e["window_fraction"] for e in p), 100 * max(e["window_fraction"] for e in p), 0), k + "_pwq.json")
     check("Sec. V, tank, nonlinear model, violations", "0", sum(e["violate"] for e in nl.values()), k + "_nonlinear.json")
     check("Sec. V, tank, nonlinear model, largest equation error (% of y_max)", "8.5", fmt(100 * max(e["equation_error_max"] for e in nl.values()), 1), k + "_nonlinear.json")
-    bound("Sec. V, tank, nonlinear model, trajectories per law", "10^4", min(e["trajectories"] for e in nl.values()), min(e["trajectories"] for e in nl.values()) == 10000 and len(nl) == 6, k + "_nonlinear.json")
+    bound("Sec. V, tank, nonlinear model, trajectories per law", "10^4", min(e["trajectories"] for e in nl.values()), min(e["trajectories"] for e in nl.values()) == 10000 and len(nl) == 9, k + "_nonlinear.json")
     check("Table II, tank, regions of V", "81--93", rng(min(e["regions_V"] for e in data), max(e["regions_V"] for e in data), 0), k + ".json")
     n = [e["outputs"][0]["vertices"] * e["outputs"][1]["vertices"] for e in data]
     check("Table II, tank, vertices n_q (10^9)", "1.3--3.1", rng(min(n) / 1e9, max(n) / 1e9, 1), k + ".json")
-    check("Table II, tank, cells (10^3)", "0.08--0.17", rng(min(e["cells"] for e in laws) / 1e3, max(e["cells"] for e in laws) / 1e3, 2), k + ".json")
-    check("Table II, tank, time per law (s)", "14--15", rng(min(e["time_total_s"] for e in laws), max(e["time_total_s"] for e in laws), 0), k + ".json")
+    q = [e for i, e in b.items() if i.endswith("|DeePC")]
+    check("Table II, tank, cells (10^3)", "0.08--0.12", rng(min(e["cells"] for e in q) / 1e3, max(e["cells"] for e in q) / 1e3, 2), k + ".json")
+    check("Table II, tank, time per law (s)", "13--14", rng(min(e["time_total_s"] for e in q), max(e["time_total_s"] for e in q), 0), k + ".json")
+    q = [e["law_regions"] for i, e in b.items() if i.endswith("|4x4")]
+    check("Table II, tank, regions of the 4x4 network", "26--42", rng(min(q), max(q), 0), k + ".json")
+    bound("Sec. V, tank, realizations of the 4x4 network certified (of 3)", "3", sum(i.endswith("|4x4") and e["c"] > 0 for i, e in b.items()), all(e["c"] > 0 for i, e in b.items() if i.endswith("|4x4")) and len(q) == 3, k + ".json", ARX)
     q = [e for i, e in w.items() if i.endswith("|DeePC")]
-    check("Sec. V, tank, parts of the DeePC law", "158--223", rng(min(e["parts"] for e in q), max(e["parts"] for e in q), 0), k + "_pwq.json")
+    check("Sec. V, tank, convex pieces of the DeePC law", "158--223", rng(min(e["parts"] for e in q), max(e["parts"] for e in q), 0), k + "_pwq.json")
     check("Sec. V, tank, DeePC law, realizations certified with a PWQ function (of 3)", "2", str(sum(e["certified"] for e in q)), k + "_pwq.json")
     q = [100 * e["window_fraction"] for e in q if e["certified"]]
     check("Sec. V, tank, DeePC law, fraction of D certified with a PWQ function (%)", "83--84", rng(min(q), max(q), 0), k + "_pwq.json")
     ev = load("single_output/evaluation_times.json")
-    for nb, t in (("binary_tree", "13/3123"), ("sat_linear", "2.6/17")):
+    for nb, t in (("binary_tree", "13/3123"), ("4x4", "8.8/83"), ("sat_linear", "2.6/17")):
         x = ev["tank"][nb]
         check(f"Table II, evaluation time (us) and stored numbers, {nb}, tank", t, f"{x['median_us']:.{0 if x['median_us'] >= 9.95 else 1}f}/{x['numbers']}", "single_output/evaluation_times.json")
     q = [e["affine_pieces"] for i, e in ev["pieces"].items() if i.startswith("tank|")]
@@ -568,7 +572,7 @@ def section_texts_arxiv():
     f, c, n = load("single_output/laws_fresh.json"), load("single_output/coverage_laws.json"), load("single_output/coverage_networks.json")
     check("App. I, laws computed again from the data, with the same regions", "104 of 104", f"{sum(e['same_regions'] for e in f.values())} of {len(f)}", "single_output/laws_fresh.json", ARX)
     check("App. I, laws and interior facets tested without the active sets, uncovered parts", "125, 46151, 0", f"{len(c)}, {sum(e['interior_facets'] for e in c.values())}, {sum(bool(e['gaps']) for e in c.values())}", "single_output/coverage_laws.json", ARX)
-    check("App. I, networks and saturated linear laws tested, with uncovered parts", "266, 0", f"{len(n)}, {sum(bool(e['gaps']) for e in n.values())}", "single_output/coverage_networks.json", ARX)
+    check("App. I, networks and saturated linear laws tested, with uncovered parts", "269, 0", f"{len(n)}, {sum(bool(e['gaps']) for e in n.values())}", "single_output/coverage_networks.json", ARX)
     check("App. on tolerances, thin regions, change of the optimal value with a QP solver (%)", "3", fmt(100 * max(e["err_V_rel"] for e in c.values()), 0), "single_output/coverage_laws.json", ARX)
     check("App. on tolerances, thin regions, error of the input", "4e-06", f"{max(e['err_u'] for e in c.values()):.0e}", "single_output/coverage_laws.json", ARX)
 

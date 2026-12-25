@@ -176,6 +176,11 @@ def net2(a):
         cs, law, _ = case2(0.1, s)
         with open(file_path, "w", encoding="utf-8") as f:
             json.dump(train2(cs, law, widths, r), f, default=lambda o: o.tolist())
+    return read_net(file_path)
+
+
+def read_net(file_path):
+    """Stored network, with its gain at the origin (k0)."""
     with open(file_path, encoding="utf-8") as f:
         R = json.load(f)
     R = {**R, "layers": [(np.array(W), np.array(b)) for W, b in R["layers"]], "w": np.array(R["w"]), "a": np.array(R["a"]), "c": np.array(R["c"])}

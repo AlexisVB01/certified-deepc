@@ -72,19 +72,19 @@
   "W_from": "published",
   "vertices": 2001,
   "cells": 363273,
-  "multipliers_reused": 352043,
+  "multipliers_reused": 352067,
   "fail_without_level": 60,
   "c_Y": 62.37661036284463,
   "c_I": 71.29199874006525,
-  "alpha_origin": 0.2510061072340694,
-  "margin_LMI_min_without_level": 1.003152448298283e-06,
+  "alpha_origin": 0.2510061072340739,
+  "margin_LMI_min_without_level": 1.0032694549768993e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 49.710517557681385,
   "c_cert": 49.461964969892975,
   "limited_by": "D'",
-  "margin_LMI_min": 1.003152448298283e-06,
-  "time_s": 103.2,
+  "margin_LMI_min": 1.0032694549768993e-06,
+  "time_s": 105.5,
   "window_fraction": 0.6198666666666667,
   "simulation": {
    "trajectories": 4000,
@@ -103,11 +103,11 @@
    "max_dU_over_xi2": -0.2564777551300267
   },
   "ellipsoid": {
-   "c": 25.20519853422912,
+   "c": 25.20519851938507,
    "limited_by": "D'",
    "fail_without_level": 18,
    "cells": 301,
-   "alpha_origin": 0.19602886627379637,
+   "alpha_origin": 0.19602886627363345,
    "window_fraction": 0.3086333333333333
   }
  },
@@ -166,19 +166,19 @@
   "W_from": "published",
   "vertices": 2001,
   "cells": 396637,
-  "multipliers_reused": 385512,
+  "multipliers_reused": 385524,
   "fail_without_level": 60,
   "c_Y": 62.59048240592244,
   "c_I": 71.2051419544727,
-  "alpha_origin": 0.25376977452826976,
-  "margin_LMI_min_without_level": 1.000509428497618e-06,
+  "alpha_origin": 0.2537697745282757,
+  "margin_LMI_min_without_level": 1.000735009084804e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 50.374165605980544,
   "c_cert": 50.12229477795064,
   "limited_by": "D'",
-  "margin_LMI_min": 1.000509428497618e-06,
-  "time_s": 112.7,
+  "margin_LMI_min": 1.000735009084804e-06,
+  "time_s": 112.3,
   "window_fraction": 0.6255666666666667,
   "simulation": {
    "trajectories": 4000,
@@ -197,13 +197,13 @@
    "max_dU_over_xi2": -0.25623197506079193
   },
   "ellipsoid": {
-   "c": 25.3861955909498,
+   "c": 25.386195575466278,
    "limited_by": "D'",
    "fail_without_level": 18,
    "cells": 337,
-   "alpha_origin": 0.19945270157653455,
+   "alpha_origin": 0.19945270157653194,
    "window_fraction": 0.30996666666666667
   }
  },
- "time_s": 259.7
+ "time_s": 256.6
 }

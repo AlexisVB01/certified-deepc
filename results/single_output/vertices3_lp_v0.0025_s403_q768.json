@@ -71,20 +71,20 @@
   "t": 0.06344297448966879,
   "W_from": "published",
   "vertices": 2004,
-  "cells": 279742,
-  "multipliers_reused": 272835,
+  "cells": 279744,
+  "multipliers_reused": 272898,
   "fail_without_level": 0,
   "c_Y": 67.1226319948426,
   "c_I": 77.14421019118653,
-  "alpha_origin": 0.06344297450018851,
-  "margin_LMI_min_without_level": 1.0048796405227952e-06,
+  "alpha_origin": 0.06344297450018807,
+  "margin_LMI_min_without_level": 1.025197176770417e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 67.1226319948426,
   "c_cert": 66.78701883486839,
   "limited_by": "Y",
-  "margin_LMI_min": 1.0048796405227952e-06,
-  "time_s": 81.3,
+  "margin_LMI_min": 1.025197176770417e-06,
+  "time_s": 82.1,
   "window_fraction": 0.8424,
   "simulation": {
    "trajectories": 4000,
@@ -103,11 +103,11 @@
    "max_dU_over_xi2": -0.06808884713591232
   },
   "ellipsoid": {
-   "c": 16.398752494909118,
+   "c": 16.39875418159218,
    "limited_by": "D'",
    "fail_without_level": 52,
    "cells": 217,
-   "alpha_origin": 0.04967585908186612,
+   "alpha_origin": 0.04967585908190315,
    "window_fraction": 0.24836666666666668
   }
  },
@@ -165,20 +165,20 @@
   "t": 0.06291240298039857,
   "W_from": "published",
   "vertices": 2004,
-  "cells": 318808,
-  "multipliers_reused": 311815,
+  "cells": 318802,
+  "multipliers_reused": 311776,
   "fail_without_level": 0,
   "c_Y": 67.36953142479545,
   "c_I": 77.23133195625773,
-  "alpha_origin": 0.06291240304969391,
-  "margin_LMI_min_without_level": 1.0438397523934636e-06,
+  "alpha_origin": 0.06291240304969448,
+  "margin_LMI_min_without_level": 1.0144939695880802e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 67.36953142479545,
   "c_cert": 67.03268376767147,
   "limited_by": "Y",
-  "margin_LMI_min": 1.0438397523934636e-06,
-  "time_s": 94.2,
+  "margin_LMI_min": 1.0144939695880802e-06,
+  "time_s": 93.5,
   "window_fraction": 0.8429333333333333,
   "simulation": {
    "trajectories": 4000,
@@ -197,13 +197,13 @@
    "max_dU_over_xi2": -0.07339809640393162
   },
   "ellipsoid": {
-   "c": 14.704232093529686,
+   "c": 14.70423209170599,
    "limited_by": "D'",
    "fail_without_level": 52,
    "cells": 245,
-   "alpha_origin": 0.04897873707247911,
+   "alpha_origin": 0.04897873707248728,
    "window_fraction": 0.21873333333333334
   }
  },
- "time_s": 219.5
+ "time_s": 215.1
 }

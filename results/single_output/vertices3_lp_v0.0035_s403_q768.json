@@ -72,19 +72,19 @@
   "W_from": "published",
   "vertices": 2006,
   "cells": 307694,
-  "multipliers_reused": 297581,
+  "multipliers_reused": 297487,
   "fail_without_level": 334,
   "c_Y": 65.85224251885259,
   "c_I": 76.43235206754169,
-  "alpha_origin": 0.034383514982378675,
-  "margin_LMI_min_without_level": 1.045381391728986e-06,
+  "alpha_origin": 0.03438351498237933,
+  "margin_LMI_min_without_level": 1.001498323340595e-06,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 13.820534670066547,
   "c_cert": 13.751431996716214,
   "limited_by": "D'",
-  "margin_LMI_min": 1.045381391728986e-06,
-  "time_s": 108.9,
+  "margin_LMI_min": 1.001498323340595e-06,
+  "time_s": 108.2,
   "window_fraction": 0.19016666666666668,
   "simulation": {
    "trajectories": 4000,
@@ -103,11 +103,11 @@
    "max_dU_over_xi2": -0.0618308948044759
   },
   "ellipsoid": {
-   "c": 6.943163850030799,
+   "c": 6.943163871298646,
    "limited_by": "D'",
    "fail_without_level": 80,
    "cells": 239,
-   "alpha_origin": 0.02549346309205627,
+   "alpha_origin": 0.02549346309205733,
    "window_fraction": 0.0728
   }
  },
@@ -165,20 +165,20 @@
   "t": 0.03369004631381658,
   "W_from": "published",
   "vertices": 2006,
-  "cells": 333162,
-  "multipliers_reused": 323178,
+  "cells": 333161,
+  "multipliers_reused": 323097,
   "fail_without_level": 358,
   "c_Y": 65.77953012813401,
   "c_I": 76.41690983704004,
-  "alpha_origin": 0.033690046292722486,
-  "margin_LMI_min_without_level": 1.566546408751175e-07,
+  "alpha_origin": 0.03369004629272161,
+  "margin_LMI_min_without_level": 1.5665452898608172e-07,
   "discarded_radius_sum": 0.0,
   "discarded_radius_max": 0.0,
   "c": 13.56483194014049,
   "c_cert": 13.497007780439787,
   "limited_by": "D'",
-  "margin_LMI_min": 1.566546408751175e-07,
-  "time_s": 117.9,
+  "margin_LMI_min": 1.5665452898608172e-07,
+  "time_s": 116.9,
   "window_fraction": 0.1867,
   "simulation": {
    "trajectories": 4000,
@@ -197,13 +197,13 @@
    "max_dU_over_xi2": -0.06908047584272431
   },
   "ellipsoid": {
-   "c": 6.848465421681025,
+   "c": 6.848465425725669,
    "limited_by": "D'",
    "fail_without_level": 80,
    "cells": 261,
-   "alpha_origin": 0.024695787116412793,
+   "alpha_origin": 0.02469578711641877,
    "window_fraction": 0.07186666666666666
   }
  },
- "time_s": 281.1
+ "time_s": 269.7
 }
