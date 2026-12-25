@@ -14,7 +14,7 @@ authors:
     given-names: Francesco
 repository-code: "https://github.com/AlexisVB01/certified-deepc"
 license: MIT
-version: 1.0.0
+version: 1.0.1
 preferred-citation:
   type: article
   title: "Certified Replacement of Data-Enabled Predictive Control by Piecewise-Affine Laws from Noisy Input-Output Data"

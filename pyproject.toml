@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "certdeepc"
-version = "1.0.0"
+version = "1.0.1"
 description = "Certificates for piecewise-affine laws that replace DeePC, from noisy input-output data"
 requires-python = ">=3.11"
 license = "MIT"

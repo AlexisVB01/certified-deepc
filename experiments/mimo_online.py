@@ -2,6 +2,7 @@
 Cells in (xi, y', d'), one multiplier per output and per input; U+ <= U - alpha |xi|^2 + mu |dbar|^2.
 Usage: python mimo_online.py 1 | 2 [seeds]
 """
+import os
 import sys
 import time
 
@@ -148,7 +149,7 @@ if __name__ == "__main__":
           for s in ss:
             cs, law, set_kind = case(ConfigM(), s, None) if m == 1 else case2(0.1, s)
             for nb, a, r in group:
-                file_path = f"m7_m{m}_{s}_{nb}_{r}"
+                file_path = f"m7_m{m}_{s}_{nb}_{r}" + "_design" * (os.environ.get("CERTDEEPC_DESIGN") == "1")
                 R = None if r == 0 else (m3.net((s, nb, a, r)) if m == 1 else net2((s, nb, a, r)))
                 e = saved(file_path, online_case, p, cs, law, set_kind, R, f"m7|{m}|{s}|{nb}|{r}")
                 result[f"{s}|{nb}|{r}"] = e

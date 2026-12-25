@@ -7,7 +7,13 @@ There are two versions of the paper, with the same results and proofs:
 - letter: submitted to the IEEE Control Systems Letters (link: to be added);
 - extended version, with additional experiments and implementation details in the appendices: arXiv (link: to be added).
 
-Release v1.0.0 has all the results of the letter. A few results that appear only in the appendices of the extended version (`realizations_area.json`, `curve_order2.json`, `curve_order3.json`, `laws_fresh.json`, `coverage_laws.json`, `pwq_maximum.json`, `w_sensitivity.json`, `w1_nets_design.json`, `m6_design.json`, `paper_tables_arxiv.json`, the ceilings of the realizations 406 to 410 and `figures/curves.pdf`) are added in the next release; the scripts that produce them are already here.
+Release v1.0.1 has all the results of both versions. Changes since v1.0.0, which had those of the letter:
+
+- the matrices of the cell LMIs in the thin regions of V are formed with 60 digits; every certificate was verified again and none was lost (see "Thin regions" below);
+- the results that appear only in the appendices of the extended version, and their checks in `paper_numbers.py`;
+- `comparison_mpc.json`, computed again with the complete explicit laws: the area quoted in the extended version (0.613 of X_0) does not change;
+- `mimo_online.py` keeps the partial results of the new designs apart from those of the W in force;
+- `sensitivity_W.py` no longer reads the files of the new designs as the certificates in force; the table that it had produced was right.
 
 ## Install
 
@@ -30,7 +36,7 @@ There are three levels, from seconds to days.
 python paper_numbers.py L-CSS      # the letter; "arXiv" for the extended version, no argument for both
 ```
 
-Every number of the paper is recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both`, `L-CSS` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.321"); they are checked as bounds.
+The numbers of the paper are recomputed from `results/*.json` and printed next to the value in the paper, with its source file and the version in which it appears (`both`, `L-CSS` or `arXiv`). A few statements in the paper are bounds (for instance "within 0.4 %" or "kappa' >= 0.321"); they are checked as bounds.
 
 **Level 2: certificates re-run from the stored laws (minutes).**
 
@@ -55,6 +61,8 @@ The certificates rest on LPs, SDPs and a QP solved in floating point, and the no
 **Solver messages.** HiGHS may print "Solve error" and CVXPY "Solution may be inaccurate"; neither decides a certificate. The LPs with the first message remove redundant rows of a cell. They are solved again with bounds of 1e3 on the variables, and a row stays if its LP is still not solved, so the cell is unchanged. In the tests (Y) and (I), an LP without solution counts as a failed test. The second message comes from the design of W, which is only a proposal (with the stored W it is not solved). The SDP of a cell is accepted only if its normalized margin exceeds 1e-7.
 
 **Thin regions.** Where the active rows of the DeePC problem are nearly dependent, the regions of V are very thin and the coefficients of V reach 1e14 there, while V stays of the order of 100. Release v1.0.0 formed the matrices of the cell LMIs from these coefficients in double precision, and in a few cells the rounding error exceeded the threshold 1e-7 of the margin. The forms are now kept with 60 digits, and the matrix of a cell is computed in the coordinates of the cell, with 60 digits whenever the bound of its rounding error exceeds 1e-9 of its largest entry (`certdeepc.forms`). The laws, the W and the synthesized piecewise-quadratic functions do not change.
+
+**Second verification.** All the certificates of both versions that use V were verified again with these matrices, with the stored laws and W: 2513 levels c, those tried in the bisections included, of which none falls below the published set (the largest relative change of c is 2.4e-4). `results/second_verification.json` has both values of every quantity and `compare_runs.py` makes the comparison. The certificates stored in `results/` are those of the first run, because the times and the shares of cells that need an SDP printed in the paper were measured in it. In the second run the verification with one output took up to about 25 % longer, and the share of cells that need an SDP is 2.8-3.9 % and 2.1-2.7 % (2.8-3.6 % and 2.0-2.8 % in the first one). The 385 certificates of the sensitivity table (App. IV), which have newly designed W, were also verified again, with the same result (largest change 2.3e-4; `results/redesign_second.json`); the remaining 211 entries of `redesign.json`, at other noise levels or for other plants, are not used in the paper and were not repeated. `results/strict_threshold.json` has the certificates of Table I at 0.1 % with the threshold 1e-6 instead of 1e-7 (`CERTDEEPC_MARGIN=1e-6`): one level of 96 is lower, by 0.7 %, and no printed area or fraction changes.
 
 **Which W is used.** W is proposed offline by an SDP; the certificate is the verification with W fixed; all the W used are in the repository. `design_W` solves the SDP with the windows of the whole domain and, if it is infeasible, with those with V <= c_v for c_v = 60, 40, 25, 15, 10, 6, 3; the first W found is kept, without looking at the set that it certifies. One rule holds for every certificate (`certdeepc.storage.proposals`): a certificate published in the first version of the results (commit aa418ff) with its W, now in `results/W_published.json`, keeps this W while it is still valid with the complete explicit laws; W is designed again only if none was stored or if the stored one gives no certificate. With `CERTDEEPC_DESIGN=1` every W is designed again.
 
@@ -100,9 +108,10 @@ The number of sampled windows also changes W: 4e4 in Table I, 6e4 in the amount 
 | Table II | `audit_checks.py regions`, `law_size.py nets 2n5 2n10 2n20 2n30 3n7 3n10 3n20 3n30` with `CERTDEEPC_NOISE=1`, `memory_matrix.py table2`, `memory_matrix.py table3`, `mimo_two_inputs.py base` | `single_output/gaps_regions.json`, `size_nets_noise_*.json`, `w1_table2.json`, `w1_table3_*.json`, `two_outputs/m6_base.json` |
 | Two outputs, m = 1 (App. IX) | `mimo_laws.py base`, `mimo_laws.py ceiling <pct ...>` | `two_outputs/m3_base.json`, `m3_ceiling*.json` |
 | Two outputs, m = 2 (App. IX) | `mimo_two_inputs.py base`, `mimo_two_inputs.py ceiling <pct ...>` | `two_outputs/m6_*.json` |
-| Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`, `four_tanks.py rank P-`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
+| Quadruple tank (Sec. V) | `four_tanks.py base P- 0.1`, `four_tanks.py pwq P- 0.1 1800`, `four_tanks.py nonlinear P- 0.1`, `four_tanks.py rank P-`; noise ceilings and nonminimum-phase point (App. IX): `four_tanks.py base P- <0.3\|0.4\|0.5>`, `four_tanks.py base P+ 0.1`, `four_tanks.py nonlinear P+ 0.1`; model in `quadruple_tank.py` (Johansson 2000, with the corrections of Roinila et al. 2008) | `two_outputs/tanks_*.json` |
 | ReLU networks | `memory_matrix.py nets`, `network_deviation.py` | `single_output/w1_nets.json`, `siso_deviation_Sc.json` |
 | Other proposals of W (App. IV) | `memory_matrix.py nets design`, `mimo_two_inputs.py design 0.6:401 1.1`, every script with `CERTDEEPC_DESIGN=1`, `sensitivity_W.py` | `redesign.json`, `single_output/w_sensitivity.json`, `w1_nets_design.json`, `two_outputs/m6_design.json` |
+| Second verification of the certificates; threshold 1e-6 (appendix on tolerances) | the scripts of each certificate with `CERTDEEPC_RESULTS`, `CERTDEEPC_RESULTS_MIMO` and `CERTDEEPC_CACHE` set to empty folders (the scripts of two outputs keep partial results in the cache and reuse them), `compare_runs.py` | `second_verification.json`, `redesign_second.json`, `strict_threshold.json` |
 | What the law decides, nine plants, scaled gains (Sec. V; App. X), cost (App. VI) | `law_sweep.py`, `closed_loop_cost.py`, `audit_checks.py rho` | `single_output/law_sweep.json`, `cost_loop.json`, `gaps_rho.json` |
 | True plant and online noise (Sec. V; App. IX and X) | `memory_matrix.py plant`, `memory_matrix.py online`, `online_noise_dpc.py`, `mimo_online.py <m>` | `single_output/w1_plant.json`, `w1_online.json`, `online_noise.json`, `two_outputs/m7_online_m*.json` |
 | Comparison of formulations with exact data | `comparison_zcx_mpc.py zcx` (margin set by `CERTDEEPC_MARGIN_ZCX`, default 1e-7), `comparison_zcx_mpc.py pwq` | `single_output/comparison_zcx_m1e-07.json`, `comparison_pwq.json` |
