@@ -20,12 +20,14 @@ GROUPS = [("order 2, 0.1 %, diagonal and full W", "table2|", "area / X_0"), ("or
           ("order 2, online noise", "online|", "c_min / c"), ("two outputs, online noise", "m7|", "c_min / c")]
 
 
-def collect(one, two):
-    """{name of the certificate, as in results/W_published.json: {"c", "size", "limited_by", "W", "t"}}; size: area, fraction of the domain or c_min / c, 0 without a certificate."""
+def collect(one, two, designs=True):
+    """{name of the certificate, as in results/W_published.json: {"c", "size", "limited_by", "W", "t"}}; size: area, fraction of the domain or c_min / c, 0 without a certificate. designs: include the files of new designs (*_design.json)."""
     out = {}
 
     def files(folder, pattern):
         for p in sorted(glob.glob(os.path.join(folder, pattern))):
+            if p.endswith("_design.json") and not designs:
+                continue
             with open(p, encoding="utf-8") as f:
                 yield os.path.basename(p)[:-5], json.load(f)
 
@@ -96,7 +98,7 @@ def table():
         new = json.load(f)
     with open(os.path.join(ROOT, "W_published.json"), encoding="utf-8") as f:
         kept = json.load(f)
-    old, result = collect(os.path.join(ROOT, "single_output"), os.path.join(ROOT, "two_outputs")), {}
+    old, result = collect(os.path.join(ROOT, "single_output"), os.path.join(ROOT, "two_outputs"), designs=False), {}
     for name, pattern, measure in GROUPS:
         ks = [k for k in new if matches(k, pattern) and k in kept and k in old]
         if not ks:

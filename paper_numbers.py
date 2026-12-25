@@ -1,4 +1,4 @@
-"""Level-1 reproduction: every number of the paper recomputed from the stored results (results/*.json).
+"""Level-1 reproduction: the numbers of the paper recomputed from the stored results (results/*.json).
 
 Two versions are covered: the letter (L-CSS) and the extended version (arXiv). Each number is marked with the version where it appears: "both", "L-CSS" or "arXiv".
 
@@ -525,6 +525,100 @@ def section_tables_arxiv():
     table("App. II", "eval", r, "single_output/evaluation_times.json")
 
 
+def section_tables_methods():
+    """Tables of the appendices of the extended version: choice of T, formulations with exact data, cost of the candidates, proposals of W."""
+    l, r = load("single_output/lag_selection.json"), {}
+    for n in ("order 2", "order 3", "two outputs, m = 1", "two outputs, m = 2", "quadruple tank"):
+        q = {k: x for k, x in l.items() if k.startswith(n + "|")}
+        lv = sorted({float(k.split("|")[1]) for k in q})
+        r[n.replace("m = ", "m=")] = " | ".join((str(next(iter(q.values()))["ell_bar"]), ", ".join(f"{v:g}" for v in lv), f"{sum(x['T'] == x['ell'] for x in q.values())}/{len(q)}", f"{sum(x['rank_test'] == x['ell'] for x in q.values())}/{len(q)}"))
+    table("App. V, choice of T", "lag", r, "single_output/lag_selection.json")
+
+    z, w, n = load("single_output/comparison_zcx_m1e-07.json")["res"], load("single_output/comparison_pwq.json")["res"], load("single_output/nominal.json")["laws"]
+    r = {f"seed {i}": " | ".join(fmt(x["over_X0"], 3) for x in (z[f"s{i}"]["bounds_min_trace"], z[f"s{i}"]["bounds_area"], n[f"s{i}"], w[f"s{i}|common"], w[f"s{i}|law"])) for i in (1, 2, 3)}
+    table("App. X, exact data", "zcx", r, "single_output/comparison_zcx_m1e-07.json, nominal.json, comparison_pwq.json")
+
+    def times(x):
+        f = lambda v: f"{v:.0f}" if v >= 9.5 else f"{v:.1f}"
+        a, b = f(min(x)), f(max(x))
+        return a if a == b else f"{a}--{b}"
+    r, ints = {}, lambda x, s=1.0: rng(s * min(x), s * max(x), 0)
+    for ex, t, kind in (("order2", "order 2", "vertices"), ("order3", "order 3", "vertices"), ("two_outputs_1", "two outputs, m=1", "ellipsoid"), ("two_outputs_2", "two outputs, m=2", "ellipsoid")):
+        u, w = load(f"single_output/candidate_costs_{ex}_U.json"), load(f"single_output/candidate_costs_{ex}_pwq.json")
+        for pct in sorted({k.split("|")[0] for k in u}, key=float):
+            for nb, law in (("sat", "sat. linear"), ("DeePC", "DeePC")):
+                a, b = ([x for k, x in d.items() if k.startswith(pct + "|") and k.endswith("|" + nb)] for d in (u, w))
+                e, ok, late = [x[kind] for x in a], [x for x in b if x["certified"]], sum(not x["finished"] for x in b)
+                c = [x for x in e if x["certified"]]
+                r[f"{t}, {float(pct):g} %, {law}"] = " | ".join((ints([x["regions_V"] for x in a]), f"{len(c)}/{len(e)}", ints([x["window_fraction"] for x in c], 100), times([x["time_design_s"] for x in e]), times([x["time_verification_s"] for x in e]),
+                    ints([x["parts"] for x in b]), f"{len(ok)}/{len(b)}" + (f" ({late} unfinished)" if late else ""), ints([x["window_fraction"] for x in ok], 100) if ok else "none", times([x["time_synthesis_s"] for x in b]), times([x["time_verification_s"] for x in ok]) if ok else "none"))
+    table("App. VIII, two candidates", "cand", r, "single_output/candidate_costs_*.json")
+
+    w = load("single_output/w_sensitivity.json")
+    names = (("order 2, 0.1 %, diagonal and full W", "order 2, 0.1%, optimized W"), ("order 2, 3.52 %, saturated linear law", "order 2, 3.52%, sat. linear"), ("networks of order 2, 0.1 %", "networks, 0.1%"), ("networks of order 2, 3.52 %", "networks, 3.52%"),
+             ("order 3, 0.1 %, full W, ellipsoid", "order 3, 0.1%, ell."), ("order 3, 0.1 %, full W, vertices", "order 3, 0.1%, vert."), ("order 3, 0.30 %, full W, ellipsoid", "order 3, 0.30%, ell."), ("order 3, 0.30 %, full W, vertices", "order 3, 0.30%, vert."),
+             ("two outputs, m = 1, 0.1 %", "m=1, 0.1%"), ("two outputs, m = 1, 0.9 %", "m=1, 0.9%"), ("two outputs, m = 2, 0.1 %", "m=2, 0.1%"), ("two outputs, m = 2, 1.1 %", "m=2, 1.1%"), ("order 2, online noise", "order 2, online (c_min/c)"), ("two outputs, online noise", "two outputs, online (c_min/c)"))
+    tried = {"networks, 3.52%": 4}      # proposals evaluated: README, "How many W were tried"
+    table("App. IV, proposals of W", "wsens", {t: f"{w[k]['certificates']} | {tried.get(t, 2)} | {rng(*w[k]['size'], 3)} | {rng(*w[k]['size_new'], 3)}" for k, t in names}, "single_output/w_sensitivity.json")
+
+
+def section_texts_arxiv():
+    """Numbers in the text of the appendices of the extended version."""
+    pc = lambda x, d=0: rng(100 * min(x), 100 * max(x), d)
+    f, c, n = load("single_output/laws_fresh.json"), load("single_output/coverage_laws.json"), load("single_output/coverage_networks.json")
+    check("App. I, laws computed again from the data, with the same regions", "104 of 104", f"{sum(e['same_regions'] for e in f.values())} of {len(f)}", "single_output/laws_fresh.json", ARX)
+    check("App. I, laws and interior facets tested without the active sets, uncovered parts", "125, 46151, 0", f"{len(c)}, {sum(e['interior_facets'] for e in c.values())}, {sum(bool(e['gaps']) for e in c.values())}", "single_output/coverage_laws.json", ARX)
+    check("App. I, networks and saturated linear laws tested, with uncovered parts", "266, 0", f"{len(n)}, {sum(bool(e['gaps']) for e in n.values())}", "single_output/coverage_networks.json", ARX)
+    check("App. on tolerances, thin regions, change of the optimal value with a QP solver (%)", "3", fmt(100 * max(e["err_V_rel"] for e in c.values()), 0), "single_output/coverage_laws.json", ARX)
+    check("App. on tolerances, thin regions, error of the input", "4e-06", f"{max(e['err_u'] for e in c.values()):.0e}", "single_output/coverage_laws.json", ARX)
+
+    s, src = load("strict_threshold.json"), "strict_threshold.json"
+    lv = [v for q in s.values() for k, v in q.items() if k.endswith("/c")]
+    low = [1 - b / a for a, b in lv if b < a * (1 - 1e-6)]
+    check("App. on tolerances, threshold 1e-6: certificates, with a lower c, by (%)", "96, 1, 0.7", f"{len(lv)}, {len(low)}, {fmt(100 * max(low), 1)}", src, ARX)
+    same = True
+    for name, d in (("w1_table2", ("over_X0",)), ("w1_table3", ("window_fraction", "over_X0"))):      # a certificate that is not obtained stores its zero as over_X0
+        g = {}
+        for q, e in s.items():
+            if q.startswith(name):
+                for k, v in e.items():
+                    if k.split("/")[-1] in d:
+                        g.setdefault("|".join(k.split("/")[0].split("|")[2:]), []).append(v)
+        same &= all(fmt(min(a for a, _ in v), 3) == fmt(min(b for _, b in v), 3) for v in g.values()) and len(g) == 6
+    bound("App. on tolerances, threshold 1e-6: areas and fractions of Table I at 0.1 %", "the same", "the same" if same else "different", same, src, ARX)
+
+    r, t, src = load("single_output/realizations_area.json"), load("single_output/w1_table2.json"), "single_output/realizations_area.json"
+    new, old = [x["over_X0"] for x in r.values()], [t[f"{s}|{nb}|full|vertices"]["over_X0"] for s in SEEDS2 for nb in ("DeePC", "sat")]
+    check("App. III, five more realizations, area/X_0", "0.635--0.637", rng(min(new), max(new), 3), src, ARX)
+    check("App. III, first five realizations, area/X_0", "0.636--0.638", rng(min(old), max(old), 3), "single_output/w1_table2.json", ARX)
+    h = [load(f"single_output/vertices_ceiling2_full_s{s}.json")[nb] for s in range(401, 411) for nb in ("DeePC", "sat")]
+    check("App. III, noise ceiling in the ten realizations (%)", "3.52", rng(min(x["v_max_pct"] for x in h), max(x["v_max_pct"] for x in h), 2), "single_output/vertices_ceiling2_full_s*.json", ARX)
+    up = [q for x in h for q in x["history"] if q[0] > x["v_max"]]
+    check("App. III, first level of the bisection without W (%)", "3.62", fmt(25 * min(q[0] for q in up), 2) if all("no W" in q[2] for q in up) else "certified", "single_output/vertices_ceiling2_full_s*.json", ARX)
+    c2, c3, m6 = load("single_output/curve_order2.json"), load("single_output/curve_order3.json"), load("two_outputs/m6_ceiling_1.1_1.2.json")
+    check("App. III, fraction at the ceiling of order 2 (%)", "71--76", pc([e["window_fraction"] for k, e in c2.items() if k.startswith("3.523|")]), "single_output/curve_order2.json", ARX)
+    check("App. III, fraction at 0.4 %, order 3 (%)", "20--36", pc([e["window_fraction"] for k, e in c3.items() if k.startswith("0.4|")]), "single_output/curve_order3.json", ARX)
+    check("App. III, fraction at 1.2 %, m=2 (%)", "27--34", pc([e["fraction"] for k, e in m6.items() if k.startswith("1.2|") and k.split("|")[2] in ("DeePC", "linear")]), "two_outputs/m6_ceiling_1.1_1.2.json", ARX)
+
+    t = "two_outputs/tanks_{}_Ts30_N10_{}.json"
+    fr = lambda d, nb: [e["fraction"] for k, e in d.items() if k.endswith("|" + nb)]
+    for point, level, a, b, regions in (("minus", "0.1", "41.8--47.4", "39.4--46.3", "81--93"), ("minus", "0.4", "34.8--44.0", "33.3--44.3", None), ("plus", "0.1", "37.6--39.1", "34.9--38.8", "329--355")):
+        d, src = load(t.format(point, level)), t.format(point, level)
+        where = f"App. IX, tank, {'non' * (point == 'plus')}minimum phase, {level} %"
+        check(f"{where}, DeePC, fraction of D (%)", a, pc(fr(d, "DeePC"), 1), src, ARX)
+        check(f"{where}, saturated linear law, fraction of D (%)", b, pc(fr(d, "linear"), 1), src, ARX)
+        if regions:
+            q = [e["regions_V"] for k, e in d.items() if k.startswith("data")]
+            check(f"{where}, regions of the law", regions, rng(min(q), max(q), 0), src, ARX)
+    d, src = load(t.format("minus", "0.5")), t.format("minus", "0.5")
+    q = [e["regions_V"] for k, e in d.items() if k.startswith("data")]
+    check("App. IX, tank, 0.5 %, regions of the law", "663--795", rng(min(q), max(q), 0), src, ARX)
+    check("App. IX, tank, 0.5 %, laws without W, of", "6 of 6", f"{sum(e['limited_by'] == 'without W' for k, e in d.items() if not k.startswith('data'))} of {sum(not k.startswith('data') for k in d)}", src, ARX)
+    d, src = list(load(t.format("plus", "0.1_nonlinear")).values()), t.format("plus", "0.1_nonlinear")
+    check("App. IX, tank, nonminimum phase, nonlinear model: runs of 10^4 trajectories, violations, exits, increases of U", "6, 0, 0, 0", ", ".join(str(x) for x in (len(d), *(sum(e[k] for e in d) for k in ("violate", "exit", "U_increases")))), src, ARX)
+    check("App. IX, tank, nonminimum phase, difference of the nonlinear outputs (% of y_max)", "7.3", fmt(100 * max(e["equation_error_max"] for e in d), 1), src, ARX)
+
+
 def main():
     version = sys.argv[1] if len(sys.argv) > 1 else None
     if version not in (None, "L-CSS", ARX):
@@ -533,7 +627,7 @@ def main():
         f()
     missing = []
     if version != "L-CSS":
-        for f in (section_proposals, section_maximum, section_tables_arxiv):
+        for f in (section_proposals, section_maximum, section_tables_arxiv, section_tables_methods, section_texts_arxiv):
             try:
                 f()
             except FileNotFoundError as e:

@@ -1,0 +1,338 @@
+{
+ "order 2, 0.1 %, diagonal and full W": {
+  "measure": "area / X_0",
+  "certificates": 40,
+  "certified": 40,
+  "certified_new": 40,
+  "size": [
+   0.6350905770817182,
+   0.6567780617761969
+  ],
+  "size_new": [
+   0.6350904849455236,
+   0.6567772264275905
+  ],
+  "larger": 0,
+  "smaller": 0,
+  "largest_difference": 2.3598391111545602e-05,
+  "difference_W": [
+   1.2262057063102084e-09,
+   0.00048069939898111433
+  ]
+ },
+ "order 2, up to 3.52 %, full W, vertices": {
+  "measure": "area / D",
+  "certificates": 100,
+  "certified": 100,
+  "certified_new": 100,
+  "size": [
+   0.7570093457943925,
+   0.897455374097987
+  ],
+  "size_new": [
+   0.7345794392523365,
+   0.897455374097987
+  ],
+  "larger": 26,
+  "smaller": 29,
+  "largest_difference": 0.07466063348416296,
+  "difference_W": [
+   1.9038345372726987e-09,
+   1.128063686477631
+  ]
+ },
+ "order 2, 3.52 %, saturated linear law": {
+  "measure": "area / D",
+  "certificates": 5,
+  "certified": 5,
+  "certified_new": 5,
+  "size": [
+   0.7585438335809807,
+   0.7918687057068258
+  ],
+  "size_new": [
+   0.737369985141159,
+   0.8239462886982469
+  ],
+  "larger": 1,
+  "smaller": 3,
+  "largest_difference": 0.03207758299142116,
+  "difference_W": [
+   1.4622454157321571e-06,
+   0.7372904633165702
+  ]
+ },
+ "networks of order 2, 0.1 %": {
+  "measure": "area / X_0",
+  "certificates": 45,
+  "certified": 45,
+  "certified_new": 45,
+  "size": [
+   0.6359095128974496,
+   0.6504963573941415
+  ],
+  "size_new": [
+   0.6347002818890525,
+   0.6504991552659163
+  ],
+  "larger": 0,
+  "smaller": 8,
+  "largest_difference": 0.0034934100405193957,
+  "difference_W": [
+   2.593940866464822e-07,
+   0.012074442180854746
+  ]
+ },
+ "networks of order 2, 3.52 %": {
+  "measure": "area / D",
+  "certificates": 45,
+  "certified": 45,
+  "certified_new": 45,
+  "size": [
+   0.7237671486837226,
+   0.8172043010752689
+  ],
+  "size_new": [
+   0.0003729951510630362,
+   0.8276762402088773
+  ],
+  "larger": 14,
+  "smaller": 22,
+  "largest_difference": 0.7885117493472585,
+  "difference_W": [
+   0.012513453468790075,
+   1.1940863155879287
+  ]
+ },
+ "order 3, 0.1 %, full W, ellipsoid": {
+  "measure": "fraction of D",
+  "certificates": 6,
+  "certified": 6,
+  "certified_new": 6,
+  "size": [
+   0.7631,
+   0.7733
+  ],
+  "size_new": [
+   0.7599333333333333,
+   0.7741333333333333
+  ],
+  "larger": 0,
+  "smaller": 2,
+  "largest_difference": 0.003166666666666651,
+  "difference_W": [
+   0.002183819701721139,
+   0.009303218413687322
+  ]
+ },
+ "order 3, 0.1 %, full W, vertices": {
+  "measure": "fraction of D",
+  "certificates": 6,
+  "certified": 6,
+  "certified_new": 6,
+  "size": [
+   0.7767,
+   0.7813333333333333
+  ],
+  "size_new": [
+   0.7759333333333334,
+   0.7843333333333333
+  ],
+  "larger": 2,
+  "smaller": 0,
+  "largest_difference": 0.0030000000000000027,
+  "difference_W": [
+   0.003237651846969498,
+   0.007469759447506978
+  ]
+ },
+ "order 3, 0.30 %, full W, ellipsoid": {
+  "measure": "fraction of D",
+  "certificates": 6,
+  "certified": 6,
+  "certified_new": 6,
+  "size": [
+   0.12563333333333335,
+   0.2349
+  ],
+  "size_new": [
+   0.002266666666666667,
+   0.23533333333333334
+  ],
+  "larger": 2,
+  "smaller": 3,
+  "largest_difference": 0.12336666666666668,
+  "difference_W": [
+   0.0012375100241927936,
+   0.023186858650415663
+  ]
+ },
+ "order 3, 0.30 %, full W, vertices": {
+  "measure": "fraction of D",
+  "certificates": 6,
+  "certified": 6,
+  "certified_new": 6,
+  "size": [
+   0.30173333333333335,
+   0.51
+  ],
+  "size_new": [
+   0.3243,
+   0.5071666666666667
+  ],
+  "larger": 2,
+  "smaller": 3,
+  "largest_difference": 0.07373333333333332,
+  "difference_W": [
+   0.0013002508648291104,
+   0.010449050079233422
+  ]
+ },
+ "two outputs, m = 1, 0.1 %": {
+  "measure": "fraction of D",
+  "certificates": 21,
+  "certified": 21,
+  "certified_new": 21,
+  "size": [
+   0.6679,
+   0.6709833333333334
+  ],
+  "size_new": [
+   0.6679,
+   0.6721
+  ],
+  "larger": 6,
+  "smaller": 0,
+  "largest_difference": 0.001283333333333414,
+  "difference_W": [
+   9.315495548620301e-07,
+   0.002158471300725577
+  ]
+ },
+ "two outputs, m = 1, 0.9 %": {
+  "measure": "fraction of D",
+  "certificates": 9,
+  "certified": 9,
+  "certified_new": 9,
+  "size": [
+   0.32285,
+   0.37048333333333333
+  ],
+  "size_new": [
+   0.3226333333333333,
+   0.37048333333333333
+  ],
+  "larger": 0,
+  "smaller": 0,
+  "largest_difference": 0.0003166666666666873,
+  "difference_W": [
+   0.00015484798016755867,
+   0.003725440366292439
+  ]
+ },
+ "two outputs, m = 2, 0.1 %": {
+  "measure": "fraction of D",
+  "certificates": 9,
+  "certified": 9,
+  "certified_new": 9,
+  "size": [
+   0.45345,
+   0.4933666666666667
+  ],
+  "size_new": [
+   0.47495,
+   0.5037833333333334
+  ],
+  "larger": 9,
+  "smaller": 0,
+  "largest_difference": 0.02808333333333335,
+  "difference_W": [
+   0.01870850432119174,
+   0.0443361316015739
+  ]
+ },
+ "two outputs, m = 2, 0.6 %": {
+  "measure": "fraction of D",
+  "certificates": 3,
+  "certified": 3,
+  "certified_new": 3,
+  "size": [
+   0.4337,
+   0.45308333333333334
+  ],
+  "size_new": [
+   0.45726666666666665,
+   0.47518333333333335
+  ],
+  "larger": 3,
+  "smaller": 0,
+  "largest_difference": 0.04148333333333337,
+  "difference_W": [
+   0.041698791073689845,
+   0.06144343381385968
+  ]
+ },
+ "two outputs, m = 2, 1.1 %": {
+  "measure": "fraction of D",
+  "certificates": 9,
+  "certified": 9,
+  "certified_new": 9,
+  "size": [
+   0.31161666666666665,
+   0.37651666666666667
+  ],
+  "size_new": [
+   0.29528333333333334,
+   0.39395
+  ],
+  "larger": 3,
+  "smaller": 5,
+  "largest_difference": 0.05841666666666667,
+  "difference_W": [
+   0.03653341633415866,
+   0.12147293765689013
+  ]
+ },
+ "order 2, online noise": {
+  "measure": "c_min / c",
+  "certificates": 60,
+  "certified": 60,
+  "certified_new": 60,
+  "size": [
+   0.01354250059069079,
+   0.04848509192456352
+  ],
+  "size_new": [
+   0.013420091915025158,
+   0.04381817862762116
+  ],
+  "larger": 1,
+  "smaller": 2,
+  "largest_difference": 0.004666913296942354,
+  "difference_W": [
+   1.2262057063102084e-09,
+   0.011739616458582802
+  ]
+ },
+ "two outputs, online noise": {
+  "measure": "c_min / c",
+  "certificates": 15,
+  "certified": 15,
+  "certified_new": 15,
+  "size": [
+   0.04765759540804219,
+   0.1160988271911518
+  ],
+  "size_new": [
+   0.04765916102321317,
+   0.09801449683255231
+  ],
+  "larger": 2,
+  "smaller": 7,
+  "largest_difference": 0.027600587257195497,
+  "difference_W": [
+   9.315495548620301e-07,
+   0.0443361316015739
+  ]
+ }
+}
